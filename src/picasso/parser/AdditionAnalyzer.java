@@ -2,6 +2,7 @@
 package picasso.parser;
 
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Addition;
 
 /**
  * Handles parsing the addition token.
