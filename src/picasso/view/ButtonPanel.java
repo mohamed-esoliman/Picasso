@@ -1,5 +1,7 @@
 package picasso.view;
 
+import javax.swing.JTextField;
+import javax.swing.JLabel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JPanel;
@@ -18,15 +20,27 @@ import picasso.util.NamedCommand;
 @SuppressWarnings("serial")
 public class ButtonPanel extends JPanel {
 	private Canvas myView;
+	private JTextField expressionField;//for input
 
 	/**
 	 * Create panel that will update the given picasso.view.
 	 * 
 	 * @param view the Canvas that the panel's buttons update
 	 */
-	public ButtonPanel(Canvas view) {
-		myView = view;
-	}
+	    public ButtonPanel(Canvas view) {
+	        myView = view;
+
+	        // create and add the expression input box
+	        expressionField = new JTextField(25);
+	        add(new JLabel("Expression:"));
+	        add(expressionField);
+	    }
+	//getter for other functions to get input
+	    
+	   
+	    public String getExpressionText() {
+	        return expressionField.getText();
+	    }
 
 	/**
 	 * Add the given Command as a button with the given button text. When the button
