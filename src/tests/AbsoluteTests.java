@@ -12,10 +12,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
-import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Absolute;
+import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
@@ -25,7 +25,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.AbsoluteToken;
-import picasso.parser.tokens.functions.FloorToken;
 
 /**
  * This organization doesn't take advantage of the @BeforeEach set up step, but
