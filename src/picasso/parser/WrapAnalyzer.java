@@ -3,6 +3,7 @@ package picasso.parser;
 import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.Wrap;
 import picasso.parser.tokens.Token;
 
@@ -12,12 +13,11 @@ import picasso.parser.tokens.Token;
  * @author Mohamed Soliman
  */
 public class WrapAnalyzer extends UnaryFunctionAnalyzer {
-
+		
 	@Override
-	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // remove wrap token
-		ExpressionTreeNode param = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
+	protected ExpressionTreeNode newNode(ExpressionTreeNode param) {
 		return new Wrap(param);
 	}
+
 }
 
