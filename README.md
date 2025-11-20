@@ -10,6 +10,14 @@ as your application grows, you may need to refactor.
 
 See the specification for Picasso on the course web site.
 
+**Team Phenom members:**
+- Brenda
+- Christian
+- Kidus
+- Kriya
+- Mohamed
+ 
+
 ## Running Picasso
 
 To run Picasso, run `picasso.Main`
