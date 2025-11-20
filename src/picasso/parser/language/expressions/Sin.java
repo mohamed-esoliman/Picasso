@@ -7,14 +7,14 @@ import picasso.parser.language.ExpressionTreeNode;
  * @author Brenda Iradukunda
  * 
  */
-public class Sine extends UnaryFunction {
+public class Sin extends UnaryFunction {
 
 	/**
 	 * Create a sine expression that takes as a parameter the given expression
 	 * 
 	 * @param param the expression to apply sine to
 	 */
-	public Sine(ExpressionTreeNode param) {
+	public Sin(ExpressionTreeNode param) {
 		super(param);
 	}
 

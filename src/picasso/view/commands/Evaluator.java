@@ -7,7 +7,7 @@ import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.util.Command;
-import picasso.view.ButtonPanel;
+
 /**
  * Evaluate an expression for each pixel in a image.
  * 
@@ -17,11 +17,6 @@ import picasso.view.ButtonPanel;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
-	private ButtonPanel buttonPanel;
-	
-	public Evaluator(ButtonPanel buttonPanel) {
-	    this.buttonPanel = buttonPanel;
-	}
 
 	/**
 	 * Evaluate an expression for each point in the image.
@@ -57,8 +52,8 @@ public class Evaluator implements Command<Pixmap> {
 		// Note, when you're testing, you can use the ExpressionTreeGenerator to
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
-
-		String test = buttonPanel.getExpressionText();
+		
+		String test = "sin(y)";
 		//String test = "x + y";
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
