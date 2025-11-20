@@ -60,9 +60,9 @@ public class EvaluatorTests {
 		double[] tests = { -.7, -.00001, .000001, .5 };
 
 		for (double testVal : tests) {
-			double clampOfTestVal = Math.floor(testVal);
-			assertEquals(new RGBColor(clampOfTestVal, clampOfTestVal, clampOfTestVal), myTree.evaluate(testVal, -1));
-			assertEquals(new RGBColor(clampOfTestVal, clampOfTestVal, clampOfTestVal),
+			double floorOfTestVal = Math.floor(testVal);
+			assertEquals(new RGBColor(floorOfTestVal, floorOfTestVal, floorOfTestVal), myTree.evaluate(testVal, -1));
+			assertEquals(new RGBColor(floorOfTestVal, floorOfTestVal, floorOfTestVal),
 					myTree.evaluate(testVal, testVal));
 		}
 	}
