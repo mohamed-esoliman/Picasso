@@ -20,11 +20,17 @@ public class Absolute extends UnaryFunction {
 	/**
 	 * Evaluates this expression at the given x and y points by evaluating the absolute value of the given
 	 * function's parameters.
+	 * 
+	 * @return the color from evaluating the absolute of the expression's parameter.
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		// TODO Auto-generated method stub
-		return null;
+		RGBColor result = param.evaluate(x, y);
+		double red = Math.abs(result.getRed());
+		double green = Math.abs(result.getGreen());
+		double blue = Math.abs(result.getBlue());
+
+		return new RGBColor(red, green, blue);
 	}
 
 }
