@@ -11,7 +11,7 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Sine;
+import picasso.parser.language.expressions.Sin;
 import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
@@ -20,7 +20,7 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.SineToken;
+import picasso.parser.tokens.functions.SinToken;
 
 /**
  * Tests for Sine function
