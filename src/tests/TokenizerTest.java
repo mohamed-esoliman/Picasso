@@ -102,7 +102,7 @@ public class TokenizerTest {
 		
 		expression = "sin(x)";
  		tokens = tokenizer.parseTokens(expression);
- 		assertEquals(new SinToken(), tokens.get(0));
+ 		assertEquals(new SineToken(), tokens.get(0));
  		assertEquals(new LeftParenToken(), tokens.get(1));
  		assertEquals(new IdentifierToken("x"), tokens.get(2));
  		assertEquals(new RightParenToken(), tokens.get(3));
