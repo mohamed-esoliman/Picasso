@@ -73,5 +73,28 @@ class SemanticAnalyzerTest {
 
 		assertEquals(new Clamp(new Y()), actual);
 	}
+	@Test
+	void testParseSine() {
 
+	    // with just x on the stack -> sin(x)
+	    Stack<Token> tokens = new Stack<>();
+	    tokens.push(new IdentifierToken("x"));
+	    tokens.push(new SineToken());
+
+	    ExpressionTreeNode actual = semAnalyzer.generateExpressionTree(tokens);
+
+	    assertEquals(new Sine(new X()), actual);
+
+	    // with just y on the stack -> sin(y)
+	    tokens = new Stack<>();
+	    tokens.push(new IdentifierToken("y"));
+	    tokens.push(new SineToken());
+
+	    actual = semAnalyzer.generateExpressionTree(tokens);
+
+	    assertEquals(new Sine(new Y()), actual);
+	}
+
+	
+	
 }
