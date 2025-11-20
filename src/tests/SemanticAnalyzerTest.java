@@ -79,20 +79,20 @@ class SemanticAnalyzerTest {
 	    // with just x on the stack -> sin(x)
 	    Stack<Token> tokens = new Stack<>();
 	    tokens.push(new IdentifierToken("x"));
-	    tokens.push(new SineToken());
+	    tokens.push(new SinToken());
 
 	    ExpressionTreeNode actual = semAnalyzer.generateExpressionTree(tokens);
 
-	    assertEquals(new Sine(new X()), actual);
+	    assertEquals(new Sin(new X()), actual);
 
 	    // with just y on the stack -> sin(y)
 	    tokens = new Stack<>();
 	    tokens.push(new IdentifierToken("y"));
-	    tokens.push(new SineToken());
+	    tokens.push(new SinToken());
 
 	    actual = semAnalyzer.generateExpressionTree(tokens);
 
-	    assertEquals(new Sine(new Y()), actual);
+	    assertEquals(new Sin(new Y()), actual);
 	}
 
 	

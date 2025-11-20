@@ -5,9 +5,9 @@ package picasso.parser.tokens.functions;
  * 
  * @author Brenda Iradukunda
  */
-public class SineToken extends FunctionToken {
+public class SinToken extends FunctionToken {
 
-	public SineToken() {
+	public SinToken() {
 		super("Sine Function Token");
 	}
 

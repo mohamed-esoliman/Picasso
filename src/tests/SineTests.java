@@ -45,7 +45,7 @@ class SineTests {
 
     @Test
     public void testSineEvaluation() {
-        Sine myTree = new Sine(new X());
+        Sin myTree = new Sin(new X());
 
         assertEquals(new RGBColor(Math.sin(.4), Math.sin(.4), Math.sin(.4)), myTree.evaluate(.4, -1));
         assertEquals(new RGBColor(Math.sin(.999), Math.sin(.999), Math.sin(.999)), myTree.evaluate(.999, -1));
@@ -69,23 +69,23 @@ class SineTests {
     @Test
     public void testParsing() {
         ExpressionTreeNode e = parser.makeExpression("sin(x)");
-        assertEquals(new Sine(new X()), e);
+        assertEquals(new Sin(new X()), e);
 
         e = parser.makeExpression("sin(y)");
-        assertEquals(new Sine(new Y()), e);
+        assertEquals(new Sin(new Y()), e);
     }
 
     @Test
     public void testToString() {
-        ExpressionTreeNode s = new Sine(new Y());
+        ExpressionTreeNode s = new Sin(new Y());
         assertEquals("Sin(y)", s.toString());
     }
 
     @Test
     public void testEquals() {
-        ExpressionTreeNode a = new Sine(new X());
-        ExpressionTreeNode a2 = new Sine(new X());
-        ExpressionTreeNode b = new Sine(new Y());
+        ExpressionTreeNode a = new Sin(new X());
+        ExpressionTreeNode a2 = new Sin(new X());
+        ExpressionTreeNode b = new Sin(new Y());
         ExpressionTreeNode c = new Floor(new X());
 
         assertEquals(a, a);
@@ -99,7 +99,7 @@ class SineTests {
         String expr = "sin(x)";
         List<Token> tokens = tokenizer.parseTokens(expr);
 
-        assertEquals(new SineToken(), tokens.get(0));
+        assertEquals(new SinToken(), tokens.get(0));
         assertEquals(new LeftParenToken(), tokens.get(1));
         assertEquals(new IdentifierToken("x"), tokens.get(2));
         assertEquals(new RightParenToken(), tokens.get(3));
@@ -107,7 +107,7 @@ class SineTests {
 
     @Test
     public void testSineRangeValues() {
-        Sine tree = new Sine(new X());
+        Sin tree = new Sin(new X());
 
         for (double v = -5; v <= 5; v += 0.25) {
             double expected = Math.sin(v);
