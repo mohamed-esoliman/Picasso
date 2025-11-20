@@ -9,7 +9,8 @@ import picasso.parser.tokens.Token;
 /**
  * Handles parsing the floor function.
  * 
- * @author Sara Sprenkle, Kriya Shah
+ * @author Sara Sprenkle
+ * @author Kriya Shah
  * 
  */
 public class FloorAnalyzer extends UnaryFunctionAnalyzer {
