@@ -33,7 +33,7 @@ import picasso.parser.tokens.functions.FloorToken;
  * 
  * @author Sara Sprenkle
  */
-class FloorTests {
+class CeilTest {
 
 	private static ExpressionTreeGenerator parser;
 	private Tokenizer tokenizer;
