@@ -15,6 +15,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 import picasso.parser.tokens.*;
 import picasso.parser.tokens.operations.*;
+import picasso.parser.tokens.functions.*;
 
 /**
  * Test the parsing from the Stack (not as easy as using a String as input, but
@@ -49,6 +50,28 @@ class SemanticAnalyzerTest {
 		ExpressionTreeNode actual = semAnalyzer.generateExpressionTree(tokens);
 
 		assertEquals(new Addition(new X(), new Y()), actual);
+	}
+	
+	@Test
+	void testParseClamp() {
+
+		// with just x on the stack -> clamp(x)
+		Stack<Token> tokens = new Stack<>();
+		tokens.push(new IdentifierToken("x"));
+		tokens.push(new ClampToken());
+
+		ExpressionTreeNode actual = semAnalyzer.generateExpressionTree(tokens);
+
+		assertEquals(new Clamp(new X()), actual);
+		
+		// with just y on the stack -> clamp(y)
+		tokens = new Stack<>();
+		tokens.push(new IdentifierToken("y"));
+		tokens.push(new ClampToken());
+
+		actual = semAnalyzer.generateExpressionTree(tokens);
+
+		assertEquals(new Clamp(new Y()), actual);
 	}
 
 }
