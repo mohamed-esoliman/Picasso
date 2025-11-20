@@ -12,8 +12,10 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.RGBColor;
+import picasso.parser.language.expressions.Y;
 import picasso.parser.language.expressions.Wrap;
 import picasso.parser.language.expressions.X;
+import picasso.parser.language.expressions.Floor;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
@@ -49,7 +51,7 @@ class WrapTests {
 
     @Test
     public void testWrapEvaluationWrapsValues() {
-        Wrap wrap = new Wrap(new RGBColor(1.8, 0, -3.5));
+        Wrap wrap = new Wrap(new RGBColor(1.8, 0, -2.5));
 
         RGBColor expected = new RGBColor(-0.2, 0, -0.5);
         assertEquals(expected, wrap.evaluate(0, 0));
