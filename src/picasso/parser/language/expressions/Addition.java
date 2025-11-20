@@ -20,10 +20,12 @@ public class Addition extends BinaryFunction {
 
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		RGBColor result = param.evaluate(x, y);
-		double red = Math.abs(result.getRed());
-		double green = Math.abs(result.getGreen());
-		double blue = Math.abs(result.getBlue());
+		RGBColor left = paramLeft.evaluate(x, y);
+		RGBColor right = paramRight.evaluate(x, y);
+		
+		double red = left.getRed() + right.getRed();
+		double green = left.getGreen() + right.getGreen();
+		double blue = left.getBlue() + right.getBlue();
 
 		return new RGBColor(red, green, blue);
 
