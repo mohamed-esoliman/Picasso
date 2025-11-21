@@ -23,7 +23,7 @@ public abstract class BinaryFunctionAnalyzer implements SemanticAnalyzerInterfac
 		//Now parse the left parameter.
 		ExpressionTreeNode paramLeft = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
 		
-		return newBinaryNode(paramRight, paramLeft);
+		return newBinaryNode(paramLeft, paramRight);
 		
 	}
 	
