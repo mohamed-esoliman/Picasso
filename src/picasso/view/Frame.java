@@ -19,6 +19,8 @@ import picasso.view.commands.*;
 public class Frame extends JFrame {
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
+		
+		setTitle("Picasso - Christian Hindsberg &");
 
 		// create GUI components
 		Canvas canvas = new Canvas(this);
