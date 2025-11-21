@@ -61,11 +61,11 @@ public class AbsoluteTests {
 		// some straightforward tests
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(0, -1));
 		assertEquals(new RGBColor(1, 1, 1), myTree.evaluate(1, -1));
-		assertEquals(new RGBColor(-1, -1, -1), myTree.evaluate(-1, -1));
-		assertEquals(new RGBColor(-.7, -.7, -.7), myTree.evaluate(-.7, 1));
+		assertEquals(new RGBColor(1, 1, 1), myTree.evaluate(-1, -1));
+		assertEquals(new RGBColor(.7, .7, .7), myTree.evaluate(-.7, 1));
 
 		// test the ints; remember that y's value doesn't matter
-		for (int i = -1; i <= 1; i++) {
+		for (int i = 0; i <= 1; i++) {
 			assertEquals(new RGBColor(i, i, i), myTree.evaluate(i, -i));
 			assertEquals(new RGBColor(i, i, i), myTree.evaluate(i, i));
 		}
@@ -84,7 +84,7 @@ public class AbsoluteTests {
 		ExpressionTreeNode e = parser.makeExpression("absolute( x )");
 		assertEquals(new Absolute(new X()), e);
 
-		e = parser.makeExpression("absolute( x + y )");
+		e = parser.makeExpression("absolute( addition(x, y) )");
 		assertEquals(new Absolute(new Addition(new X(), new Y())), e);
 	}
 
