@@ -28,7 +28,7 @@ import picasso.parser.tokens.functions.SinToken;
  * @author Brenda Iradukunda
  */
 
-class SineTests {
+class SinTests {
 
     private static ExpressionTreeGenerator parser;
     private Tokenizer tokenizer;
