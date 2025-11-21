@@ -1,9 +1,7 @@
 package picasso.parser;
 
-import java.util.Stack;
-
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.tokens.Token;
+import picasso.parser.language.expressions.*;
 
 /**
  * Handles parsing the plus or "addition function".
@@ -12,15 +10,11 @@ import picasso.parser.tokens.Token;
  * @author Sara Sprenkle
  * 
  */
-public class PlusAnalyzer implements SemanticAnalyzerInterface {
+public class PlusAnalyzer extends BinaryFunctionAnalyzer {
 
 	@Override
-	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); // Remove the plus token
-		// the parameters are the next tokens on the stack.
-		// But, they need to be processed
-		// TODO: Need to finish.
-		return null;
+	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {
+		return new Addition(left, right);
 	}
 
 }
