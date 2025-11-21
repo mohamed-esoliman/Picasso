@@ -1,6 +1,5 @@
 package picasso.view;
 
-
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import javax.swing.JFrame;
@@ -19,13 +18,10 @@ import picasso.view.commands.*;
 public class Frame extends JFrame {
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
-		
-		setTitle("Picasso - Christian Hindsberg &");
 
 		// create GUI components
 		Canvas canvas = new Canvas(this);
 		canvas.setSize(size);
-		
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
