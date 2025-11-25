@@ -16,6 +16,7 @@ import picasso.parser.tokens.operations.*;
  * @author former student solution
  * @author Robert C. Duvall (added comments, exceptions)
  * @author Sara Sprenkle modified for Picasso
+ * @author Kidus Tegene
  */
 public class ExpressionTreeGenerator {
 
@@ -155,6 +156,46 @@ public class ExpressionTreeGenerator {
 					postfixResult.push(operators.pop());
 				}
 
+			} else if (token instanceof EqualToken) {
+				
+				// An equality sign must have the form: VARIABLE_NAME = EXPRESSION
+				// Therefore the postfixResult must only have 1 token and that token must be
+				// a Variable token. However, this Variable must not be the reserved tokens x or y
+				
+				
+				// Ensure the variable name does not have any other operations before 
+				if (operators.size() != 0) {
+					throw new ParseException("Invalid variable name");
+				}
+				
+
+				// Ensure that the left hand side has exactly ONE token
+				if (postfixResult.size() == 0) {
+					throw new ParseException("Assignment missing variable name");
+				} else if (postfixResult.size() > 1) {
+					throw new ParseException("Too many values to the left of assignment operator");
+				}
+				
+				// Ensure the token we have is an Identifier token 
+				if (!(postfixResult.peek() instanceof IdentifierToken)) {
+					throw new ParseException("Invalid variable name");
+				}
+
+				IdentifierToken variableName = (IdentifierToken) postfixResult.peek();
+
+				// Ensure the token we have is not x or y since they are reserved
+				if(variableName.getName().equals("x") || variableName.getName().equals("y")){
+					throw new ParseException("Invalid variable name, can not reassign value of " 
+				                            + variableName.getName());
+				}
+
+				// We want something like: [=, VARIABLE_NAME, OTHER_STUFF_HERE]
+				// In the analyzer we then assign the variable name 
+				// NOTE: I am not sure if this is the best way but this is what I could
+				// come up with for now
+				operators.push(token);
+				
+				
 			} else {
 				System.out.println("ERROR: No match: " + token);
 			}
