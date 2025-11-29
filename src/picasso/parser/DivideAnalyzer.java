@@ -4,7 +4,7 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Division;
 
 /**
- * Handles parsing the addition token.
+ * Handles parsing the division token.
  */
 public class DivideAnalyzer extends BinaryFunctionAnalyzer {
 
