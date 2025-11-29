@@ -23,7 +23,7 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.operations.AdditionToken;
+import picasso.parser.tokens.functions.AdditionToken;
 
 /**
  * Class that uses JUnit5 to test the binary function, Addition.
