@@ -1,5 +1,7 @@
 
-package picasso.parser.tokens.functions;
+package picasso.parser.tokens.operations;
+
+import picasso.parser.tokens.functions.FunctionToken;
 
 /**
  * Represents the Addition function token.
