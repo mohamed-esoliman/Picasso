@@ -20,13 +20,39 @@ public class EqualAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		tokens.pop(); // Remove the equality sign
 		
-		// the right side is the expression we assign to
+		// The right side is the expression we assign to
 		ExpressionTreeNode right = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
 		
-		// the left side will be a variable. It will be a variable without a doubt because 
-        // we filter out invalid tokens in the parser code
-		IdentifierToken var = (IdentifierToken) tokens.pop();
+		// The left side will be a variable 
+		// However, we need to make some checks if the variable is valid
+		
+		// Can not be empty
+		if (tokens.size() == 0) {
+			
+			// Realized that we can enter this case if either the left or right hand side is empty
+			// For now I could not figure out how to determine whether the left or the right is empty
+			throw new IllegalArgumentException("Both left hand side and right hand side of assignment cannot be empty");
+		}
+		
+		// Can not have more than one token
+		if (tokens.size() > 1) {
+			throw new IllegalArgumentException("Left hand side of assignment can not have more than one token");
+		}
+		
+		// Ensure the token we have is an Identifier token 
+		if (!(tokens.peek() instanceof IdentifierToken)) {
+			throw new IllegalArgumentException("Left hand side is not a valid variable");
+		}
 
+		IdentifierToken variableName = (IdentifierToken) tokens.peek();
+
+		// Ensure the token we have is not x or y since they are reserved
+		if(variableName.getName().equals("x") || variableName.getName().equals("y")){
+			throw new IllegalArgumentException("Can not reassign value of variable " 
+									+ variableName.getName());
+		}
+
+		IdentifierToken var = (IdentifierToken) tokens.pop();
 		ExpressionTreeNode left = new Variable(var.getName());
 		
 		return new Equal(left, right);
