@@ -10,13 +10,13 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Kidus Tegene
  */
-public class Equal extends BinaryFunction {
+public class Assignment extends BinaryFunction {
 
 	/**
 	 * @param left the left parameter
 	 * @param right the value to add to the left parameter.
 	 */
-	public Equal(ExpressionTreeNode left, ExpressionTreeNode right) {
+	public Assignment(ExpressionTreeNode left, ExpressionTreeNode right) {
 		super(left, right);
 	}
 

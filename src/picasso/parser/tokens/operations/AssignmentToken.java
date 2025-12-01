@@ -11,8 +11,8 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Kidus Tegene
  */
 
-public class EqualToken extends CharToken implements OperationInterface {
-	public EqualToken() {
+public class AssignmentToken extends CharToken implements OperationInterface {
+	public AssignmentToken() {
 		super(CharConstants.EQUAL);
 	}
 }

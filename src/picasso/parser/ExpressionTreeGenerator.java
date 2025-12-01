@@ -196,7 +196,7 @@ public class ExpressionTreeGenerator {
 
 		if (token instanceof PlusToken) {
 			return ADD_OR_SUBTRACT;
-		} else if (token instanceof EqualToken) {
+		} else if (token instanceof AssignmentToken) {
 			return ASSIGNMENT; 
 		}
 		else {

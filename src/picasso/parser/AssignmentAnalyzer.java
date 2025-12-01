@@ -14,7 +14,7 @@ import picasso.parser.tokens.*;
  * @author Kidus Tegene
  */
 
-public class EqualAnalyzer implements SemanticAnalyzerInterface {
+public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
@@ -55,6 +55,6 @@ public class EqualAnalyzer implements SemanticAnalyzerInterface {
 		IdentifierToken var = (IdentifierToken) tokens.pop();
 		ExpressionTreeNode left = new Variable(var.getName());
 		
-		return new Equal(left, right);
+		return new Assignment(left, right);
 	}
 }
