@@ -77,4 +77,5 @@ public class QuoteToken extends Token {
     @Override
     public boolean isFunction() {
         return false;
-    }}
+    }
+}
