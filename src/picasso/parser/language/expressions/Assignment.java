@@ -28,10 +28,12 @@ public class Assignment extends BinaryFunction {
 		// however, I don't think these repeated calls will be harmful
 		
 		Variable var = (Variable) paramLeft;
+		
+		// Check if paramRight is actually valid before setting variable 
+		RGBColor result = paramRight.evaluate(x, y);
 		IdentifierAnalyzer.setIdToExpression(var.getName(), paramRight);
 		
 		// For now, we default to showing the assigned expression on the canvas
-		RGBColor result = paramRight.evaluate(x, y);
 		double red = result.getRed();
 		double green = result.getGreen();
 		double blue = result.getBlue();
