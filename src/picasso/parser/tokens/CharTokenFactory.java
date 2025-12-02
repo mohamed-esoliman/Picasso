@@ -11,7 +11,7 @@ import picasso.parser.tokens.operations.*;
  * 
  * @author Owen Astrachan
  * @author Sara Sprenkle
- * @author Kidus Tegne
+ * @author Kidus Tegene
  */
 public class CharTokenFactory {
 

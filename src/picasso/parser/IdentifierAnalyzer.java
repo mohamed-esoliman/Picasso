@@ -2,7 +2,6 @@ package picasso.parser;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.Stack;
 
 import picasso.parser.language.ExpressionTreeNode;
@@ -50,10 +49,10 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 	 * @return ExpressionTreeNode representing the expression for the variable
 	 * @throws NoSuchElementException if the variable does not exists
 	 */
-	public static ExpressionTreeNode getIdToexpression(String variableName) throws NoSuchElementException {
+	public static ExpressionTreeNode getIdToexpression(String variableName) throws IllegalArgumentException {
 		ExpressionTreeNode expression =  idToExpression.get(variableName);
 		if (expression == null) {
-			throw new NoSuchElementException("Variable does not exist");
+			throw new IllegalArgumentException("Variable does not exist: " + variableName);
 		}
 		return expression;
 	}
