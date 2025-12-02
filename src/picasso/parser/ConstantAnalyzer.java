@@ -33,7 +33,7 @@ public class ConstantAnalyzer implements SemanticAnalyzerInterface {
 
 		// Would violate the preconditions of the constant
 		if (value < -1 || value > 1) {
-			throw new ParseException("Constant is out of range  [-1, 1]");
+			throw new PicassoUserException("Constant is out of range  [-1, 1]");
 		}
 
 		return new Constant(value);
