@@ -6,6 +6,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * Represents the clamp function in the Picasso language.
  * 
  * @author Kidus Tegene
+ * @author Mohamed Soliman
  * 
  */
 public class Clamp extends UnaryFunction {
@@ -13,7 +14,7 @@ public class Clamp extends UnaryFunction {
 	/**
 	 * Create a clamp expression tree that takes as a parameter the given expression
 	 * 
-	 * @param param the expression to clamp 
+	 * @param param the expression to clamp
 	 */
 	public Clamp(ExpressionTreeNode param) {
 		super(param);
@@ -28,11 +29,28 @@ public class Clamp extends UnaryFunction {
 	@Override
 	public RGBColor evaluate(double x, double y) {
 		RGBColor result = param.evaluate(x, y);
-		double red = Math.clamp(result.getRed(), -1, 1);
-		double green = Math.clamp(result.getGreen(), -1, 1);
-		double blue = Math.clamp(result.getBlue(), -1, 1);
+		double red = clamp(result.getRed());
+		double green = clamp(result.getGreen());
+		double blue = clamp(result.getBlue());
 
 		return new RGBColor(red, green, blue);
+	}
+
+	/**
+	 * Clamps a single value to the range [-1, 1].
+	 * This is a static utility method that can be used by other classes.
+	 * 
+	 * @param value the value to clamp
+	 * @return the clamped value within [-1, 1]
+	 */
+	public static double clamp(double value) {
+		if (value > RGBColor.COLOR_MAX) {
+			return RGBColor.COLOR_MAX;
+		}
+		if (value < RGBColor.COLOR_MIN) {
+			return RGBColor.COLOR_MIN;
+		}
+		return value;
 	}
 
 }
