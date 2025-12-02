@@ -25,14 +25,21 @@ public class Wrap extends UnaryFunction {
     @Override
     public RGBColor evaluate(double x, double y) {
         RGBColor value = param.evaluate(x, y);
-        double wrappedRed = wrapComponent(value.getRed());
-        double wrappedGreen = wrapComponent(value.getGreen());
-        double wrappedBlue = wrapComponent(value.getBlue());
+        double wrappedRed = wrap(value.getRed());
+        double wrappedGreen = wrap(value.getGreen());
+        double wrappedBlue = wrap(value.getBlue());
 
         return new RGBColor(wrappedRed, wrappedGreen, wrappedBlue);
     }
 
-    private double wrapComponent(double component) {
+    /**
+     * Wraps a single value to the range [-1, 1].
+     * This is a static utility method that can be used by other classes.
+     * 
+     * @param component the value to wrap
+     * @return the wrapped value within [-1, 1]
+     */
+    public static double wrap(double component) {
         double min = RGBColor.COLOR_MIN;
         double max = RGBColor.COLOR_MAX;
         double range = max - min;
