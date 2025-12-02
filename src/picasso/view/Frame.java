@@ -26,9 +26,9 @@ public class Frame extends JFrame {
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
 		commands.add("Open", new Reader());
+		commands.add("Read", new FileReader(commands));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator(commands)));
 		commands.add("Save", new Writer());
-		commands.add("Read", new FileReader(commands));
 
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
