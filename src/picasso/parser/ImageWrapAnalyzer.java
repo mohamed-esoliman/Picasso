@@ -35,7 +35,7 @@ public class ImageWrapAnalyzer implements SemanticAnalyzerInterface {
             Image img = new Image(quote);
             return new ImageWrap(img, xExpression, yExpression);
         } else {
-            throw new ParseException("imageWrap expects a QuoteToken as the first parameter");
+            throw new PicassoUserException("imageWrap expects a QuoteToken as the first parameter");
         }
     }
 }

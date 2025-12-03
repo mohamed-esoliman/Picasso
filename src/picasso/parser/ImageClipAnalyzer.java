@@ -35,7 +35,7 @@ public class ImageClipAnalyzer implements SemanticAnalyzerInterface {
             Image img = new Image(quote);
             return new ImageClip(img, xExpression, yExpression);
         } else {
-            throw new ParseException("imageClip expects a QuoteToken as the first parameter");
+            throw new PicassoUserException("imageClip expects a QuoteToken as the first parameter");
         }
     }
 }
