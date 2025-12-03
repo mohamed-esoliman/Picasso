@@ -81,9 +81,7 @@ public class ExponentiationTests {
 		List<Token> tokens = tokenizer.parseTokens(expression);
 
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
-		
 		assertEquals(new ExponentiateToken(), tokens.get(1));
-		
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
 	}
 }

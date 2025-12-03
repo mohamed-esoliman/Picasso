@@ -8,12 +8,12 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Kriya Shah
  */
-public class Absolute extends UnaryFunction {
+public class Abs extends UnaryFunction {
 
 	/**
 	 * @param param the expression to absolute.
 	 */
-	public Absolute(ExpressionTreeNode param) {
+	public Abs(ExpressionTreeNode param) {
 		super(param);
 	}
 	

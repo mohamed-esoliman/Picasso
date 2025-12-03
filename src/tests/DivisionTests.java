@@ -81,9 +81,7 @@ public class DivisionTests {
 		List<Token> tokens = tokenizer.parseTokens(expression);
 
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
-		
 		assertEquals(new DivideToken(), tokens.get(1));
-		
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
 	}
 }

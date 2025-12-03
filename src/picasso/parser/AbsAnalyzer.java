@@ -1,11 +1,9 @@
 
 package picasso.parser;
 
-import java.util.Stack;
-
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Absolute;
-import picasso.parser.tokens.Token;
+import picasso.parser.language.expressions.Abs;
+
 
 /**
  * Handles parsing the Absolute Function.
@@ -13,11 +11,11 @@ import picasso.parser.tokens.Token;
  * @author Kriya Shah
  * 
  */
-public class AbsoluteAnalyzer extends UnaryFunctionAnalyzer {
+public class AbsAnalyzer extends UnaryFunctionAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
-		return new Absolute(paramETN);
+		return new Abs(paramETN);
 	}
 
 }

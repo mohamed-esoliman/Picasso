@@ -20,7 +20,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.operations.ModToken;
 import picasso.parser.tokens.operations.ModuloToken;
 
 /**
@@ -80,10 +79,7 @@ public class ModuloTests {
 		String expression = "x % y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
-		
 		assertEquals(new ModuloToken(), tokens.get(1));
-		
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
-		
 	}
 }

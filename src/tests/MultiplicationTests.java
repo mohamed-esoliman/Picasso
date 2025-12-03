@@ -81,11 +81,8 @@ public class MultiplicationTests {
 	public void testTokenizeBasicFunctionExpression() {
 		String expression = "x * y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
-
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
-		
 		assertEquals(new TimesToken(), tokens.get(1));
-		
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
 	}
 }
