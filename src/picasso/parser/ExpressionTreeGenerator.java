@@ -16,10 +16,12 @@ import picasso.parser.tokens.operations.*;
  * @author former student solution
  * @author Robert C. Duvall (added comments, exceptions)
  * @author Sara Sprenkle modified for Picasso
+ * @author Kidus Tegene
  */
 public class ExpressionTreeGenerator {
 
 	// TODO: Do these belong here?
+	private static final int ASSIGNMENT = -1;
 	private static final int CONSTANT = 0;
 	private static final int GROUPING = 1; // parentheses
 	private static final int ADD_OR_SUBTRACT = 2;
@@ -192,9 +194,13 @@ public class ExpressionTreeGenerator {
 		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
 		// class that gives the order of operation?
 
-		if (token instanceof PlusToken)
+		if (token instanceof PlusToken) {
 			return ADD_OR_SUBTRACT;
-		else
+		} else if (token instanceof AssignmentToken) {
+			return ASSIGNMENT; 
+		}
+		else {
 			return CONSTANT;
+		}
 	}
 }
