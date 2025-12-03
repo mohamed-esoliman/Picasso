@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Absolute;
+import picasso.parser.language.expressions.Abs;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
@@ -24,7 +24,7 @@ import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.functions.AbsoluteToken;
+import picasso.parser.tokens.functions.AbsToken;
 
 /**
  * This organization doesn't take advantage of the @BeforeEach set up step, but
@@ -56,7 +56,7 @@ public class AbsoluteTests {
 
 	@Test
 	public void testAbsoluteEvaluation() {
-		Absolute myTree = new Absolute(new X());
+		Abs myTree = new Abs(new X());
 
 		// some straightforward tests
 		assertEquals(new RGBColor(0, 0, 0), myTree.evaluate(0, -1));
@@ -82,23 +82,23 @@ public class AbsoluteTests {
 	@Test
 	public void absoluteFunctionTests() {
 		ExpressionTreeNode e = parser.makeExpression("absolute( x )");
-		assertEquals(new Absolute(new X()), e);
+		assertEquals(new Abs(new X()), e);
 
 		e = parser.makeExpression("absolute( addition(x, y) )");
-		assertEquals(new Absolute(new Addition(new X(), new Y())), e);
+		assertEquals(new Abs(new Addition(new X(), new Y())), e);
 	}
 
 	@Test
 	public void testToString() {
-		ExpressionTreeNode absolute = new Absolute(new Y());
+		ExpressionTreeNode absolute = new Abs(new Y());
 		assertEquals("Absolute(y)", absolute.toString());
 	}
 
 	@Test
 	public void testEquals() {
-		ExpressionTreeNode absolute = new Absolute(new Y());
-		ExpressionTreeNode absoluteSame = new Absolute(new Y());
-		ExpressionTreeNode absoluteDifferent = new Absolute(new X());
+		ExpressionTreeNode absolute = new Abs(new Y());
+		ExpressionTreeNode absoluteSame = new Abs(new Y());
+		ExpressionTreeNode absoluteDifferent = new Abs(new X());
 		ExpressionTreeNode floor = new Floor(new X());
 
 		assertEquals(absolute, absolute);
@@ -116,7 +116,7 @@ public class AbsoluteTests {
 	public void testTokenizeBasicFunctionExpression() {
 		String expression = "absolute(x)";
 		List<Token> tokens = tokenizer.parseTokens(expression);
-		assertEquals(new AbsoluteToken(), tokens.get(0));
+		assertEquals(new AbsToken(), tokens.get(0));
 		assertEquals(new LeftParenToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new RightParenToken(), tokens.get(3));
