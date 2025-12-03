@@ -53,10 +53,7 @@ public class ButtonPanel extends JPanel {
 	                statusLabel.setText(" ");
 	            }
 	        });
-	       //Error handling display 	        
-	        statusLabel.setForeground(java.awt.Color.RED);
-	        statusLabel.setPreferredSize(new java.awt.Dimension(400, 20));
-	        add(statusLabel);
+
 	    }
 	    
 	    
