@@ -66,6 +66,11 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		parserName = PARSER_PACKAGE + "ColorAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
+		// Quote mapping (for quoted strings)
+		tokenName = TOKENS_PACKAGE_NAME + "QuoteToken";
+		parserName = PARSER_PACKAGE + "QuoteAnalyzer";
+		addSemanticAnalyzerMapping(tokenName, parserName);
+
 		// TODO: Are there any others that should be added?
 		// Is there a better way to create this mapping?
 	}

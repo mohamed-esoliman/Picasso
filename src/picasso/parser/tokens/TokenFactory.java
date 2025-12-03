@@ -28,31 +28,31 @@ public class TokenFactory {
 			int result = tokenizer.nextToken();
 
 			switch (result) {
-			case StreamTokenizer.TT_EOF:
-				return EOFToken.getInstance();
-			case StreamTokenizer.TT_NUMBER:
-				return new NumberToken(tokenizer.nval);
-			case StreamTokenizer.TT_WORD:
+				case StreamTokenizer.TT_EOF:
+					return EOFToken.getInstance();
+				case StreamTokenizer.TT_NUMBER:
+					return new NumberToken(tokenizer.nval);
+				case StreamTokenizer.TT_WORD:
 
-				Token t = tokenNameToToken.get(tokenizer.sval);
+					Token t = tokenNameToToken.get(tokenizer.sval);
 
-				// If there is no token with a function name, the token must be
-				// an identifier
-				if (t == null) {
-					return new IdentifierToken(tokenizer.sval);
-				}
-				return t;
-			case '[':
-				// parse a color token if it starts with a [
-				return parseColorToken(tokenizer);
-			default:
-				Token ct = CharTokenFactory.getToken(result);
+					// If there is no token with a function name, the token must be
+					// an identifier
+					if (t == null) {
+						return new IdentifierToken(tokenizer.sval);
+					}
+					return t;
+				case '[':
+					// parse a color token if it starts with a [
+					return parseColorToken(tokenizer);
+				case '"':
+					// Handle quoted strings
+					return new QuoteToken(tokenizer.sval);
+				default:
+					Token ct = CharTokenFactory.getToken(result);
 
-				return ct;
+					return ct;
 			}
-			
-			// TODO: Handle quoted strings
-			// Others?
 
 		} catch (IOException io) {
 			throw new PicassoUserException("io problem " + io);
