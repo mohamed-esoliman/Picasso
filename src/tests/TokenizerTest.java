@@ -8,7 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import picasso.parser.ParseException;
+import picasso.parser.PicassoUserException;
 import picasso.parser.Tokenizer;
 import picasso.parser.tokens.*;
 import picasso.parser.tokens.chars.*;
@@ -79,7 +79,7 @@ public class TokenizerTest {
 	public void testTokenizeInvalidColor() {
 		String expression = "[1, 1.0001, 1]";
 
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			tokens = tokenizer.parseTokens(expression);
 		});
 	}
