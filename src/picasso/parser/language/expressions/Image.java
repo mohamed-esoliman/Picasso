@@ -6,6 +6,7 @@ import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import javax.imageio.*;
+import picasso.parser.PicassoUserException;
 
 /**
  * Represents an image in the Picasso language
@@ -34,11 +35,10 @@ public class Image extends ExpressionTreeNode {
             this.image = ImageIO.read(file);
 
             if (this.image == null) {
-                throw new IOException("Could not read image: " + filename);
+                throw new PicassoUserException("Could not read image: " + filename);
             }
         } catch (IOException e) {
-            System.err.println("Error loading image: " + filename);
-            e.printStackTrace();
+            throw new PicassoUserException("Error loading image: " + filename + " " + e.getMessage());
         }
     }
 
