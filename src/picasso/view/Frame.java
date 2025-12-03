@@ -8,11 +8,14 @@ import picasso.model.Pixmap;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
+import java.awt.Color;
+import javax.swing.JLabel;
+
 /**
  * Main container for the Picasso application
  *
  * @author Robert Duvall (rcd@cs.duke.edu)
- * 
+ * @author Christian Hindsberg 
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -29,10 +32,21 @@ public class Frame extends JFrame {
 		commands.add("Read", new FileReader(commands));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator(commands)));
 		commands.add("Save", new Writer());
+		
+		//Error handling display 	        
+		JLabel statusLabel = commands.getStatusLabel();
+		statusLabel.setForeground(Color.RED);
+		statusLabel.setPreferredSize(new Dimension(400, 20));
+		
 
 		// add our container to Frame and show it
 		getContentPane().add(canvas, BorderLayout.CENTER);
 		getContentPane().add(commands, BorderLayout.NORTH);
+		getContentPane().add(statusLabel, BorderLayout.SOUTH);//makes errors appear at bottom
+		
 		pack();
 	}
 }
+
+
+
