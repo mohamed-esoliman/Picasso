@@ -15,6 +15,7 @@ import picasso.parser.language.expressions.*;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.operations.PlusToken;
+import picasso.parser.tokens.operations.TimesToken;
 
 /**
  * Tests of creating an expression tree from a string expression. Will have
@@ -83,9 +84,9 @@ public class ExpressionTreeGeneratorTests {
 		Stack<Token> expected = new Stack<>();
 		expected.push(new IdentifierToken("x"));
 		expected.push(new IdentifierToken("y"));
-		expected.push(new IdentifierToken("x"));
-		expected.push(new MultiplyToken());
 		expected.push(new PlusToken());
+		expected.push(new IdentifierToken("x"));
+		expected.push(new TimesToken());
 
 		assertEquals(expected, stack);
 	}
