@@ -23,7 +23,7 @@ public class ColorAnalyzer implements SemanticAnalyzerInterface {
 		Token t = tokens.pop();
 		if( ! ( t instanceof ColorToken )) {
 			// XXX: Look into this more.  Is this even possible?
-			throw new ParseException("Expected a color");
+			throw new PicassoUserException("Expected a color");
 		}
 		ColorToken ct = (ColorToken) t;
 		return new RGBColor( ct.getRed(), ct.getGreen(), ct.getBlue());

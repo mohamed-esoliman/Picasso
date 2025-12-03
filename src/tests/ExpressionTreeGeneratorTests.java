@@ -89,7 +89,7 @@ public class ExpressionTreeGeneratorTests {
 
 		assertEquals(expected, stack);
 	}
-
+	
 	@Test
 	public void floorFunctionTests() {
 		ExpressionTreeNode e = parser.makeExpression("floor( x )");
