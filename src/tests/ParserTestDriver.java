@@ -3,7 +3,7 @@ package tests;
 import java.io.InputStreamReader;
 import java.util.Scanner;
 
-import picasso.parser.ParseException;
+import picasso.parser.PicassoUserException;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
 
@@ -39,7 +39,7 @@ public class ParserTestDriver {
 				try {
 					ExpressionTreeNode expression = parser.makeExpression(line);
 					System.out.println("Created expression: " + expression);
-				} catch (ParseException e) {
+				} catch (PicassoUserException e) {
 					System.out.println("Invalid expression: " + line
 							+ "\n --- " + e.getMessage());
 				}

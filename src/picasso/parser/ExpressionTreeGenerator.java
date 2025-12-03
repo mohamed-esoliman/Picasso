@@ -45,7 +45,7 @@ public class ExpressionTreeGenerator {
 		ExpressionTreeNode root = semAnalyzer.generateExpressionTree(postfix);
 
 		if (!postfix.isEmpty()) {
-			throw new ParseException("Extra operands without operators or functions");
+			throw new PicassoUserException("Extra operands without operators or functions");
 		}
 		return root;
 	}
@@ -129,7 +129,7 @@ public class ExpressionTreeGenerator {
 				// If no left parentheses are encountered, either the
 				// separator was misplaced or parentheses were mismatched.
 				if (operators.isEmpty() || !(operators.peek() instanceof LeftParenToken)) {
-					throw new ParseException("Parentheses were mismatched.");
+					throw new PicassoUserException("Parentheses were mismatched.");
 				}
 
 			} else if (token instanceof LeftParenToken) {
@@ -145,7 +145,7 @@ public class ExpressionTreeGenerator {
 				// Pop the left parenthesis from the stack, but not onto the
 				// output queue.
 				if (operators.isEmpty()) {
-					throw new ParseException("Missing (");
+					throw new PicassoUserException("Missing (");
 				}
 				operators.pop();
 
@@ -169,7 +169,7 @@ public class ExpressionTreeGenerator {
 			Token top = operators.peek();
 
 			if (top.equals(CharTokenFactory.getToken('(')) || top.equals(CharTokenFactory.getToken(')'))) {
-				throw new ParseException("Mismatched Parentheses");
+				throw new PicassoUserException("Mismatched Parentheses");
 			}
 			postfixResult.push(operators.pop());
 		}
