@@ -31,24 +31,24 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 			
 			// Realized that we can enter this case if either the left or right hand side is empty
 			// For now I could not figure out how to determine whether the left or the right is empty
-			throw new IllegalArgumentException("Both left hand side and right hand side of assignment cannot be empty");
+			throw new PicassoUserException("Both left hand side and right hand side of assignment cannot be empty");
 		}
 		
 		// Can not have more than one token
 		if (tokens.size() > 1) {
-			throw new IllegalArgumentException("Left hand side of assignment can not have more than one token");
+			throw new PicassoUserException("Left hand side of assignment can not have more than one token");
 		}
 		
 		// Ensure the token we have is an Identifier token 
 		if (!(tokens.peek() instanceof IdentifierToken)) {
-			throw new IllegalArgumentException("Left hand side is not a valid variable");
+			throw new PicassoUserException("Left hand side is not a valid variable");
 		}
 
 		IdentifierToken variableName = (IdentifierToken) tokens.peek();
 
 		// Ensure the token we have is not x or y since they are reserved
 		if(variableName.getName().equals("x") || variableName.getName().equals("y")){
-			throw new IllegalArgumentException("Can not reassign value of variable " 
+			throw new PicassoUserException("Can not reassign value of variable " 
 									+ variableName.getName());
 		}
 

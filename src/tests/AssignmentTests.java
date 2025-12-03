@@ -103,7 +103,7 @@ class AssignmentTests {
 			});
 		}
 
-		assertThrows(picasso.parser.ParseException.class, () -> {
+		assertThrows(picasso.parser.PicassoUserException.class, () -> {
 			parser.makeExpression("=").evaluate(0, 0);
 		});
 

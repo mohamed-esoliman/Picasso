@@ -43,16 +43,16 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 	/**
 	 * 
 	 * Method to get the expression associated with a variable.
-	 * Throws a NoSuchElementException if variable does not exist 
+	 * Throws a PicassoUserException if variable does not exist 
 	 * 
 	 * @param variableName the name of the variable we want to get the expression for  
 	 * @return ExpressionTreeNode representing the expression for the variable
 	 * @throws NoSuchElementException if the variable does not exists
 	 */
-	public static ExpressionTreeNode getIdToexpression(String variableName) throws IllegalArgumentException {
+	public static ExpressionTreeNode getIdToexpression(String variableName) throws PicassoUserException {
 		ExpressionTreeNode expression =  idToExpression.get(variableName);
 		if (expression == null) {
-			throw new IllegalArgumentException("Variable does not exist: " + variableName);
+			throw new PicassoUserException("Variable does not exist: " + variableName);
 		}
 		return expression;
 	}
