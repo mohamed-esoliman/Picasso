@@ -56,11 +56,11 @@ public class ImageWrap extends ExpressionTreeNode {
     /**
      * Returns a string representation of this ImageWrap
      * 
-     * @return A string in the format "ImageWrap(image, xExpression, yExpression)"
+     * @return A string in the format "ImageWrap("filename", xExpression, yExpression)"
      */
     @Override
     public String toString() {
-        return "ImageWrap(" + image + ", " + xExpression + ", " + yExpression + ")";
+        return "ImageWrap(\"" + image.getFilename() + "\", " + xExpression + ", " + yExpression + ")";
     }
 
     /**

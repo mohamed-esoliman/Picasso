@@ -52,7 +52,7 @@ class ImageClipTests {
         Image image = new Image(quote);
         ImageClip imageClip = new ImageClip(image, new X(), new Y());
 
-        assertEquals("ImageClip(\"foo.jpg\", x, y", imageClip.toString());
+        assertEquals("ImageClip(\"foo.jpg\", x, y)", imageClip.toString());
     }
 
     @Test

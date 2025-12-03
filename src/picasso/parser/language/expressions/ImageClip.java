@@ -55,11 +55,12 @@ public class ImageClip extends ExpressionTreeNode {
     /**
      * Returns a string representation of this ImageClip
      * 
-     * @return A string in the format "ImageClip(image, xExpression, yExpression)"
+     * @return A string in the format "ImageClip("filename", xExpression,
+     *         yExpression)"
      */
     @Override
     public String toString() {
-        return "ImageClip(" + image + ", " + xExpression + ", " + yExpression + ")";
+        return "ImageClip(\"" + image.getFilename() + "\", " + xExpression + ", " + yExpression + ")";
     }
 
     /**

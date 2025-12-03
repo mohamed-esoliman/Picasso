@@ -52,7 +52,7 @@ class ImageWrapTests {
         Image image = new Image(quote);
         ImageWrap imageWrap = new ImageWrap(image, new X(), new Y());
 
-        assertEquals("ImageWrap(\"foo.jpg\", x, y", imageWrap.toString());
+        assertEquals("ImageWrap(\"foo.jpg\", x, y)", imageWrap.toString());
     }
 
     @Test
