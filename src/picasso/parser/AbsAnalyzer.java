@@ -13,7 +13,7 @@ import picasso.parser.tokens.Token;
  * @author Kriya Shah
  * 
  */
-public class AbsoluteAnalyzer extends UnaryFunctionAnalyzer {
+public class AbsAnalyzer extends UnaryFunctionAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
