@@ -61,18 +61,18 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		parserName = PARSER_PACKAGE + "IdentifierAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
-	// Color mapping
-	tokenName = TOKENS_PACKAGE_NAME + "ColorToken";
-	parserName = PARSER_PACKAGE + "ColorAnalyzer";
-	addSemanticAnalyzerMapping(tokenName, parserName);
+		// Color mapping
+		tokenName = TOKENS_PACKAGE_NAME + "ColorToken";
+		parserName = PARSER_PACKAGE + "ColorAnalyzer";
+		addSemanticAnalyzerMapping(tokenName, parserName);
 
-	// Quote mapping (for quoted strings)
-	tokenName = TOKENS_PACKAGE_NAME + "QuoteToken";
-	parserName = PARSER_PACKAGE + "QuoteAnalyzer";
-	addSemanticAnalyzerMapping(tokenName, parserName);
+		// Quote mapping (for quoted strings)
+		tokenName = TOKENS_PACKAGE_NAME + "QuoteToken";
+		parserName = PARSER_PACKAGE + "QuoteAnalyzer";
+		addSemanticAnalyzerMapping(tokenName, parserName);
 
-	// TODO: Are there any others that should be added?
-	// Is there a better way to create this mapping?
+		// TODO: Are there any others that should be added?
+		// Is there a better way to create this mapping?
 	}
 
 	/**
