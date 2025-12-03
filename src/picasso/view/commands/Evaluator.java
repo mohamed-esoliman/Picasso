@@ -15,7 +15,7 @@ import picasso.parser.PicassoUserException;
  * 
  * @author Robert C Duvall
  * @author Sara Sprenkle
- * author Christian Hindsberg
+ * @author Christian Hindsberg
  */
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
