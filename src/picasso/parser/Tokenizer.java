@@ -112,13 +112,13 @@ public class Tokenizer {
 	 * @param rhs
 	 *            token being matched
 	 * @return the next read token
-	 * @throws ParseException
+	 * @throws PicassoUserException
 	 *             if match fails
 	 */
 	public Token match(Token rhs) {
 		Token result = getToken();
 		if (!result.equals(rhs)) {
-			throw new ParseException("expected " + rhs + " got " + result);
+			throw new PicassoUserException("expected " + rhs + " got " + result);
 		}
 		return nextToken();
 	}
