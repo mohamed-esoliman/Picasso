@@ -21,9 +21,11 @@ public class ExpressionTreeGenerator {
 
 	// TODO: Do these belong here?
 	private static final int CONSTANT = 0;
-	private static final int GROUPING = 1; // parentheses
 	private static final int ADD_OR_SUBTRACT = 2;
 	private static final int MULTIPLY_OR_DIVIDE = 3;
+	private static final int MODULO = 3;
+	private static final int EXPONENTIATE = 4;
+	
 
 	/**
 	 * Converts the given string into expression tree for easier manipulation.
@@ -192,9 +194,16 @@ public class ExpressionTreeGenerator {
 		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
 		// class that gives the order of operation?
 
-		if (token instanceof PlusToken)
+		if (token instanceof PlusToken || token instanceof MinusToken) {
 			return ADD_OR_SUBTRACT;
-		else
+		} else if (token instanceof TimesToken || token instanceof DivideToken) {
+			return MULTIPLY_OR_DIVIDE;
+		} else if (token instanceof ModuloToken) {
+			return MODULO;
+		} else if (token instanceof ExponentiateToken)
+			return EXPONENTIATE;
+		else {
 			return CONSTANT;
+		}
 	}
 }
