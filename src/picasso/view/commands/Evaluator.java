@@ -8,6 +8,7 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.util.Command;
 import picasso.view.ButtonPanel;
+import picasso.parser.PicassoUserException;
 
 /**
  * Evaluate an expression for each pixel in a image.
@@ -45,7 +46,7 @@ public class Evaluator implements Command<Pixmap> {
 				target.setColor(imageX, imageY, pixelColor);
 			}
 		}
-	}catch(picasso.parser.PicassoUserException e) {
+	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
 		
 		
