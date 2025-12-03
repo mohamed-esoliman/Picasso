@@ -54,7 +54,7 @@ public class ModuloTests {
 
 	@Test
 	public void moduloFunctionTests() {
-		ExpressionTreeNode result = parser.makeExpression("modulo(x, y)");
+		ExpressionTreeNode result = parser.makeExpression("x % y");
 		assertEquals(new Modulo(new X(), new Y()), result);
 	}
 
