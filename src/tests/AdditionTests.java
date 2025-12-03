@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Absolute;
+import picasso.parser.language.expressions.Abs;
 import picasso.parser.language.expressions.Addition;
 import picasso.parser.language.expressions.Floor;
 import picasso.parser.language.expressions.RGBColor;
@@ -74,7 +74,7 @@ public class AdditionTests {
 		assertEquals(new Addition(new X(), new Y()), e);
 
 		e = parser.makeExpression("addition( absolute(x), y )");
-		assertEquals(new Addition(new Absolute(new X()), new Y()), e);
+		assertEquals(new Addition(new Abs(new X()), new Y()), e);
 	}
 
 	@Test
