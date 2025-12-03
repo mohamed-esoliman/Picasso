@@ -16,6 +16,7 @@ import picasso.util.NamedCommand;
  * image.
  * 
  * @author Robert C Duvall
+ * @author Kriya Shah
  * @author Christian Hindsberg
  */
 @SuppressWarnings("serial")
@@ -59,6 +60,14 @@ public class ButtonPanel extends JPanel {
 	   
 	    public String getExpressionText() {
 	        return expressionField.getText();
+	    }
+	    
+	    /**
+	     * Sets the text in the input.
+	     * @param text the text to enter into the input field.
+	     */
+	    public void setExpressionText(String text) {
+	    	expressionField.setText(text);
 	    }
 
 	/**
