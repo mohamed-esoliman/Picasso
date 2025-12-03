@@ -16,11 +16,16 @@ import picasso.util.NamedCommand;
  * image.
  * 
  * @author Robert C Duvall
+ * @author Kriya Shah
+ * @author Christian Hindsberg
  */
 @SuppressWarnings("serial")
 public class ButtonPanel extends JPanel {
+	private JButton evaluateButton;//to make enter work 
 	private Canvas myView;
 	private JTextField expressionField;//for input
+	private JLabel statusLabel = new JLabel(" ");//error displaying
+
 
 	/**
 	 * Create panel that will update the given picasso.view.
@@ -34,12 +39,35 @@ public class ButtonPanel extends JPanel {
 	        expressionField = new JTextField(25);
 	        add(new JLabel("Expression:"));
 	        add(expressionField);
+	        
+	        expressionField.addActionListener(new ActionListener() {
+	            public void actionPerformed(ActionEvent e) {
+	                if (evaluateButton != null) {
+	                    evaluateButton.doClick();
+	                }
+	            }
+	        });
+	        
+	        
+	       //Error handling display 	        
+	        statusLabel.setForeground(java.awt.Color.RED);
+	        add(statusLabel);
 	    }
+	    
+	    
 	//getter for other functions to get input
 	    
 	   
 	    public String getExpressionText() {
 	        return expressionField.getText();
+	    }
+	    
+	    /**
+	     * Sets the text in the input.
+	     * @param text the text to enter into the input field.
+	     */
+	    public void setExpressionText(String text) {
+	    	expressionField.setText(text);
 	    }
 
 	/**
@@ -51,14 +79,18 @@ public class ButtonPanel extends JPanel {
 	 */
 	public void add(String buttonText, final Command<Pixmap> action) {
 		JButton button = new JButton(buttonText);
-		button.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				action.execute(myView.getPixmap());
-				myView.refresh();
-			}
-		});
-		add(button);
+		if (buttonText.equalsIgnoreCase("Evaluate")) {
+	        evaluateButton = button;
+	    }
+
+	    button.addActionListener(e -> {
+	        action.execute(myView.getPixmap());
+	        myView.refresh();
+	    });
+
+	    add(button);
 	}
+	
 
 	/**
 	 * Add the given Command as a button. The button's text will be the given
@@ -69,4 +101,10 @@ public class ButtonPanel extends JPanel {
 	public void add(NamedCommand<Pixmap> action) {
 		add(action.getName(), action);
 	}
+	
+	//Error-for evaluator
+	public void displayError(String msg) {
+	    statusLabel.setText(msg);
+	}
+
 }

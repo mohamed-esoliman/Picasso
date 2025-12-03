@@ -66,6 +66,11 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		parserName = PARSER_PACKAGE + "ColorAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
+		// Quote mapping (for quoted strings)
+		tokenName = TOKENS_PACKAGE_NAME + "QuoteToken";
+		parserName = PARSER_PACKAGE + "QuoteAnalyzer";
+		addSemanticAnalyzerMapping(tokenName, parserName);
+
 		// TODO: Are there any others that should be added?
 		// Is there a better way to create this mapping?
 	}
@@ -82,20 +87,20 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		try {
 			tokenClass = Class.forName(tokenName);
 		} catch (ClassNotFoundException e) {
-			throw new ParseException(tokenName + " not found " + e);
+			throw new PicassoUserException(tokenName + " not found " + e);
 		}
 
 		SemanticAnalyzerInterface p = null;
 		try {
 			p = (SemanticAnalyzerInterface) Class.forName(semanticAnalyzerName).getDeclaredConstructor().newInstance();
 		} catch (ClassNotFoundException e) {
-			throw new ParseException(semanticAnalyzerName + " not found " + e);
+			throw new PicassoUserException(semanticAnalyzerName + " not found " + e);
 		} catch (InstantiationException e) {
-			throw new ParseException(semanticAnalyzerName + " not instantiated " + e);
+			throw new PicassoUserException(semanticAnalyzerName + " not instantiated " + e);
 		} catch (IllegalAccessException e) {
-			throw new ParseException(semanticAnalyzerName + " not creatable " + e);
+			throw new PicassoUserException(semanticAnalyzerName + " not creatable " + e);
 		} catch (IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
-			throw new ParseException(semanticAnalyzerName + " not creatable " + e);
+			throw new PicassoUserException(semanticAnalyzerName + " not creatable " + e);
 		}
 
 		// if we got to here, we're good to go
@@ -149,14 +154,14 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 
 		if (tokens.isEmpty()) {
-			throw new ParseException("Expected another argument.");
+			throw new PicassoUserException("Expected another argument.");
 		}
 
 		// Find the appropriate semantic analyzer for the top token.
 		Token t = tokens.peek();
 		SemanticAnalyzerInterface analyzer = tokenToSemAnalyzer.get(t.getClass());
 		if (analyzer == null) {
-			throw new ParseException("No semantic analyzer for " + t.getClass());
+			throw new PicassoUserException("No semantic analyzer for " + t.getClass());
 		}
 		return analyzer.generateExpressionTree(tokens);
 	}

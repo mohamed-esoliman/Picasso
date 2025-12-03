@@ -8,12 +8,14 @@ import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.util.Command;
 import picasso.view.ButtonPanel;
+import picasso.parser.PicassoUserException;
 
 /**
  * Evaluate an expression for each pixel in a image.
  * 
  * @author Robert C Duvall
  * @author Sara Sprenkle
+ * @author Christian Hindsberg
  */
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
@@ -28,7 +30,10 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Evaluate an expression for each point in the image.
 	 */
+	
 	public void execute(Pixmap target) {
+		
+	try {
 		// create the expression to evaluate just once
 		ExpressionTreeNode expr = createExpression();
 		// evaluate it for each pixel
@@ -41,6 +46,11 @@ public class Evaluator implements Command<Pixmap> {
 				target.setColor(imageX, imageY, pixelColor);
 			}
 		}
+	} catch(PicassoUserException e) {
+	    buttonPanel.displayError(e.getMessage());
+		
+		
+	}
 	}
 
 	/**

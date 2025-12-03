@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 
-import picasso.parser.ParseException;
+import picasso.parser.PicassoUserException;
 import picasso.parser.ExpressionTreeGenerator;
 
 /**
@@ -26,56 +26,56 @@ public class ErrorParsedEvaluatedTests {
 
 	@Test
 	public void errorConstantExpressionTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("- 7");
 		});
 	}
 
 	@Test
 	public void errorUnrecognizedInputTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("a");
 		});
 	}
 
 	@Test
 	public void errorTooFewArgsTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("( .7 + )");
 		});
 	}
 
 	@Test
 	public void errorExtraOperandTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("( .7 + .3 .5)");
 		});
 	}
 
 	@Test
 	public void errorExtraOperandTest2() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("( .7 * .3 ) .5");
 		});
 	}
 
 	@Test
 	public void errorMissingRightParenTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("( .7 * .3");
 		});
 	}
 
 	@Test
 	public void errorMissingLeftParenTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression(".7 * .3 )");
 		});
 	}
 	
 	@Test
 	public void errorMissingFunctionParenTest() {
-		assertThrows(ParseException.class, () -> {
+		assertThrows(PicassoUserException.class, () -> {
 			parser.makeExpression("floor(x");
 		});
 	}

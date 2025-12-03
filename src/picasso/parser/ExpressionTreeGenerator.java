@@ -16,10 +16,12 @@ import picasso.parser.tokens.operations.*;
  * @author former student solution
  * @author Robert C. Duvall (added comments, exceptions)
  * @author Sara Sprenkle modified for Picasso
+ * @author Kidus Tegene
  */
 public class ExpressionTreeGenerator {
 
 	// TODO: Do these belong here?
+	private static final int ASSIGNMENT = -1;
 	private static final int CONSTANT = 0;
 	private static final int GROUPING = 1; // parentheses
 	private static final int ADD_OR_SUBTRACT = 2;
@@ -45,7 +47,7 @@ public class ExpressionTreeGenerator {
 		ExpressionTreeNode root = semAnalyzer.generateExpressionTree(postfix);
 
 		if (!postfix.isEmpty()) {
-			throw new ParseException("Extra operands without operators or functions");
+			throw new PicassoUserException("Extra operands without operators or functions");
 		}
 		return root;
 	}
@@ -95,6 +97,8 @@ public class ExpressionTreeGenerator {
 				postfixResult.push(token);
 			} else if (token instanceof IdentifierToken) {
 				postfixResult.push(token);
+			} else if (token instanceof QuoteToken) {
+				postfixResult.push(token);
 			} else if (token instanceof FunctionToken) {
 				operators.push(token);
 			} else if (token instanceof OperationInterface) {
@@ -129,7 +133,7 @@ public class ExpressionTreeGenerator {
 				// If no left parentheses are encountered, either the
 				// separator was misplaced or parentheses were mismatched.
 				if (operators.isEmpty() || !(operators.peek() instanceof LeftParenToken)) {
-					throw new ParseException("Parentheses were mismatched.");
+					throw new PicassoUserException("Parentheses were mismatched.");
 				}
 
 			} else if (token instanceof LeftParenToken) {
@@ -145,7 +149,7 @@ public class ExpressionTreeGenerator {
 				// Pop the left parenthesis from the stack, but not onto the
 				// output queue.
 				if (operators.isEmpty()) {
-					throw new ParseException("Missing (");
+					throw new PicassoUserException("Missing (");
 				}
 				operators.pop();
 
@@ -169,7 +173,7 @@ public class ExpressionTreeGenerator {
 			Token top = operators.peek();
 
 			if (top.equals(CharTokenFactory.getToken('(')) || top.equals(CharTokenFactory.getToken(')'))) {
-				throw new ParseException("Mismatched Parentheses");
+				throw new PicassoUserException("Mismatched Parentheses");
 			}
 			postfixResult.push(operators.pop());
 		}
@@ -192,9 +196,13 @@ public class ExpressionTreeGenerator {
 		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
 		// class that gives the order of operation?
 
-		if (token instanceof PlusToken)
+		if (token instanceof PlusToken) {
 			return ADD_OR_SUBTRACT;
-		else
+		} else if (token instanceof AssignmentToken) {
+			return ASSIGNMENT; 
+		}
+		else {
 			return CONSTANT;
+		}
 	}
 }

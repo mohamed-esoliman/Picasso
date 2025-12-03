@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
-import picasso.parser.ParseException;
+import picasso.parser.PicassoUserException;
 import picasso.parser.language.BuiltinFunctionsReader;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftBracketToken;
@@ -28,34 +28,34 @@ public class TokenFactory {
 			int result = tokenizer.nextToken();
 
 			switch (result) {
-			case StreamTokenizer.TT_EOF:
-				return EOFToken.getInstance();
-			case StreamTokenizer.TT_NUMBER:
-				return new NumberToken(tokenizer.nval);
-			case StreamTokenizer.TT_WORD:
+				case StreamTokenizer.TT_EOF:
+					return EOFToken.getInstance();
+				case StreamTokenizer.TT_NUMBER:
+					return new NumberToken(tokenizer.nval);
+				case StreamTokenizer.TT_WORD:
 
-				Token t = tokenNameToToken.get(tokenizer.sval);
+					Token t = tokenNameToToken.get(tokenizer.sval);
 
-				// If there is no token with a function name, the token must be
-				// an identifier
-				if (t == null) {
-					return new IdentifierToken(tokenizer.sval);
-				}
-				return t;
-			case '[':
-				// parse a color token if it starts with a [
-				return parseColorToken(tokenizer);
-			default:
-				Token ct = CharTokenFactory.getToken(result);
+					// If there is no token with a function name, the token must be
+					// an identifier
+					if (t == null) {
+						return new IdentifierToken(tokenizer.sval);
+					}
+					return t;
+				case '[':
+					// parse a color token if it starts with a [
+					return parseColorToken(tokenizer);
+				case '"':
+					// Handle quoted strings
+					return new QuoteToken(tokenizer.sval);
+				default:
+					Token ct = CharTokenFactory.getToken(result);
 
-				return ct;
+					return ct;
 			}
-			
-			// TODO: Handle quoted strings
-			// Others?
 
 		} catch (IOException io) {
-			throw new ParseException("io problem " + io);
+			throw new PicassoUserException("io problem " + io);
 		}
 	}
 
@@ -68,31 +68,31 @@ public class TokenFactory {
 	private static ColorToken parseColorToken(StreamTokenizer tokenizer) {
 		Token r = parse(tokenizer);
 		if (!(r instanceof NumberToken)) {
-			throw new ParseException("Error parsing color, expected number");
+			throw new PicassoUserException("Error parsing color, expected number");
 		}
 
 		Token comma = parse(tokenizer);
 		if (!(comma instanceof CommaToken)) {
-			throw new ParseException("Error parsing color, expected ,");
+			throw new PicassoUserException("Error parsing color, expected ,");
 		}
 
 		Token g = parse(tokenizer);
 		if (!(g instanceof NumberToken)) {
-			throw new ParseException("Error parsing color, expected number");
+			throw new PicassoUserException("Error parsing color, expected number");
 		}
 		comma = parse(tokenizer);
 		if (!(comma instanceof CommaToken)) {
-			throw new ParseException("Error parsing color, expected ,");
+			throw new PicassoUserException("Error parsing color, expected ,");
 		}
 
 		Token b = parse(tokenizer);
 		if (!(b instanceof NumberToken)) {
-			throw new ParseException("Error parsing color, expected number");
+			throw new PicassoUserException("Error parsing color, expected number");
 		}
 
 		Token rightBracket = parse(tokenizer);
 		if (!(rightBracket instanceof RightBracketToken)) {
-			throw new ParseException("Error parsing color, expected ] got " + rightBracket);
+			throw new PicassoUserException("Error parsing color, expected ] got " + rightBracket);
 		}
 
 		NumberToken red = (NumberToken) r;
@@ -115,7 +115,7 @@ public class TokenFactory {
 			errorMsg += "Blue must be within range [-1,1].";
 		}
 		if (error) {
-			throw new ParseException(errorMsg);
+			throw new PicassoUserException(errorMsg);
 		}
 
 		return new ColorToken(red.value(), green.value(), blue.value());
@@ -143,19 +143,19 @@ public class TokenFactory {
 				t = (Token) tokenClass.getDeclaredConstructor().newInstance();
 				tokenNameToToken.put(function, t);
 			} catch (ClassNotFoundException e) {
-				throw new ParseException(tokenName + " not found " + e);
+				throw new PicassoUserException(tokenName + " not found " + e);
 			} catch (InstantiationException e) {
-				throw new ParseException(tokenName + " not instantiated " + e);
+				throw new PicassoUserException(tokenName + " not instantiated " + e);
 			} catch (IllegalAccessException e) {
-				throw new ParseException(tokenName + " not createable " + e);
+				throw new PicassoUserException(tokenName + " not createable " + e);
 			} catch (IllegalArgumentException e) {
-				throw new ParseException(tokenName + " not createable " + e);
+				throw new PicassoUserException(tokenName + " not createable " + e);
 			} catch (InvocationTargetException e) {
-				throw new ParseException(tokenName + " not createable " + e);
+				throw new PicassoUserException(tokenName + " not createable " + e);
 			} catch (NoSuchMethodException e) {
-				throw new ParseException(tokenName + " not createable " + e);
+				throw new PicassoUserException(tokenName + " not createable " + e);
 			} catch (SecurityException e) {
-				throw new ParseException(tokenName + " not createable " + e);
+				throw new PicassoUserException(tokenName + " not createable " + e);
 			}
 		}
 
