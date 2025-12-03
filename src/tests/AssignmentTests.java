@@ -98,7 +98,7 @@ class AssignmentTests {
 		String[] invalidAssignments = { "var", "var=", "var", "var=non_existent_var", "x=y", "y=x", "x=var", "y=var",
 				"+=x", "var=x=asdf=v" };
 		for (String invalidAssignment : invalidAssignments) {
-			assertThrows(IllegalArgumentException.class, () -> {
+			assertThrows(picasso.parser.PicassoUserException.class, () -> {
 				parser.makeExpression(invalidAssignment).evaluate(0, 0);
 			});
 		}
