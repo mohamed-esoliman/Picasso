@@ -54,7 +54,7 @@ public class ExponentiationTests {
 
 	@Test
 	public void exponentiationFunctionTests() {
-		ExpressionTreeNode result = parser.makeExpression("exponentiation(x, y)");
+		ExpressionTreeNode result = parser.makeExpression("x ^ y");
 		assertEquals(new Exponentiation(new X(), new Y()), result);
 	}
 

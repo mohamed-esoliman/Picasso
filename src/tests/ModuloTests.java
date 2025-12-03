@@ -54,7 +54,7 @@ public class ModuloTests {
 
 	@Test
 	public void moduloFunctionTests() {
-		ExpressionTreeNode result = parser.makeExpression("x % y");
+		ExpressionTreeNode result = parser.makeExpression ("x % y");
 		assertEquals(new Modulo(new X(), new Y()), result);
 	}
 
@@ -76,10 +76,9 @@ public class ModuloTests {
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
-		String expression = "modulo(x, y)";
+		String expression = "x % y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
-
-		assertEquals(new ModToken(), tokens.get(0));
+		assertEquals(new ModuloToken(), tokens.get(0));
 		assertEquals(new LeftParenToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new CommaToken(), tokens.get(3));

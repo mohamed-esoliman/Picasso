@@ -56,7 +56,7 @@ public class MultiplicationTests {
 
 	@Test
 	public void multiplicationFunctionTests() {
-		ExpressionTreeNode result = parser.makeExpression("multiplication(x, y)");
+		ExpressionTreeNode result = parser.makeExpression("x * y");
 		assertEquals(new Multiplication(new X(), new Y()), result);
 	}
 
@@ -78,7 +78,7 @@ public class MultiplicationTests {
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
-		String expression = "multiplication(x, y)";
+		String expression = "x * y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
 
 		assertEquals(new TimesToken(), tokens.get(0));

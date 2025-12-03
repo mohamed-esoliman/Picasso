@@ -9,8 +9,8 @@ import picasso.parser.tokens.chars.CharToken;
  * @author Brenda Iradukunda
  * 
  */
-public class ModToken extends CharToken implements OperationInterface {
-	public ModToken() {
+public class ModuloToken extends CharToken implements OperationInterface {
+	public ModuloToken() {
 		super(CharConstants.SLASH);
 	}
 }

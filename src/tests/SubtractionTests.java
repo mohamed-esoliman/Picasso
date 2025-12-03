@@ -55,7 +55,7 @@ public class SubtractionTests {
 
 	@Test
 	public void subtractionFunctionTests() {
-		ExpressionTreeNode result = parser.makeExpression("subtraction(x, y)");
+		ExpressionTreeNode result = parser.makeExpression("x - y");
 		assertEquals(new Subtraction(new X(), new Y()), result);
 	}
 
@@ -77,7 +77,7 @@ public class SubtractionTests {
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
-		String expression = "subtraction(x, y)";
+		String expression = "x - y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
 
 		assertEquals(new MinusToken(), tokens.get(0));

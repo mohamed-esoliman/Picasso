@@ -76,7 +76,7 @@ public class DivisionTests {
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
-		String expression = "division(x, y)";
+		String expression = "x / y";
 		List<Token> tokens = tokenizer.parseTokens(expression);
 
 		assertEquals(new DivideToken(), tokens.get(0));
