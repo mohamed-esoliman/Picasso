@@ -1,2 +1,7 @@
 +=Plus
+-=Minus
+*=Times
+/=Divide
+^=Exponentiate
+%=Modulo
 =Assignment

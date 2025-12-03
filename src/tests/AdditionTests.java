@@ -70,7 +70,7 @@ public class AdditionTests {
 
 	@Test
 	public void additionFunctionTests() {
-		ExpressionTreeNode e = parser.makeExpression("addition( x, y )");
+		ExpressionTreeNode e = parser.makeExpression("x + y");
 		assertEquals(new Addition(new X(), new Y()), e);
 
 		e = parser.makeExpression("addition( absolute(x), y )");
