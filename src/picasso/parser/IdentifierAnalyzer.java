@@ -9,6 +9,7 @@ import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
+import picasso.parser.language.expressions.*;
 
 /**
  * Handle an identifier token 
@@ -25,6 +26,36 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("x", new X());
 		idToExpression.put("y", new Y());
 	}
+	
+	
+	/**
+	 * Method to update our map idToExpression with new variable names
+	 * It is called for the execute() method of the Equal
+	 * 
+	 * @param variableName the variable that we are saving/assigning 
+	 * @param expression   the expression that we save to the variable
+	 */
+	public static void setIdToExpression(String variableName, ExpressionTreeNode expression) {
+		idToExpression.put(variableName, expression);
+	}
+	
+
+	/**
+	 * 
+	 * Method to get the expression associated with a variable.
+	 * Throws a PicassoUserException if variable does not exist 
+	 * 
+	 * @param variableName the name of the variable we want to get the expression for  
+	 * @return ExpressionTreeNode representing the expression for the variable
+	 * @throws NoSuchElementException if the variable does not exists
+	 */
+	public static ExpressionTreeNode getIdToexpression(String variableName) throws PicassoUserException {
+		ExpressionTreeNode expression =  idToExpression.get(variableName);
+		if (expression == null) {
+			throw new PicassoUserException("Variable does not exist: " + variableName);
+		}
+		return expression;
+	}
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
@@ -37,7 +68,8 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
 		// TODO : What should we do if we don't recognize the identifier?
 		// Is that an error? Or, could there a valid reason?
-		return null;
+		// Answer: (KIDUS) it could be the case that the variable has not been assigned yet
+		return new Variable(t.getName());
 	}
 
 }
