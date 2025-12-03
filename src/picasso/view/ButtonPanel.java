@@ -47,14 +47,27 @@ public class ButtonPanel extends JPanel {
 	                }
 	            }
 	        });
-	        
-	        
+	        //for the error message to not be permanent
+	        expressionField.addKeyListener(new java.awt.event.KeyAdapter() {
+	            public void keyTyped(java.awt.event.KeyEvent e) {
+	                statusLabel.setText(" ");
+	            }
+	        });
 	       //Error handling display 	        
 	        statusLabel.setForeground(java.awt.Color.RED);
+	        statusLabel.setPreferredSize(new java.awt.Dimension(400, 20));
 	        add(statusLabel);
 	    }
 	    
 	    
+	    //getter for testing the errordisplay
+	    public JLabel getStatusLabel() {
+	        return statusLabel;
+	    }
+	    
+		public String getErrorText() {
+		    return statusLabel.getText();
+		}
 	//getter for other functions to get input
 	    
 	   
