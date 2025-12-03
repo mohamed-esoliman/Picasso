@@ -20,7 +20,6 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.operations.ModToken;
 import picasso.parser.tokens.operations.ModuloToken;
 
 /**

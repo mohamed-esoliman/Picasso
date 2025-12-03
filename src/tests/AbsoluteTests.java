@@ -81,17 +81,17 @@ public class AbsoluteTests {
 
 	@Test
 	public void absoluteFunctionTests() {
-		ExpressionTreeNode e = parser.makeExpression("absolute( x )");
+		ExpressionTreeNode e = parser.makeExpression("abs(x)");
 		assertEquals(new Abs(new X()), e);
 
-		e = parser.makeExpression("absolute( addition(x, y) )");
+		e = parser.makeExpression("abs(x + y)");
 		assertEquals(new Abs(new Addition(new X(), new Y())), e);
 	}
 
 	@Test
 	public void testToString() {
 		ExpressionTreeNode absolute = new Abs(new Y());
-		assertEquals("Absolute(y)", absolute.toString());
+		assertEquals("Abs(y)", absolute.toString());
 	}
 
 	@Test
@@ -114,7 +114,7 @@ public class AbsoluteTests {
 
 	@Test
 	public void testTokenizeBasicFunctionExpression() {
-		String expression = "absolute(x)";
+		String expression = "abs(x)";
 		List<Token> tokens = tokenizer.parseTokens(expression);
 		assertEquals(new AbsToken(), tokens.get(0));
 		assertEquals(new LeftParenToken(), tokens.get(1));
