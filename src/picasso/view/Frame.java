@@ -16,6 +16,7 @@ import javax.swing.JLabel;
  *
  * @author Robert Duvall (rcd@cs.duke.edu)
  * @author Christian Hindsberg 
+ * @author Kriya Shah
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
@@ -28,9 +29,11 @@ public class Frame extends JFrame {
 
 		// add commands to test here
 		ButtonPanel commands = new ButtonPanel(canvas);
+		Evaluator evaluator = new Evaluator(commands);
+		
 		commands.add("Open", new Reader());
-		commands.add("Read", new FileReader(commands));
-		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, new Evaluator(commands)));
+		commands.add("Read", new FileReader(commands, evaluator));
+		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, evaluator));
 		commands.add("Save", new Writer());
 		
 		//Error handling display 	        
