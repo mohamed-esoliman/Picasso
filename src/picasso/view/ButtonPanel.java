@@ -4,6 +4,7 @@ import javax.swing.JTextField;
 import javax.swing.JLabel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.Color;
 import javax.swing.JPanel;
 import javax.swing.JButton;
 
@@ -114,7 +115,19 @@ public class ButtonPanel extends JPanel {
 	
 	//Error-for evaluator
 	public void displayError(String msg) {
-	    statusLabel.setText(msg);
+		statusLabel.setForeground(Color.RED);
+	    statusLabel.setText(" " + msg);
+	}
+	
+	/*
+	 * Status info for non-errors
+	 * Used to let user know if they successfully assign a variable
+	 * 
+	 * @param msg the string that we display to the user
+	 */
+	public void displayStatus(String msg) {
+		statusLabel.setForeground(Color.GREEN.darker());
+	    statusLabel.setText(" " + msg);
 	}
 
 }
