@@ -25,6 +25,7 @@ import picasso.parser.tokens.chars.LeftParenToken;
 import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.functions.AdditionToken;
 import picasso.parser.tokens.operations.ExponentiateToken;
+import picasso.parser.tokens.operations.PlusToken;
 
 /**
  * Class that uses JUnit5 to test the binary function, Addition.
@@ -108,7 +109,7 @@ public class AdditionTests {
 		List<Token> tokens = tokenizer.parseTokens(expression);
 		assertEquals(new IdentifierToken("x"), tokens.get(0));
 		
-		assertEquals(new AdditionToken(), tokens.get(1));
+		assertEquals(new PlusToken(), tokens.get(1));
 		
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
 		
