@@ -11,6 +11,13 @@ import picasso.parser.tokens.chars.CharToken;
  */
 public class DivideToken extends CharToken implements OperationInterface {
 	public DivideToken() {
-		super(CharConstants.MOD);
+		super(CharConstants.SLASH);
+	}
+
+	/*
+	 * Returns the order of operation
+	 */
+	public int orderOfOperation() {
+		return OperationInterface.MULTIPLY_OR_DIVIDE;
 	}
 }

@@ -114,8 +114,10 @@ public class ExpressionTreeGenerator {
 				 * 
 				 * pop o2 off the stack, onto the output queue;
 				 */
+				OperationInterface tokenOperation = (OperationInterface) token;
+				
 				while (!operators.isEmpty() && !(operators.peek() instanceof LeftParenToken)
-						&& orderOfOperation(token) <= orderOfOperation(operators.peek())) {
+						&& tokenOperation.orderOfOperation() <= ((OperationInterface) operators.peek()).orderOfOperation()) {
 					postfixResult.push(operators.pop());
 				}
 
@@ -181,31 +183,5 @@ public class ExpressionTreeGenerator {
 		// System.out.println(postfixResult);
 		return postfixResult;
 
-	}
-
-	/**
-	 * Returns the order of operation for the given token
-	 * 
-	 * @param token the token whose order of operation is being requested.
-	 * @return the order of operation for the given token
-	 */
-	private int orderOfOperation(Token token) {
-
-		// TODO: Need to finish with other operators.
-
-		// TODO: DISCUSS: Is it better to have a method in the OperatorToken
-		// class that gives the order of operation?
-
-		if (token instanceof PlusToken || token instanceof MinusToken) {
-			return ADD_OR_SUBTRACT;
-		} else if (token instanceof TimesToken || token instanceof DivideToken) {
-			return MULTIPLY_OR_DIVIDE;
-		} else if (token instanceof ModuloToken) {
-			return MODULO;
-		} else if (token instanceof ExponentiateToken)
-			return EXPONENTIATE;
-		else {
-			return CONSTANT;
-		}
 	}
 }

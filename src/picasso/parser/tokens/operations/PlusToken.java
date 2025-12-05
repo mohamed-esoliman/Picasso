@@ -11,4 +11,12 @@ public class PlusToken extends CharToken implements OperationInterface {
 	public PlusToken() {
 		super(CharConstants.PLUS);
 	}
+
+	
+	/*
+	 * Returns the order of operation
+	 */
+	public int orderOfOperation() {
+		return OperationInterface.ADD_OR_SUBTRACT;
+	}
 }
