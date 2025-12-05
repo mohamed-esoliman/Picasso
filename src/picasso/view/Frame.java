@@ -34,7 +34,9 @@ public class Frame extends JFrame {
 		canvas.setSize(size);
 
 		// add commands to test here
-		commands = new ButtonPanel(canvas);
+		ButtonPanel commands = new ButtonPanel(canvas);
+		Evaluator evaluator = new Evaluator(commands);
+
 		commands.add("Open", new Reader());
 		commands.add("Read", new FileReader(commands, evaluator));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, evaluator));
