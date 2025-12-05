@@ -5,6 +5,8 @@ import javax.swing.JLabel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.Color;
+import java.awt.Point;
+
 import javax.swing.JPanel;
 import javax.swing.JButton;
 
@@ -129,5 +131,28 @@ public class ButtonPanel extends JPanel {
 		statusLabel.setForeground(Color.GREEN.darker());
 	    statusLabel.setText(" " + msg);
 	}
+	
+	/*
+	 * Sets a new DEBUG information. When user clicks on the canvas, 
+	 * they see the x and y values with their corresponding RGB colors
+	 * 
+	 * @param clickPoint the point that the user clicked on the canvas
+	 * @param pixMap the object that has the picture where we get the color values from
+	 */
+	public void displayDebug(Point clickPoint, Pixmap pixmap) {
+		Color pointColor = pixmap.getColor(clickPoint.x, clickPoint.y); 
+
+		// Using string builder just to make it easy to read but it can just be one long string aswell
+		StringBuilder msg = new StringBuilder();
+		msg.append("DEBUG STATUS: X=" + clickPoint.x);
+		msg.append(", Y=" + clickPoint.y);
+		msg.append(". Evaluated colors: Red=" + pointColor.getRed());
+		msg.append(", Green=" + pointColor.getGreen());
+		msg.append(", Blue=" + pointColor.getBlue());
+		
+		statusLabel.setForeground(Color.MAGENTA.darker());
+	    statusLabel.setText(" " + msg.toString());
+	}
+	
 
 }

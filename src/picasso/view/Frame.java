@@ -21,18 +21,34 @@ import javax.swing.JLabel;
 public class Frame extends JFrame {
 	
 	private static ButtonPanel commands;
+	private static Canvas canvas;
 	
+	
+	/*
+	 * Getter for the button panel
+	 */
 	public static ButtonPanel getButtonPanel() {
 		return commands;
+	}
+	
+	
+	/*
+	 * Getter for the canvas
+	 */
+	public static Canvas getCanvas() {
+		return canvas;
 	}
 	
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
 		// create GUI components
-		Canvas canvas = new Canvas(this);
+		canvas = new Canvas(this);
 		canvas.setSize(size);
-
+		
+		// listener for the mouse hover debug feature
+		canvas.addMouseListener(new CanvasMouseListener());
+		
 		// add commands to test here
 		commands = new ButtonPanel(canvas);
 		Evaluator evaluator = new Evaluator(commands);
