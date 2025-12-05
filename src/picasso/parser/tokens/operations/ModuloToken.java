@@ -11,6 +11,13 @@ import picasso.parser.tokens.chars.CharToken;
  */
 public class ModuloToken extends CharToken implements OperationInterface {
 	public ModuloToken() {
-		super(CharConstants.SLASH);
+		super(CharConstants.MOD);
+	}
+	
+	/*
+	 * Returns the order of operation
+	 */
+	public int orderOfOperation() {
+		return OperationInterface.MODULO;
 	}
 }

@@ -13,4 +13,11 @@ public class MinusToken extends CharToken implements OperationInterface {
 	public MinusToken() {
 		super(CharConstants.MINUS);
 	}
+	
+	/*
+	 * Returns the order of operation
+	 */
+	public int orderOfOperation() {
+		return OperationInterface.ADD_OR_SUBTRACT;
+	}
 }

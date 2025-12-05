@@ -12,8 +12,16 @@ import picasso.parser.tokens.chars.CharToken;
  */
 
 public class AssignmentToken extends CharToken implements OperationInterface {
+	
 	public AssignmentToken() {
 		super(CharConstants.EQUAL);
+	}
+	
+	/*
+	 * Returns the order of operation
+	 */
+	public int orderOfOperation() {
+		return OperationInterface.ASSIGNMENT;
 	}
 }
 
