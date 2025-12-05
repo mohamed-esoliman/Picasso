@@ -7,24 +7,17 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Mohamed Soliman
  */
-public class ImageClip extends ExpressionTreeNode {
-
-    private Image image;
-    private ExpressionTreeNode xExpression;
-    private ExpressionTreeNode yExpression;
+public class ImageClip extends ImageFunction {
 
     /**
-     * Constructs an ImageClip expression with the specified image and coordinate
-     * expressions
+     * Constructs an ImageClip expression with the specified image and expressions
      *
      * @param image       The image to be clipped
      * @param xExpression The x-coordinate expression
      * @param yExpression The y-coordinate expression
      */
     public ImageClip(Image image, ExpressionTreeNode xExpression, ExpressionTreeNode yExpression) {
-        this.image = image;
-        this.xExpression = xExpression;
-        this.yExpression = yExpression;
+        super(image, xExpression, yExpression);
     }
 
     /**
@@ -50,36 +43,5 @@ public class ImageClip extends ExpressionTreeNode {
 
         // Evaluate the image at the clamped coordinates
         return image.evaluate(xClamped, yClamped);
-    }
-
-    /**
-     * Returns a string representation of this ImageClip
-     * 
-     * @return A string in the format "ImageClip("filename", xExpression,
-     *         yExpression)"
-     */
-    @Override
-    public String toString() {
-        return "ImageClip(\"" + image.getFilename() + "\", " + xExpression + ", " + yExpression + ")";
-    }
-
-    /**
-     * Checks if this ImageClip equals another object
-     * 
-     * @param obj the object to compare with
-     * @return true if the ImageClips are equal, false otherwise
-     */
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ImageClip)) {
-            return false;
-        }
-        ImageClip other = (ImageClip) obj;
-        return image.equals(other.image)
-                && xExpression.equals(other.xExpression)
-                && yExpression.equals(other.yExpression);
     }
 }

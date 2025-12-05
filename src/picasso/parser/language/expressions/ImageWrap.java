@@ -7,11 +7,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Mohamed Soliman
  */
-public class ImageWrap extends ExpressionTreeNode {
-
-    private Image image;
-    private ExpressionTreeNode xExpression;
-    private ExpressionTreeNode yExpression;
+public class ImageWrap extends ImageFunction {
 
     /**
      * Constructs an ImageWrap expression with the specified image and coordinate
@@ -22,9 +18,7 @@ public class ImageWrap extends ExpressionTreeNode {
      * @param yExpression The y-coordinate expression
      */
     public ImageWrap(Image image, ExpressionTreeNode xExpression, ExpressionTreeNode yExpression) {
-        this.image = image;
-        this.xExpression = xExpression;
-        this.yExpression = yExpression;
+        super(image, xExpression, yExpression);
     }
 
     /**
@@ -51,35 +45,5 @@ public class ImageWrap extends ExpressionTreeNode {
 
         // Evaluate the image at the wrapped coordinates
         return image.evaluate(xWrapped, yWrapped);
-    }
-
-    /**
-     * Returns a string representation of this ImageWrap
-     * 
-     * @return A string in the format "ImageWrap("filename", xExpression, yExpression)"
-     */
-    @Override
-    public String toString() {
-        return "ImageWrap(\"" + image.getFilename() + "\", " + xExpression + ", " + yExpression + ")";
-    }
-
-    /**
-     * Checks if this ImageWrap equals another object
-     * 
-     * @param obj the object to compare with
-     * @return true if the ImageWraps are equal, false otherwise
-     */
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ImageWrap)) {
-            return false;
-        }
-        ImageWrap other = (ImageWrap) obj;
-        return image.equals(other.image)
-                && xExpression.equals(other.xExpression)
-                && yExpression.equals(other.yExpression);
     }
 }
