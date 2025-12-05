@@ -11,7 +11,7 @@ import picasso.parser.tokens.Token;
  * 
  * @author Kriya Shah
  */
-public abstract class BinaryFunctionAnalyzer implements SemanticAnalyzerInterface {
+public abstract class BinaryOperationAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
