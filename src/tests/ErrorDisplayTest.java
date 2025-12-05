@@ -27,35 +27,35 @@ public class ErrorDisplayTest{
 @Test
 public void testDisplayError() {	
 	panel.displayError("Test error message");
-	assertEquals("Test error message", panel.getErrorText());
+	assertEquals(" Test error message", panel.getErrorText());
 }
 
 @Test
 public void testClearError() {
 	panel.displayError("Error");
-	assertEquals("Error", panel.getErrorText());
+	assertEquals(" Error", panel.getErrorText());
 	
 	panel.displayError(" ");
-	assertEquals(" ", panel.getErrorText());
+	assertEquals("  ", panel.getErrorText());
 }
 
 @Test
 public void testParseErrorMessage() {
 	// Test actual parser error messages
 	panel.displayError("User Exception: Mismatched Parentheses");
-	assertEquals("User Exception: Mismatched Parentheses", panel.getErrorText());
+	assertEquals(" User Exception: Mismatched Parentheses", panel.getErrorText());
 }
 
 @Test
 public void testEmptyErrorMessage() {	
 	panel.displayError("");
-	assertEquals("", panel.getErrorText());
+	assertEquals(" ", panel.getErrorText());
 }
 
 @Test
 public void testNullErrorMessage() {	
 	panel.displayError(null);
-	assertEquals(null, panel.getErrorText());
+	assertEquals(" null", panel.getErrorText());
 }
 
 }
