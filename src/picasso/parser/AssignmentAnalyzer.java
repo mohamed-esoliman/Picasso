@@ -6,6 +6,7 @@ import java.util.Stack;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 import picasso.parser.tokens.Token;
+import picasso.view.ButtonPanel;
 import picasso.parser.tokens.*;
 
 /**
@@ -55,6 +56,11 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 		IdentifierToken var = (IdentifierToken) tokens.pop();
 		ExpressionTreeNode left = new Variable(var.getName());
 		
+
+		// Update button panel to notify user of successful variable assignment 
+		ButtonPanel buttonPanel = picasso.view.Frame.getButtonPanel();
+		buttonPanel.displayStatus("Successfully assigned variable: " + var.getName());
+
 		return new Assignment(left, right);
 	}
 }

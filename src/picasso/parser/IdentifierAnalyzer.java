@@ -43,17 +43,12 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 	/**
 	 * 
 	 * Method to get the expression associated with a variable.
-	 * Throws a PicassoUserException if variable does not exist 
 	 * 
 	 * @param variableName the name of the variable we want to get the expression for  
 	 * @return ExpressionTreeNode representing the expression for the variable
-	 * @throws NoSuchElementException if the variable does not exists
 	 */
-	public static ExpressionTreeNode getIdToexpression(String variableName) throws PicassoUserException {
+	public static ExpressionTreeNode getIdToexpression(String variableName) {
 		ExpressionTreeNode expression =  idToExpression.get(variableName);
-		if (expression == null) {
-			throw new PicassoUserException("Variable does not exist: " + variableName);
-		}
 		return expression;
 	}
 
@@ -68,8 +63,7 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
 		// TODO : What should we do if we don't recognize the identifier?
 		// Is that an error? Or, could there a valid reason?
-		// Answer: (KIDUS) it could be the case that the variable has not been assigned yet
-		return new Variable(t.getName());
+		throw new PicassoUserException("Variable does not exist: " + id);
 	}
 
 }

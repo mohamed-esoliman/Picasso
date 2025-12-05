@@ -21,7 +21,6 @@ import picasso.parser.tokens.operations.*;
 public class ExpressionTreeGenerator {
 
 	// TODO: Do these belong here?
-	private static final int ASSIGNMENT = -1;
 	private static final int CONSTANT = 0;
 	private static final int ADD_OR_SUBTRACT = 2;
 	private static final int MULTIPLY_OR_DIVIDE = 3;
@@ -161,7 +160,7 @@ public class ExpressionTreeGenerator {
 				}
 
 			} else {
-				System.out.println("ERROR: No match: " + token);
+				throw new PicassoUserException("ERROR: No match: " + token);
 			}
 			// System.out.println("Postfix: " + postfixResult);
 		}

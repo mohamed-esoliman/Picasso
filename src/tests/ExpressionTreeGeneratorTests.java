@@ -84,9 +84,9 @@ public class ExpressionTreeGeneratorTests {
 		Stack<Token> expected = new Stack<>();
 		expected.push(new IdentifierToken("x"));
 		expected.push(new IdentifierToken("y"));
-		expected.push(new PlusToken());
 		expected.push(new IdentifierToken("x"));
 		expected.push(new TimesToken());
+		expected.push(new PlusToken());
 
 		assertEquals(expected, stack);
 	}

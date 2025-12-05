@@ -8,7 +8,6 @@ import picasso.model.Pixmap;
 import picasso.util.ThreadedCommand;
 import picasso.view.commands.*;
 
-import java.awt.Color;
 import javax.swing.JLabel;
 
 /**
@@ -20,6 +19,13 @@ import javax.swing.JLabel;
  */
 @SuppressWarnings("serial")
 public class Frame extends JFrame {
+	
+	private static ButtonPanel commands;
+	
+	public static ButtonPanel getButtonPanel() {
+		return commands;
+	}
+	
 	public Frame(Dimension size) {
 		setDefaultCloseOperation(EXIT_ON_CLOSE);
 
@@ -28,9 +34,7 @@ public class Frame extends JFrame {
 		canvas.setSize(size);
 
 		// add commands to test here
-		ButtonPanel commands = new ButtonPanel(canvas);
-		Evaluator evaluator = new Evaluator(commands);
-		
+		commands = new ButtonPanel(canvas);
 		commands.add("Open", new Reader());
 		commands.add("Read", new FileReader(commands, evaluator));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, evaluator));
@@ -38,7 +42,6 @@ public class Frame extends JFrame {
 		
 		//Error handling display 	        
 		JLabel statusLabel = commands.getStatusLabel();
-		statusLabel.setForeground(Color.RED);
 		statusLabel.setPreferredSize(new Dimension(400, 20));
 		
 
