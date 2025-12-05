@@ -1,0 +1,1 @@
+sin(sin(wrap(x + 1) - clamp(floor(y - .2 * x))) + [-0.35,0.6,0.25])
