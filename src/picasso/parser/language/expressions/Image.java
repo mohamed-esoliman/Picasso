@@ -13,6 +13,9 @@ import picasso.parser.PicassoUserException;
  * This class loads an image from a file and provides a method to evaluate
  * colors at specific coordinates.
  * 
+ * When we parse a quoted string, we try to load it as an image and return an
+ * Image object. If the image cannot be loaded, we throw an error.
+ * 
  * @author Mohamed Soliman
  */
 public class Image extends ExpressionTreeNode {
@@ -21,15 +24,14 @@ public class Image extends ExpressionTreeNode {
     private BufferedImage image;
 
     /**
-     * Constructs an Image object from a Quote expression tree node.
-     * The Quote contains the filename of the image to load
+     * Constructs an Image object from a filename string.
+     * The image is loaded from the images/ directory.
      * 
-     * @param quote A Quote expression containing the image filename
+     * @param filename The name of the image file to load
      */
-    public Image(ExpressionTreeNode quote) {
+    public Image(String filename) {
+        this.filename = filename;
         try {
-            Quote qt = (Quote) quote;
-            this.filename = qt.getValue();
             // Try to load from images/ directory
             File file = new File("images/" + filename);
             this.image = ImageIO.read(file);
@@ -38,7 +40,7 @@ public class Image extends ExpressionTreeNode {
                 throw new PicassoUserException("Could not read image: " + filename);
             }
         } catch (IOException e) {
-            throw new PicassoUserException("Error loading image: " + filename + " " + e.getMessage());
+            throw new PicassoUserException("Error loading image: " + filename + " - " + e.getMessage());
         }
     }
 

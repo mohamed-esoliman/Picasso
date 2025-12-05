@@ -4,37 +4,37 @@
 package picasso.parser.tokens;
 
 /**
- * Represents a quoted string token in the Picasso language.
+ * Represents an image filename token in the Picasso language
  * 
  * @author Mohamed Soliman
  */
-public class QuoteToken extends Token {
+public class ImageToken extends Token {
 
     private final String value;
 
     /**
-     * Constructs a token representing a quoted string
+     * Constructs a token representing an image filename
      * 
-     * @param value The string value (without the quotes)
+     * @param value The filename (without the quotes)
      */
-    public QuoteToken(String value) {
-        super("Quote Token");
+    public ImageToken(String value) {
+        super("Image Token");
         this.value = value;
     }
 
     /**
-     * Gets the string value of this quote token
+     * Gets the filename value of this image token
      * 
-     * @return The string value (without quotes)
+     * @return The filename (without quotes)
      */
     public String getValue() {
         return value;
     }
 
     /**
-     * Returns a string representation of this quote token
+     * Returns a string representation of this image token
      * 
-     * @return A string representation in the format "Quote Token: value"
+     * @return A string representation in the format "Image Token: filename"
      */
     @Override
     public String toString() {
@@ -52,17 +52,17 @@ public class QuoteToken extends Token {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof QuoteToken)) {
+        if (!(obj instanceof ImageToken)) {
             return false;
         }
-        QuoteToken other = (QuoteToken) obj;
+        ImageToken other = (ImageToken) obj;
         return value.equals(other.value);
     }
 
     /**
      * Checks if this token is a constant
      * 
-     * @return false, as QuoteToken is not a constant
+     * @return false, as ImageToken is not a constant
      */
     @Override
     public boolean isConstant() {
@@ -72,7 +72,7 @@ public class QuoteToken extends Token {
     /**
      * Checks if this token is a function
      * 
-     * @return false, as QuoteToken is not a function
+     * @return false, as ImageToken is not a function
      */
     @Override
     public boolean isFunction() {

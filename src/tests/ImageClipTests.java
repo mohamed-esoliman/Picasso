@@ -14,12 +14,11 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Image;
 import picasso.parser.language.expressions.ImageClip;
 import picasso.parser.language.expressions.ImageWrap;
-import picasso.parser.language.expressions.Quote;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
-import picasso.parser.tokens.QuoteToken;
+import picasso.parser.tokens.ImageToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
@@ -48,8 +47,7 @@ class ImageClipTests {
 
     @Test
     public void testImageClipToString() {
-        Quote quote = new Quote("foo.jpg");
-        Image image = new Image(quote);
+        Image image = new Image("foo.jpg");
         ImageClip imageClip = new ImageClip(image, new X(), new Y());
 
         assertEquals("ImageClip(\"foo.jpg\", x, y)", imageClip.toString());
@@ -57,8 +55,7 @@ class ImageClipTests {
 
     @Test
     public void testImageClipEvaluation() {
-        Quote quote = new Quote("foo.jpg");
-        Image image = new Image(quote);
+        Image image = new Image("foo.jpg");
         ImageClip imageClip = new ImageClip(image, new X(), new Y());
 
         RGBColor result = imageClip.evaluate(0.0, 0.0);
@@ -80,16 +77,13 @@ class ImageClipTests {
 
     @Test
     public void testImageClipEquals() {
-        Quote quote1 = new Quote("foo.jpg");
-        Image image1 = new Image(quote1);
+        Image image1 = new Image("foo.jpg");
         ImageClip imageClip1 = new ImageClip(image1, new X(), new Y());
 
-        Quote quote2 = new Quote("foo.jpg");
-        Image image2 = new Image(quote2);
+        Image image2 = new Image("foo.jpg");
         ImageClip imageClip2 = new ImageClip(image2, new X(), new Y());
 
-        Quote quote3 = new Quote("Mirror.png");
-        Image image3 = new Image(quote3);
+        Image image3 = new Image("Mirror.png");
         ImageClip imageClip3 = new ImageClip(image3, new X(), new Y());
 
         assertEquals(imageClip1, imageClip1);
@@ -107,7 +101,7 @@ class ImageClipTests {
 
         assertEquals(new ImageClipToken(), tokens.get(0));
         assertEquals(new LeftParenToken(), tokens.get(1));
-        assertEquals(new QuoteToken("foo.jpg"), tokens.get(2));
+        assertEquals(new ImageToken("foo.jpg"), tokens.get(2));
         assertEquals(new CommaToken(), tokens.get(3));
         assertEquals(new IdentifierToken("x"), tokens.get(4));
         assertEquals(new CommaToken(), tokens.get(5));

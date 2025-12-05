@@ -66,9 +66,9 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		parserName = PARSER_PACKAGE + "ColorAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
-		// Quote mapping (for quoted strings)
-		tokenName = TOKENS_PACKAGE_NAME + "QuoteToken";
-		parserName = PARSER_PACKAGE + "QuoteAnalyzer";
+		// Image mapping (for quoted strings representing image filenames)
+		tokenName = TOKENS_PACKAGE_NAME + "ImageToken";
+		parserName = PARSER_PACKAGE + "ImageAnalyzer";
 		addSemanticAnalyzerMapping(tokenName, parserName);
 
 		// TODO: Are there any others that should be added?

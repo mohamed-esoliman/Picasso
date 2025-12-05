@@ -14,12 +14,11 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Image;
 import picasso.parser.language.expressions.ImageClip;
 import picasso.parser.language.expressions.ImageWrap;
-import picasso.parser.language.expressions.Quote;
 import picasso.parser.language.expressions.RGBColor;
 import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
-import picasso.parser.tokens.QuoteToken;
+import picasso.parser.tokens.ImageToken;
 import picasso.parser.tokens.Token;
 import picasso.parser.tokens.chars.CommaToken;
 import picasso.parser.tokens.chars.LeftParenToken;
@@ -48,8 +47,7 @@ class ImageWrapTests {
 
     @Test
     public void testImageWrapToString() {
-        Quote quote = new Quote("foo.jpg");
-        Image image = new Image(quote);
+        Image image = new Image("foo.jpg");
         ImageWrap imageWrap = new ImageWrap(image, new X(), new Y());
 
         assertEquals("ImageWrap(\"foo.jpg\", x, y)", imageWrap.toString());
@@ -57,8 +55,7 @@ class ImageWrapTests {
 
     @Test
     public void testImageWrapEvaluation() {
-        Quote quote = new Quote("foo.jpg");
-        Image image = new Image(quote);
+        Image image = new Image("foo.jpg");
         ImageWrap imageWrap = new ImageWrap(image, new X(), new Y());
 
         RGBColor result = imageWrap.evaluate(0.0, 0.0);
@@ -80,16 +77,13 @@ class ImageWrapTests {
 
     @Test
     public void testImageWrapEquals() {
-        Quote quote1 = new Quote("foo.jpg");
-        Image image1 = new Image(quote1);
+        Image image1 = new Image("foo.jpg");
         ImageWrap imageWrap1 = new ImageWrap(image1, new X(), new Y());
 
-        Quote quote2 = new Quote("foo.jpg");
-        Image image2 = new Image(quote2);
+        Image image2 = new Image("foo.jpg");
         ImageWrap imageWrap2 = new ImageWrap(image2, new X(), new Y());
 
-        Quote quote3 = new Quote("Mirror.png");
-        Image image3 = new Image(quote3);
+        Image image3 = new Image("Mirror.png");
         ImageWrap imageWrap3 = new ImageWrap(image3, new X(), new Y());
 
         assertEquals(imageWrap1, imageWrap1);
@@ -107,7 +101,7 @@ class ImageWrapTests {
 
         assertEquals(new ImageWrapToken(), tokens.get(0));
         assertEquals(new LeftParenToken(), tokens.get(1));
-        assertEquals(new QuoteToken("foo.jpg"), tokens.get(2));
+        assertEquals(new ImageToken("foo.jpg"), tokens.get(2));
         assertEquals(new CommaToken(), tokens.get(3));
         assertEquals(new IdentifierToken("x"), tokens.get(4));
         assertEquals(new CommaToken(), tokens.get(5));

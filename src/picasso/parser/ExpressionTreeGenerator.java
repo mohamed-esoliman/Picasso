@@ -27,7 +27,6 @@ public class ExpressionTreeGenerator {
 	private static final int MULTIPLY_OR_DIVIDE = 3;
 	private static final int MODULO = 3;
 	private static final int EXPONENTIATE = 4;
-	
 
 	/**
 	 * Converts the given string into expression tree for easier manipulation.
@@ -99,7 +98,7 @@ public class ExpressionTreeGenerator {
 				postfixResult.push(token);
 			} else if (token instanceof IdentifierToken) {
 				postfixResult.push(token);
-			} else if (token instanceof QuoteToken) {
+			} else if (token instanceof ImageToken) {
 				postfixResult.push(token);
 			} else if (token instanceof FunctionToken) {
 				operators.push(token);
