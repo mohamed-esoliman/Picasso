@@ -34,7 +34,7 @@ public class Frame extends JFrame {
 		canvas.setSize(size);
 
 		// add commands to test here
-		ButtonPanel commands = new ButtonPanel(canvas);
+		commands = new ButtonPanel(canvas);
 		Evaluator evaluator = new Evaluator(commands);
 
 		commands.add("Open", new Reader());
