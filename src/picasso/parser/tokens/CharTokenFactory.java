@@ -41,6 +41,7 @@ public class CharTokenFactory {
 		tokenList[CharConstants.SLASH] = new DivideToken();
 		tokenList[CharConstants.MOD] = new ModuloToken();
 		tokenList[CharConstants.CARET] = new ExponentiateToken();
+		tokenList[CharConstants.BANG] = new NegationToken();
 		
 		
 
