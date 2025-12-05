@@ -31,9 +31,30 @@ public class Modulo extends BinaryFunction {
 		RGBColor left = paramLeft.evaluate(x, y);
 		RGBColor right = paramRight.evaluate(x, y);
 		
-		double red = left.getRed() % right.getRed();
-		double green = left.getGreen() % right.getGreen();
-		double blue = left.getBlue() % right.getBlue();
+		double red;
+		double green;
+		double blue;
+		
+		
+		if (right.getRed() == 0) {
+            red = 0;
+        } else {
+            red = left.getRed() % right.getRed();
+        }
+
+       
+        if (right.getGreen() == 0) {
+            green = 0;   
+        } else {
+            green = left.getGreen() % right.getGreen();
+        }
+
+        
+        if (right.getBlue() == 0) {
+            blue = 0;    
+        } else {
+            blue = left.getBlue() % right.getBlue();
+        }
 
 		return new RGBColor(red, green, blue);
 	}
