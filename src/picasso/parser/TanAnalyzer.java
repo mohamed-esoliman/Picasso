@@ -12,7 +12,12 @@ import picasso.parser.language.expressions.Tan;
  * 
  */
 public class TanAnalyzer extends UnaryFunctionAnalyzer {
-
+	
+	/**
+	 * Creates the expression tree node for the Tan function.
+	 * 
+	 * @return the expression tree node for the Tan function.
+	 */
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
 		return new Tan(paramETN);

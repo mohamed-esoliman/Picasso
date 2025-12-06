@@ -12,7 +12,12 @@ import picasso.parser.language.expressions.Cos;
  * 
  */
 public class CosAnalyzer extends UnaryFunctionAnalyzer {
-
+	
+	/**
+	 * Creates the expression tree node for the Cos function.
+	 * 
+	 * @return the expression tree node for the Cos function.
+	 */
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
 		return new Cos(paramETN);
