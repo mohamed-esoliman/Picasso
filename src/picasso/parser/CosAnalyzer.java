@@ -6,7 +6,7 @@ import picasso.parser.language.expressions.Cos;
 
 
 /**
- * Handles parsing the Cosine Function.
+ * Handles parsing the Cos Function.
  * 
  * @author Kriya Shah
  * 
