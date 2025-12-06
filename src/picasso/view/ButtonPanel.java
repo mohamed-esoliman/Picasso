@@ -5,11 +5,13 @@ import javax.swing.JLabel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Point;
 
 import javax.swing.JPanel;
 import javax.swing.JButton;
 
+import picasso.Main;
 import picasso.model.Pixmap;
 import picasso.util.Command;
 import picasso.util.NamedCommand;
@@ -141,17 +143,26 @@ public class ButtonPanel extends JPanel {
 	 */
 	public void displayDebug(Point clickPoint, Pixmap pixmap) {
 		Color pointColor = pixmap.getColor(clickPoint.x, clickPoint.y); 
+		
+		
+		// We need to scale the clickPoint x and y values to be from [-1, 1]
+		double scaledPointX = ((2.0*clickPoint.x) / pixmap.getSize().width) - 1;
+		double scaledPointY = ((2.0*clickPoint.y) / pixmap.getSize().height) - 1;
+		
 
 		// Using string builder just to make it easy to read but it can just be one long string aswell
 		StringBuilder msg = new StringBuilder();
-		msg.append("DEBUG STATUS: X=" + clickPoint.x);
-		msg.append(", Y=" + clickPoint.y);
+		msg.append("DEBUG INFO: X=" + String.format("%.2f", scaledPointX));
+		msg.append(", Y=" + String.format("%.2f", scaledPointY));
 		msg.append(". Evaluated colors: Red=" + pointColor.getRed());
 		msg.append(", Green=" + pointColor.getGreen());
 		msg.append(", Blue=" + pointColor.getBlue());
 		
-		statusLabel.setForeground(Color.MAGENTA.darker());
-	    statusLabel.setText(" " + msg.toString());
+		// Only do the debug if it is actually within the canvas 
+		if (!(scaledPointX < -1 || scaledPointX > 1 || scaledPointY < -1 || scaledPointY > 1)) {
+			statusLabel.setForeground(Color.MAGENTA.darker());
+			statusLabel.setText(" " + msg.toString());
+		}
 	}
 	
 
