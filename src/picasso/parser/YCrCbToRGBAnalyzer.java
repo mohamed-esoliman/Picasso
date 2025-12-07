@@ -12,7 +12,12 @@ import picasso.parser.language.expressions.YCrCbToRGB;
  * 
  */
 public class YCrCbToRGBAnalyzer extends UnaryFunctionAnalyzer {
-
+	
+	/**
+	 * Creates an expression tree node for the YCrCbToRGB function.
+	 * 
+	 * @return the expression tree node for the YCrCbToRGB function.
+	 */
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
 		return new YCrCbToRGB(paramETN);
