@@ -27,6 +27,7 @@ public abstract class UnaryFunction extends ExpressionTreeNode {
 	 * <parameter>"
 	 * 
 	 * @see java.lang.Object#toString()
+	 * @return the string representation of the function.
 	 */
 	@Override
 	public String toString() {
