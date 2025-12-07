@@ -6,6 +6,8 @@ import java.util.Random;
 /**
  * Represents the random function in the Picasso language, which takes no parameters and returns a 
  * random, solid color.
+ * 
+ * @author Kriya Shah
  */
 public class RandomPicasso extends NoArgumentFunction {
 
