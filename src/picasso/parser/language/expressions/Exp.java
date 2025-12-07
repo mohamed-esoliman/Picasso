@@ -4,7 +4,7 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the exponent function in the Picasso language. which raises the Euler function (e) to the 
+ * Represents the exponent function in the Picasso language, which raises the Euler function (e) to the 
  * given parameter.
  * 
  * @author Kriya Shah
@@ -12,7 +12,7 @@ import picasso.parser.language.ExpressionTreeNode;
 public class Exp extends UnaryFunction {
 
 	/**
-	 * Creates an exponent expression that takes the given expression as a parameter.
+	 * Creates an exponent function that takes the given expression as a parameter.
 	 * 
 	 * @param param the expression to which to apply the exponent function.
 	 */
@@ -24,6 +24,8 @@ public class Exp extends UnaryFunction {
 	 * Evaluates the expression at the given x and y coordinates by evaluating the exponent of the function's
 	 * parameters.
 	 * 
+	 * @param x the x coordinate 
+	 * @param y the y coordinate 
 	 * @return the color from evaluating the expression's parameters.
 	 */
 	@Override
