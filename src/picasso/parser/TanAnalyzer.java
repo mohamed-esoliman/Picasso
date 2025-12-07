@@ -1,0 +1,26 @@
+
+package picasso.parser;
+
+import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.language.expressions.Tan;
+
+
+/**
+ * Handles parsing the Tan Function.
+ * 
+ * @author Kriya Shah
+ * 
+ */
+public class TanAnalyzer extends UnaryFunctionAnalyzer {
+	
+	/**
+	 * Creates the expression tree node for the Tan function.
+	 * 
+	 * @return the expression tree node for the Tan function.
+	 */
+	@Override
+	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
+		return new Tan(paramETN);
+	}
+
+}

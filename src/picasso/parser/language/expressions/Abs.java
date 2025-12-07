@@ -11,6 +11,8 @@ import picasso.parser.language.ExpressionTreeNode;
 public class Abs extends UnaryFunction {
 
 	/**
+	 * Creates an absolute function that takes the given expression as a parameter.
+	 * 
 	 * @param param the expression to absolute.
 	 */
 	public Abs(ExpressionTreeNode param) {
