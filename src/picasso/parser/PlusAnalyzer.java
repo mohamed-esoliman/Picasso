@@ -12,6 +12,14 @@ import picasso.parser.language.expressions.*;
  */
 public class PlusAnalyzer extends BinaryFunctionAnalyzer {
 
+
+	/**
+	 * Specifies how to generate a new node for Addition 
+	 * 
+	 * @param left the first number 
+	 * @param right the second number
+	 * @return a node containing this function applied to the input 
+	 */
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {
 		return new Addition(left, right);
