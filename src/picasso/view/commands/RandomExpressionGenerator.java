@@ -15,7 +15,7 @@ import picasso.util.Command;
 import picasso.parser.language.expressions.RandomPicasso;
 
 /**
- * Generates a completely random expression.
+ * Generates a completely random expression, adds it to the button panel and evaluates it.
  * 
  * @author Kriya Shah
  * @author Mohamed Soliman
