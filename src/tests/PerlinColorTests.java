@@ -45,7 +45,7 @@ class PerlinColorTests {
     @Test
     public void testPerlinColorToString() {
         PerlinColor perlinColor = new PerlinColor(new X(), new Y());
-        assertEquals("perlinColor(x, y)", perlinColor.toString());
+        assertEquals("PerlinColor(x, y)", perlinColor.toString());
     }
 
     @Test

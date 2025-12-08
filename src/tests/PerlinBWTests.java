@@ -45,7 +45,7 @@ class PerlinBWTests {
     @Test
     public void testPerlinBWToString() {
         PerlinBW perlinBW = new PerlinBW(new X(), new Y());
-        assertEquals("perlinBW(x, y)", perlinBW.toString());
+        assertEquals("PerlinBW(x, y)", perlinBW.toString());
     }
 
     @Test
