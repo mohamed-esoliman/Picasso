@@ -8,10 +8,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Mohamed Soliman
  */
-public class PerlinColor extends ExpressionTreeNode {
-
-    private ExpressionTreeNode firstExpression;
-    private ExpressionTreeNode secondExpression;
+public class PerlinColor extends PerlinFunction {
 
     /**
      * Creates a PerlinColor expression with two parameter expressions
@@ -20,8 +17,7 @@ public class PerlinColor extends ExpressionTreeNode {
      * @param secondExpression the second expression parameter
      */
     public PerlinColor(ExpressionTreeNode firstExpression, ExpressionTreeNode secondExpression) {
-        this.firstExpression = firstExpression;
-        this.secondExpression = secondExpression;
+        super(firstExpression, secondExpression);
     }
 
     /**
@@ -52,52 +48,5 @@ public class PerlinColor extends ExpressionTreeNode {
                 0);
 
         return new RGBColor(red, green, blue);
-    }
-
-    /**
-     * Returns the first expression parameter.
-     * 
-     * @return the first expression
-     */
-    public ExpressionTreeNode getFirstExpression() {
-        return firstExpression;
-    }
-
-    /**
-     * Returns the second expression parameter.
-     * 
-     * @return the second expression
-     */
-    public ExpressionTreeNode getSecondExpression() {
-        return secondExpression;
-    }
-
-    /**
-     * Returns a string representation of this PerlinColor expression
-     * 
-     * @return a string in the format "perlinColor(firstExpression,
-     *         secondExpression)"
-     */
-    @Override
-    public String toString() {
-        return "perlinColor(" + firstExpression + ", " + secondExpression + ")";
-    }
-
-    /**
-     * Checks if this PerlinColor expression equals another object
-     * 
-     * @param obj the object to compare with
-     * @return true if the expressions are equal, false otherwise
-     */
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof PerlinColor)) {
-            return false;
-        }
-        PerlinColor other = (PerlinColor) obj;
-        return firstExpression.equals(other.firstExpression) && secondExpression.equals(other.secondExpression);
     }
 }

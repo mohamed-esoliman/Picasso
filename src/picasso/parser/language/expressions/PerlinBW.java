@@ -8,10 +8,7 @@ import picasso.parser.language.ExpressionTreeNode;
  * 
  * @author Mohamed Soliman
  */
-public class PerlinBW extends ExpressionTreeNode {
-
-    private ExpressionTreeNode firstExpression;
-    private ExpressionTreeNode secondExpression;
+public class PerlinBW extends PerlinFunction {
 
     /**
      * Creates a PerlinBW expression with two parameter expressions
@@ -20,8 +17,7 @@ public class PerlinBW extends ExpressionTreeNode {
      * @param secondExpression the second expression parameter
      */
     public PerlinBW(ExpressionTreeNode firstExpression, ExpressionTreeNode secondExpression) {
-        this.firstExpression = firstExpression;
-        this.secondExpression = secondExpression;
+        super(firstExpression, secondExpression);
     }
 
     /**
@@ -46,51 +42,5 @@ public class PerlinBW extends ExpressionTreeNode {
                 firstExpressionColor.getBlue() + secondExpressionColor.getBlue());
 
         return new RGBColor(generatedColor, generatedColor, generatedColor);
-    }
-
-    /**
-     * Returns the first expression parameter.
-     * 
-     * @return the first expression
-     */
-    public ExpressionTreeNode getFirstExpression() {
-        return firstExpression;
-    }
-
-    /**
-     * Returns the second expression parameter.
-     * 
-     * @return the second expression
-     */
-    public ExpressionTreeNode getSecondExpression() {
-        return secondExpression;
-    }
-
-    /**
-     * Returns a string representation of this PerlinBW expression
-     * 
-     * @return a string in the format "perlinBW(firstExpression, secondExpression)"
-     */
-    @Override
-    public String toString() {
-        return "perlinBW(" + firstExpression + ", " + secondExpression + ")";
-    }
-
-    /**
-     * Checks if this PerlinBW expression equals another object
-     * 
-     * @param obj the object to compare with
-     * @return true if the expressions are equal, false otherwise
-     */
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof PerlinBW)) {
-            return false;
-        }
-        PerlinBW other = (PerlinBW) obj;
-        return firstExpression.equals(other.firstExpression) && secondExpression.equals(other.secondExpression);
     }
 }
