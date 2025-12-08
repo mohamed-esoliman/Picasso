@@ -6,7 +6,7 @@ import picasso.parser.language.expressions.Modulo;
 /**
  * Handles parsing the Module token.
  */
-public class ModuloAnalyzer extends BinaryFunctionAnalyzer {
+public class ModuloAnalyzer extends BinaryOperationAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {

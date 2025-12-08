@@ -6,7 +6,7 @@ import picasso.parser.language.expressions.Exponentiation;
 /**
  * Handles parsing the Exponentiation token.
  */
-public class ExponentiateAnalyzer extends BinaryFunctionAnalyzer {
+public class ExponentiateAnalyzer extends BinaryOperationAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {

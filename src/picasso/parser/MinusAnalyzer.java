@@ -6,7 +6,7 @@ import picasso.parser.language.expressions.Subtraction;
 /**
  * Handles parsing the subtraction token.
  */
-public class MinusAnalyzer extends BinaryFunctionAnalyzer {
+public class MinusAnalyzer extends BinaryOperationAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {

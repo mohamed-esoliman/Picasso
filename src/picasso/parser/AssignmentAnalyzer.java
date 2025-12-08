@@ -59,7 +59,9 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
 		// Update button panel to notify user of successful variable assignment 
 		ButtonPanel buttonPanel = picasso.view.Frame.getButtonPanel();
-		buttonPanel.displayStatus("Successfully assigned variable: " + var.getName());
+		if (buttonPanel != null) { // added this to avoid parsing errors for when we run driver test for parser 
+			buttonPanel.displayStatus("Successfully assigned variable: " + var.getName());
+		}
 
 		return new Assignment(left, right);
 	}

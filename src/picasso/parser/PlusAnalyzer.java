@@ -10,7 +10,7 @@ import picasso.parser.language.expressions.*;
  * @author Sara Sprenkle
  * 
  */
-public class PlusAnalyzer extends BinaryFunctionAnalyzer {
+public class PlusAnalyzer extends BinaryOperationAnalyzer {
 
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {
