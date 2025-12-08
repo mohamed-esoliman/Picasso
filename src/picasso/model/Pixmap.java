@@ -162,7 +162,7 @@ public class Pixmap {
 				myImage = copyImage(mySize, newSize, myImage);
 			} else {
 				// TODO: BUGBUG: scale image down instead?
-				myImage = myImage.getSubimage(0, 0, width, height);
+				myImage = resize(width, height, myImage);
 			}
 			mySize = newSize;
 		}
@@ -228,4 +228,15 @@ public class Pixmap {
 		result.setRGB(0, 0, from.width, from.height, data, 0, from.width);
 		return result;
 	}
+	
+	private BufferedImage resize(int newWidth, int newHeight, BufferedImage img) { 
+	    Image tmp = img.getScaledInstance(newWidth, newHeight, Image.SCALE_DEFAULT);
+	    BufferedImage dimg = new BufferedImage(newWidth, newHeight, BufferedImage.TYPE_INT_RGB);
+
+	    Graphics2D g2d = dimg.createGraphics();
+	    g2d.drawImage(tmp, 0, 0, null);
+	    g2d.dispose();
+
+	    return dimg;
+	}  
 }
