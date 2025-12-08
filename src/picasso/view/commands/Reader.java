@@ -27,6 +27,8 @@ public class Reader extends FileCommand<Pixmap> {
 	 * Displays the image file on the given target.
 	 */
 	public void execute(Pixmap target) {
+		Dimension sizeBefore = target.getSize();
+
 		String fileName = getFileName();
 		if (fileName != null) {
 			try {
@@ -35,5 +37,6 @@ public class Reader extends FileCommand<Pixmap> {
 				e.printStackTrace();
 			}
 		}
+		target.setSize(sizeBefore);
 	}
 }
