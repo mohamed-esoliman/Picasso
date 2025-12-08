@@ -4,6 +4,7 @@ package picasso.view.commands;
 import java.awt.Color;
 import picasso.view.commands.Evaluator;
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -61,8 +62,8 @@ public class FileReader extends FileCommand<Pixmap> {
 			buttonPanel.setExpressionText(expression);
 			
 			evaluator.execute(target);
-		} catch (Exception e) {
-			picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
+		} catch (IOException e) {
+			 picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
 		}
 	}
 }

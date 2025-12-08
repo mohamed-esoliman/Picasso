@@ -27,15 +27,13 @@ public class Reader extends FileCommand<Pixmap> {
 	 * Displays the image file on the given target.
 	 */
 	public void execute(Pixmap target) {
-		Dimension sizeBefore = target.getSize();
 		String fileName = getFileName();
 		if (fileName != null) {
 			try {
 				target.read(fileName);
 			} catch (Exception e) {
-				Frame.getButtonPanel().displayError("File not valid image");
+				e.printStackTrace();
 			}
 		}
-		target.setSize(sizeBefore);
 	}
 }
