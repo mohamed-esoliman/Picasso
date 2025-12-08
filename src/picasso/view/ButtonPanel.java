@@ -11,6 +11,8 @@ import javax.swing.JButton;
 import picasso.model.Pixmap;
 import picasso.util.Command;
 import picasso.util.NamedCommand;
+import java.util.ArrayList;              
+import java.util.List; 
 
 /**
  * The collection of commands represented as buttons that apply to the active
@@ -19,6 +21,7 @@ import picasso.util.NamedCommand;
  * @author Robert C Duvall
  * @author Kriya Shah
  * @author Christian Hindsberg
+ * @author Brenda Iradukunda
  */
 @SuppressWarnings("serial")
 public class ButtonPanel extends JPanel {
@@ -26,6 +29,10 @@ public class ButtonPanel extends JPanel {
 	private Canvas myView;
 	private JTextField expressionField;//for input
 	private JLabel statusLabel = new JLabel(" ");//error displaying
+	
+
+	private List<String> history = new ArrayList<>();
+	private int historyIndex = -1;
 
 
 	/**
@@ -53,10 +60,47 @@ public class ButtonPanel extends JPanel {
 	            public void keyTyped(java.awt.event.KeyEvent e) {
 	                statusLabel.setText(" ");
 	            }
+	            
+	           
+	            @Override
+		        public void keyPressed(java.awt.event.KeyEvent e) {
+		            int code = e.getKeyCode();
+
+		            if (code == java.awt.event.KeyEvent.VK_UP) {
+		                // Move backward in history
+		                if (historyIndex > 0) {
+		                    historyIndex--;
+		                    expressionField.setText(history.get(historyIndex));
+		                }
+		            }
+		            else if (code == java.awt.event.KeyEvent.VK_DOWN) {
+		                // Move forward in history
+		                if (historyIndex < history.size() - 1) {
+		                    historyIndex++;
+		                    expressionField.setText(history.get(historyIndex));
+		                }
+		                else {
+		                    // Past newest entry → clear field
+		                    historyIndex = history.size();
+		                    expressionField.setText("");
+		                }
+		            }
+		        }
+
+	            
 	        });
 
 	    }
-	    
+	   
+	    // Saves an evaluation after evaluate succeeds
+	    public void addToHistory(String expr) {
+		    if (expr != null && !expr.trim().isEmpty()) {
+		    	if (history.isEmpty() || !history.get(history.size() - 1).equals(expr)) {
+		            history.add(expr);
+		        }
+		        historyIndex = history.size();   
+		    }
+		}
 	    
 	    //getter for testing the errordisplay
 	    public JLabel getStatusLabel() {

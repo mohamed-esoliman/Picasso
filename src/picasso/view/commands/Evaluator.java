@@ -46,6 +46,8 @@ public class Evaluator implements Command<Pixmap> {
 				target.setColor(imageX, imageY, pixelColor);
 			}
 		}
+		buttonPanel.addToHistory(buttonPanel.getExpressionText());
+		
 	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
 		
