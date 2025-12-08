@@ -11,12 +11,15 @@ import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
+import picasso.model.Pixmap;
+import picasso.util.Command;
+
 /**
  * Generates a completely random expression.
  * 
  * @author Kriya Shah
  */
-public class RandomExpressionGenerator {
+public class RandomExpressionGenerator implements Command<Pixmap> {
 	
 	//Allows access to the functions.conf and operations.prop files.
 	private static File noArg = new File("txt", "noArg.txt");
@@ -40,8 +43,14 @@ public class RandomExpressionGenerator {
 	
 	//---------------------------INSTANCE VARIABLES------------------------------------
 	
-	/** The total number of functions in the randomly generated expression. */
-	private int totalFuncs;
+	/** The total number of no argument functions in the randomly generated expression. */
+	private int totalNoArgFuncs;
+	
+	/** The total number of unary functions in the randomly generated expression. */
+	private int totalUnaryFuncs;
+	
+	/** The total number of image functions in the randomly generated expression. */
+	private int totalImageFuncs;
 	
 	/** The total number of operators in the randomly generated expression. */
 	private int totalOpers;
@@ -55,13 +64,13 @@ public class RandomExpressionGenerator {
 	 * The constructor for the RandomExpressionGenerator class.
 	 */
 	public RandomExpressionGenerator() {
-		Random funcs = new Random();
-		Random opers = new Random();
-		Random nest = new Random();
+		Random r = new Random();
 		
-		totalFuncs = funcs.nextInt(21);
-		totalOpers = opers.nextInt(21);
-		totalNest = nest.nextInt(21);
+		totalNoArgFuncs = r.nextInt(11);
+		totalUnaryFuncs = r.nextInt(21);
+		totalImageFuncs = r.nextInt(11);
+		totalOpers = r.nextInt(21);
+		totalNest = r.nextInt(21);
 	}
 	
 	
@@ -86,7 +95,7 @@ public class RandomExpressionGenerator {
 			e.printStackTrace();
 		} 
 		
-		return list;
+		return list; 
 	}
 	
 	
@@ -160,12 +169,20 @@ public class RandomExpressionGenerator {
 	//---------------------------GETTER METHODS-------------------------------------
 	
 	/**
-	 * Returns the value of the getTotalFuncs instance variable.
+	 * Returns the value of the totalNoArgFuncs instance variable.
 	 * 
-	 * @return the value of the getTotalFuncs instance variable.
+	 * @return the value of the totalNoArgFuncs instance variable.
 	 */
-	public int getTotalFuncs() {
-		return totalFuncs;
+	public int getTotalNoArgFuncs() {
+		return totalNoArgFuncs;
+	}
+	
+	public int getTotalUnaryFuncs() {
+		return totalUnaryFuncs;
+	}
+	
+	public int getTotalImageFuncs() {
+		return totalImageFuncs;
 	}
 	
 	public int getTotalOpers() {
@@ -191,6 +208,22 @@ public class RandomExpressionGenerator {
 		return operations;
 	}
 	
+	//------------------------------Random Expression Generator Methods------------------------
+	
+	public void generateExpression() {
+		
+	}
+	
+	//--------------------------------------OVERRIDE METHODS-----------------------------------
+	
+	@Override
+	public void execute(Pixmap target) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	//----------------------------------------MAIN----------------------------------------------
+	
 	public static void main(String[] args) {
 		List<String> l1 = getNoArgFunctions();
 		List<String> l2 = getUnaryFunctions();
@@ -202,4 +235,5 @@ public class RandomExpressionGenerator {
 		System.out.println(l3);
 		System.out.println(l4);
 	}
+
 }
