@@ -33,9 +33,9 @@ public class RgbToYCrCb extends UnaryFunction {
 		RGBColor rgb = param.evaluate(x, y);
 
         //Convert [-1,1] to [-0.5,0.5]
-        double r = (rgb.getRed() + 1) / 2.0 - 0.5;
-        double g = (rgb.getGreen() + 1) / 2.0 - 0.5;
-        double b = (rgb.getBlue() + 1) / 2.0 - 0.5;
+        double r = rgb.getRed() / 2.0;
+        double g = rgb.getGreen() / 2.0;
+        double b = rgb.getBlue() / 2.0;
         
         //Convert to luminance/chrominance space
         double y2 = (0.299 * r) + (0.587 * g) + (0.114 * b);
