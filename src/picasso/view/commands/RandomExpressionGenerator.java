@@ -243,7 +243,7 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 		int size = noArgFunctions.size();
 		int i = r.nextInt(size);
 		
-		String function = unaryFunctions.get(i);
+		String function = noArgFunctions.get(i);
 		
 		return function + "(" + ")";
 		
@@ -319,18 +319,5 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 		evaluator.execute(target);
 	}
 	
-	
-	
-	//----------------------------------------MAIN----------------------------------------------
-	
-	public static void main(String[] args) {
-		RandomExpressionGenerator reg = new RandomExpressionGenerator();
-		
-		int depth = reg.getTotalNest();
-		
-		String expression = reg.generateExpression(depth);
-		
-		System.out.println(expression);
-	}
 
 }

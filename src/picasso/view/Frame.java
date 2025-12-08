@@ -36,7 +36,8 @@ public class Frame extends JFrame {
 		// add commands to test here
 		commands = new ButtonPanel(canvas);
 		Evaluator evaluator = new Evaluator(commands);
-
+		
+		commands.add("Random Expression", new RandomExpressionGenerator(commands, evaluator));
 		commands.add("Open", new Reader());
 		commands.add("Read", new FileReader(commands, evaluator));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, evaluator));

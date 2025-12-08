@@ -95,7 +95,7 @@ public class RandomPicasso extends NoArgumentFunction {
 		double green = rgb.getGreen();
 		double blue = rgb.getBlue();
 		
-		return "[" + String.valueOf(red) + String.valueOf(green) + String.valueOf(blue) + "]";
+		return "[" + String.valueOf(red) + "," + String.valueOf(green) + "," + String.valueOf(blue) + "]";
 	}
 
 }
