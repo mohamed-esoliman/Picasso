@@ -1,0 +1,116 @@
+
+package picasso.view.commands;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.Scanner;
+
+/**
+ * Generates a completely random expression.
+ * 
+ * @author Kriya Shah
+ */
+public class RandomExpressionGenerator {
+	
+	//Allows access to the functions.conf and operations.prop files.
+	File file = new File("functions.conf");
+	File file2 = new File("operations.prop");
+	
+	//---------------------------CLASS VARIABLES--------------------------------------
+	
+	/** A list of all the implemented functions, as strings */
+	private static List<String> functions = functionsList();
+	
+	/** A list of all the implemented operations, as strings */
+	private static List<String> operations = operationsList();
+	
+	//---------------------------INSTANCE VARIABLES------------------------------------
+	
+	/** The total number of functions in the randomly generated expression. */
+	private int totalFuncs;
+	
+	/** The total number of operators in the randomly generated expression. */
+	private int totalOpers;
+	
+	/** The total number of nesting in the randomly generated function. */
+	private int totalNest;
+	
+	
+	
+	/**
+	 * The constructor for the RandomExpressionGenerator class.
+	 */
+	public RandomExpressionGenerator() {
+		Random funcs = new Random();
+		Random opers = new Random();
+		Random nest = new Random();
+		
+		totalFuncs = funcs.nextInt(21);
+		totalOpers = opers.nextInt(21);
+		totalNest = nest.nextInt(21);
+	}
+	
+	/**
+	 * Creates a list of all the functions that have been implemented.
+	 * 
+	 * @return a list of the functions that have been implemented.
+	 */
+	private static List<String> functionsList() {
+		Scanner scanner = null;
+		List<String> list = null;
+		
+		try {
+			scanner = new Scanner(file);
+			while (scanner.hasNextLine()) {
+				functions.add(scanner.nextLine().trim());
+			}
+		} 
+		catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		
+		return list;
+	}
+	
+	/**
+	 * Creates a list of all the operations that have been implemented.
+	 * 
+	 * @return a list of the operations that have been implemented.
+	 */
+	private static List<String> operationsList() {
+		Scanner scanner = null;
+		List<String> list = null;
+		
+		try {
+			scanner = new Scanner(file2);
+			while (scanner.hasNextLine()) {
+				functions.add(scanner.nextLine().trim());
+			}
+		} 
+		catch (FileNotFoundException e) {
+			e.printStackTrace();
+		}
+		
+		return list;
+	}
+	
+	//---------------------------GETTER METHODS-------------------------------------
+	
+	public int getTotalFuncs() {
+		return totalFuncs;
+	}
+	
+	public int getTotalOpers() {
+		return totalOpers;
+	}
+	
+	public int getTotalNest() {
+		return totalNest;
+	}
+}
