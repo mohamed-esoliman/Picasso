@@ -3,31 +3,33 @@ package picasso.view.commands;
 
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
+import picasso.view.ButtonPanel;
+import picasso.view.commands.Evaluator;
 import picasso.model.Pixmap;
 import picasso.util.Command;
+import picasso.parser.language.expressions.RandomPicasso;
 
 /**
  * Generates a completely random expression.
  * 
  * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class RandomExpressionGenerator implements Command<Pixmap> {
 	
-	//Allows access to the functions.conf and operations.prop files.
+	//---------------------------CLASS VARIABLES--------------------------------------
+	
 	private static File noArg = new File("txt", "noArg.txt");
 	private static File unary = new File("txt", "unary.txt");
 	private static File binary = new File("txt", "binary.txt");
 	private static File image = new File("txt", "image.txt");
+	private static File images = new File("images");
 	
-	//---------------------------CLASS VARIABLES--------------------------------------
 	
 	/** A list of all the implemented no argument functions, as strings */
 	private static List<String> noArgFunctions = noArgFunctionsList();
@@ -41,36 +43,32 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 	/** A list of all the implemented operations, as strings */
 	private static List<String> operations = operationsList();
 	
+	/** A string array containing the images in the images folder */
+	private static String[] imagesList = imageList();
+	
 	//---------------------------INSTANCE VARIABLES------------------------------------
-	
-	/** The total number of no argument functions in the randomly generated expression. */
-	private int totalNoArgFuncs;
-	
-	/** The total number of unary functions in the randomly generated expression. */
-	private int totalUnaryFuncs;
-	
-	/** The total number of image functions in the randomly generated expression. */
-	private int totalImageFuncs;
-	
-	/** The total number of operators in the randomly generated expression. */
-	private int totalOpers;
 	
 	/** The total number of nesting in the randomly generated function. */
 	private int totalNest;
 	
+	/** The ButtonPanel object into which the program will read the input from the file. */
+	private ButtonPanel buttonPanel;
 	
+	/** The Evaluator object that the program will use to evaluate the expression read from the file. */ 
+	private Evaluator evaluator;
+	
+	
+	//-------------------------------------CONSTRUCTORS--------------------------------
 	
 	/**
 	 * The constructor for the RandomExpressionGenerator class.
 	 */
-	public RandomExpressionGenerator() {
+	public RandomExpressionGenerator(ButtonPanel bp, Evaluator e) {
 		Random r = new Random();
+		totalNest = r.nextInt(15);
 		
-		totalNoArgFuncs = r.nextInt(11);
-		totalUnaryFuncs = r.nextInt(21);
-		totalImageFuncs = r.nextInt(11);
-		totalOpers = r.nextInt(21);
-		totalNest = r.nextInt(21);
+		buttonPanel = bp;
+		evaluator = e;
 	}
 	
 	
@@ -166,28 +164,17 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 		return list;
 	}
 	
-	//---------------------------GETTER METHODS-------------------------------------
-	
 	/**
-	 * Returns the value of the totalNoArgFuncs instance variable.
+	 * Created a string array of all the images in the images folder.
 	 * 
-	 * @return the value of the totalNoArgFuncs instance variable.
+	 * @return a string array of all the images the images folder.
 	 */
-	public int getTotalNoArgFuncs() {
-		return totalNoArgFuncs;
+	private static String[] imageList() {
+		return images.list();
 	}
 	
-	public int getTotalUnaryFuncs() {
-		return totalUnaryFuncs;
-	}
 	
-	public int getTotalImageFuncs() {
-		return totalImageFuncs;
-	}
-	
-	public int getTotalOpers() {
-		return totalOpers;
-	}
+	//---------------------------GETTER METHODS-------------------------------------
 	
 	public int getTotalNest() {
 		return totalNest;
@@ -208,32 +195,142 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 		return operations;
 	}
 	
+	
 	//------------------------------Random Expression Generator Methods------------------------
 	
-	public void generateExpression() {
+	public String generateExpression(int depth) {
+		
+		if (depth <= 0) {
+			return terminate();
+		}
+		
+		Random r = new Random();
+		
+		int option = r.nextInt(4);
+		
+		if (option == 0) {
+			return unary(depth);
+		}
+		
+		if (option == 1) {
+			return image(depth);
+		}
+		
+		if (option == 2) {
+			return binary(depth); 
+		}
+		
+		return terminate();		
+	}
+	
+	
+	private String unary(int depth) {
+		Random r = new Random();
+		
+		int size = unaryFunctions.size();
+		int i = r.nextInt(size);
+		
+		String function = unaryFunctions.get(i);
+		String inner = generateExpression(depth-1);
+		
+		return function + "(" + inner + ")";
 		
 	}
+	
+	private String noArg() {
+		Random r = new Random();
+		
+		int size = noArgFunctions.size();
+		int i = r.nextInt(size);
+		
+		String function = unaryFunctions.get(i);
+		
+		return function + "(" + ")";
+		
+	}
+	
+	private String image(int depth) {
+		Random r = new Random();
+		
+		int size = imageFunctions.size();
+		int size2 = imagesList.length;
+		
+		int i = r.nextInt(size);
+		int j = r.nextInt(size2);
+		
+		String function = imageFunctions.get(i);
+		String image = imagesList[j];
+		String inner1 = generateExpression(depth-1);
+		String inner2 = generateExpression(depth-1);
+		
+		return function + "(" + "\"" + image + "\"" + ", " + inner1 + ", " + inner2 +  ")";
+		
+	}
+	
+	private String binary(int depth) {
+		Random r = new Random();
+		
+		int size = operations.size();
+		int i = r.nextInt(size);
+		
+		String operation = operations.get(i);
+		String inner1 = generateExpression(depth-1);
+		String inner2 = generateExpression(depth-1);
+		
+		return inner1 + operation + inner2;
+		
+	}
+	
+	private String terminate() {
+		Random r = new Random();
+		
+		int option = r.nextInt(5);
+		
+		if (option == 0) {
+			return "x";
+		}
+		
+		if (option == 1) {
+			return "y";
+		}
+		
+		if (option == 2) {
+			double x = r.nextDouble(-1, 1);
+			return String.valueOf(x);
+		}
+		
+		if (option == 3) {
+			return noArg();
+		}
+		
+		return RandomPicasso.getString();
+	}
+	
 	
 	//--------------------------------------OVERRIDE METHODS-----------------------------------
 	
 	@Override
 	public void execute(Pixmap target) {
-		// TODO Auto-generated method stub
+		int depth = getTotalNest();
 		
+		String expression = generateExpression(depth);
+		buttonPanel.setExpressionText(expression);
+		
+		evaluator.execute(target);
 	}
+	
+	
 	
 	//----------------------------------------MAIN----------------------------------------------
 	
 	public static void main(String[] args) {
-		List<String> l1 = getNoArgFunctions();
-		List<String> l2 = getUnaryFunctions();
-		List<String> l3 = getImageFunctions();
-		List<String> l4 = getOperations();
+		RandomExpressionGenerator reg = new RandomExpressionGenerator();
 		
-		System.out.println(l1);
-		System.out.println(l2);
-		System.out.println(l3);
-		System.out.println(l4);
+		int depth = reg.getTotalNest();
+		
+		String expression = reg.generateExpression(depth);
+		
+		System.out.println(expression);
 	}
 
 }

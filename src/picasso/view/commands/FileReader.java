@@ -53,7 +53,7 @@ public class FileReader extends FileCommand<Pixmap> {
 		
 		//Error handling for if the user presses cancel.
 		if (file == null) {
-			return; 
+			return;  
 		}
 		
 		try {
