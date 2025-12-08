@@ -17,6 +17,14 @@ import picasso.parser.tokens.*;
 
 public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
+	
+	/**
+	 * Specifies expression tree generation for assignment operator
+	 * It is used to assign values like var=x+y
+	 * 
+	 * @param tokens
+	 * @return node representing the evaluated expression
+	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		tokens.pop(); // Remove the equality sign

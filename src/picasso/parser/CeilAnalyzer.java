@@ -15,6 +15,12 @@ import picasso.parser.tokens.Token;
  */
 public class CeilAnalyzer extends UnaryFunctionAnalyzer {
 
+	/**
+	 * Specifies how to generate a new node for Ceil
+	 * 
+	 * @param paramETN the inside expression
+	 * @return a node containing this function applied to the input
+	 */
 	@Override
 	protected ExpressionTreeNode newNode(ExpressionTreeNode paramETN) {
 		return new Ceil(paramETN);
