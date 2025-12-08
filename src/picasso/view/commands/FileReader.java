@@ -61,10 +61,8 @@ public class FileReader extends FileCommand<Pixmap> {
 			buttonPanel.setExpressionText(expression);
 			
 			evaluator.execute(target);
-		}
-			
-		 catch (IOException e) {
-			e.printStackTrace();
+		} catch (Exception e) {
+			picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
 		}
 	}
 }
