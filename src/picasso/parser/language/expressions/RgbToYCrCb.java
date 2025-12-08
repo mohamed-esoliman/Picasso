@@ -32,20 +32,20 @@ public class RgbToYCrCb extends UnaryFunction {
 	public RGBColor evaluate(double x, double y) {
 		RGBColor rgb = param.evaluate(x, y);
 
-        //Convert [-1,1] to [0,1]
-        double r = (rgb.getRed() + 1) / 2.0;
-        double g = (rgb.getGreen() + 1) / 2.0;
-        double b = (rgb.getBlue() + 1) / 2.0;
+        //Convert [-1,1] to [-0.5,0.5]
+        double r = (rgb.getRed() + 1) / 2.0 - 0.5;
+        double g = (rgb.getGreen() + 1) / 2.0 - 0.5;
+        double b = (rgb.getBlue() + 1) / 2.0 - 0.5;
         
         //Convert to luminance/chrominance space
         double y2 = (0.299 * r) + (0.587 * g) + (0.114 * b);
         double u = (-0.14713 * r) + (-0.28886 * g) + (0.436 * b);
         double v = (0.615 * r) + (-0.51499 * g) + (-0.10001 * b);
         
-        //Convert back from [0,1] to [-1,1]
-        double r2 = (y2 * 2) - 1;
-        double g2 = (u * 2) - 1;
-        double b2 = (v * 2) - 1;
+        //Convert back from [-0.5,-0.5] to [-1,1]
+        double r2 = y2 * 2;
+        double g2 = u * 2;
+        double b2 = v * 2; 
         
         //Return the result
         return new RGBColor(r2, g2, b2);

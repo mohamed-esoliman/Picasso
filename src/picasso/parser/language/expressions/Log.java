@@ -27,10 +27,28 @@ public class Log extends UnaryFunction {
 	 */
 	@Override
 	public RGBColor evaluate(double x, double y) {
-		RGBColor result = param.evaluate(x, y);
-		double red = Math.log(result.getRed());
-		double green = Math.log(result.getGreen());
-		double blue = Math.log(result.getBlue());
+		RGBColor result = param.evaluate(Math.abs(x), Math.abs(y));
+		
+		double red, green, blue;
+
+		// Log is not defined for 0
+		if (result.getRed() == 0) {
+			red = 0;
+		} else {
+			red = Math.log(result.getRed());
+		}
+		
+		if (result.getGreen() == 0) {
+			green = 0;
+		} else {
+			green = Math.log(result.getGreen());
+		}
+		
+		if (result.getBlue() == 0) {
+			blue = 0;
+		} else {
+			blue = Math.log(result.getBlue());
+		}
 
 		return new RGBColor(red, green, blue);
 	}
