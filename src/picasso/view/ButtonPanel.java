@@ -15,7 +15,6 @@ import picasso.Main;
 import picasso.model.Pixmap;
 import picasso.util.Command;
 import picasso.util.NamedCommand;
-
 import java.util.ArrayList;              
 import java.util.List; 
 
