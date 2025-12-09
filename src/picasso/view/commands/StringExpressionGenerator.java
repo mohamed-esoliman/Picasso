@@ -43,14 +43,21 @@ public class StringExpressionGenerator implements Command<Pixmap> {
         String input = JOptionPane.showInputDialog(null, "Enter some text to generate an expression from:",
                 "Text to Expression", JOptionPane.INFORMATION_MESSAGE);
 
+        if (input == null) {
+            return;
+        }
+
         if (input.trim().isEmpty()) {
             buttonPanel.displayError("This cannot be empty");
             return;
         }
 
-        int seed = input.trim().hashCode();
-        String expression = generator.generateExpression(seed);
+        // Use the text's hash as a seed
+        long seed = input.trim().hashCode();
 
+        generator.setSeed(seed);
+
+        String expression = generator.generate();
         buttonPanel.setExpressionText(expression);
         buttonPanel.displayStatus("Generated expression from: \"" + input.trim() + "\"");
         evaluator.execute(target);

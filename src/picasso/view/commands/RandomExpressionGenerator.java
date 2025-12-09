@@ -78,7 +78,16 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 	 * 
 	 * @param seed the seed value
 	 */
-	public RandomExpressionGenerator(int seed) {
+	public RandomExpressionGenerator(long seed) {
+		this.random = new Random(seed);
+	}
+
+	/**
+	 * Sets the seed for the random number generator
+	 * 
+	 * @param seed the seed value
+	 */
+	public void setSeed(long seed) {
 		this.random = new Random(seed);
 	}
 
@@ -199,6 +208,22 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 
 	// Random Expression Generator Methods
 
+	/**
+	 * Generates a random expression with a randomly determined depth (1-15)
+	 * 
+	 * @return a randomly generated Picasso expression string
+	 */
+	public String generate() {
+		int depth = random.nextInt(15) + 1;
+		return generateExpression(depth);
+	}
+
+	/**
+	 * Generates a random expression with the given depth
+	 * 
+	 * @param depth the maximum nesting depth
+	 * @return a randomly generated Picasso expression string
+	 */
 	public String generateExpression(int depth) {
 		if (depth <= 0) {
 			return terminate();
@@ -288,7 +313,21 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 			return noArg();
 		}
 
-		return RandomPicasso.getString();
+		return generateRandomColor();
+	}
+
+	/**
+	 * Generates a random RGB color string.
+	 * This is needed here because the RandomPicasso class will have a different
+	 * random instance, with a different seed
+	 * 
+	 * @return a random color string
+	 */
+	private String generateRandomColor() {
+		double red = random.nextDouble() * 2 - 1;
+		double green = random.nextDouble() * 2 - 1;
+		double blue = random.nextDouble() * 2 - 1;
+		return String.format("[%.4f, %.4f, %.4f]", red, green, blue);
 	}
 
 	// Override Methods
