@@ -41,13 +41,14 @@ public class Frame extends JFrame {
 		commands.add("Read", new FileReader(commands, evaluator));
 		commands.add("Evaluate", new ThreadedCommand<Pixmap>(canvas, evaluator));
 		commands.add("Save", new Writer());
+		commands.add("Learning", new LearningEvaluator(commands)); 	
 		
-		//Error handling display 	        
+		//Error handling 	        
 		JLabel statusLabel = commands.getStatusLabel();
 		statusLabel.setPreferredSize(new Dimension(400, 20));
 		
 
-		// add our container to Frame and show it
+		
 		getContentPane().add(canvas, BorderLayout.CENTER);
 		getContentPane().add(commands, BorderLayout.NORTH);
 		getContentPane().add(statusLabel, BorderLayout.SOUTH);//makes errors appear at bottom

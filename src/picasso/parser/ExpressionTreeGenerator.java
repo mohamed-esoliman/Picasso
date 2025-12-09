@@ -26,6 +26,20 @@ public class ExpressionTreeGenerator {
 	private static final int MULTIPLY_OR_DIVIDE = 3;
 	private static final int MODULO = 3;
 	private static final int EXPONENTIATE = 4;
+	
+	//used by LearningEvaluator
+	protected void onStep(String message) {
+
+	} 
+	
+	private String removetoken(Stack<Token> tokens) {
+	    return tokens.toString()
+	        .replace("Variable Token: ", "")
+	        .replace("Number Token: ", "")
+	        .replace("Character: ", "")
+	        .replace("Color Token: ", "")
+	        .replace("Image Token: ", "");
+	}
 
 	/**
 	 * Converts the given string into expression tree for easier manipulation.
@@ -64,7 +78,7 @@ public class ExpressionTreeGenerator {
 		Tokenizer tokenizer = new Tokenizer();
 		List<Token> tokens = tokenizer.parseTokens(infix);
 
-		return infixToPostfix(tokens);
+		return infixToPostfix(tokens);	
 	}
 
 	/**
@@ -162,8 +176,9 @@ public class ExpressionTreeGenerator {
 				}
 
 			} else {
-				throw new PicassoUserException("ERROR: No match: " + token);
+				throw new PicassoUserException("ERROR: No match: " + token);	
 			}
+			onStep("Stack: " + removetoken(operators) + "\nOutput: " + removetoken(postfixResult));
 			// System.out.println("Postfix: " + postfixResult);
 		}
 
@@ -181,6 +196,7 @@ public class ExpressionTreeGenerator {
 		}
 
 		// System.out.println(postfixResult);
+		onStep("Final postfix: " + removetoken(postfixResult));
 		return postfixResult;
 
 	}
