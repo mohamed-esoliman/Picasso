@@ -73,6 +73,11 @@ public class Evaluator implements Command<Pixmap> {
 		
 		String test = buttonPanel.getExpressionText();
 		//String test = "x + y";
+		
+		// If we have empty text, throw a user exception
+		if (test.strip().length() == 0) {
+			throw new PicassoUserException("Expression can not be empty");
+		}
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		return expTreeGen.makeExpression(test);

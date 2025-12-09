@@ -1,9 +1,13 @@
 package picasso.view.commands;
 
+import java.awt.Dimension;
+
 import javax.swing.JFileChooser;
 
+import picasso.Main;
 import picasso.model.Pixmap;
 import picasso.util.FileCommand;
+import picasso.view.Frame;
 
 /**
  * Open the chosen image file and display in the Pixmap target.
@@ -23,9 +27,16 @@ public class Reader extends FileCommand<Pixmap> {
 	 * Displays the image file on the given target.
 	 */
 	public void execute(Pixmap target) {
+		Dimension sizeBefore = target.getSize();
+
 		String fileName = getFileName();
 		if (fileName != null) {
-			target.read(fileName);
+			try {
+				target.read(fileName);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
+		target.setSize(sizeBefore);
 	}
 }

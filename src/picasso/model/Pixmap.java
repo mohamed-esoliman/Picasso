@@ -174,12 +174,21 @@ public class Pixmap {
 	 * @param fileName the name of the image file to be read in
 	 */
 	public void read(String fileName) {
+		
+		// Fallback size
+		BufferedImage myImageCopy = copyImage(mySize, mySize, myImage);
+		
 		try {
 			myFileName = fileName;
 			myImage = ImageIO.read(new File(myFileName));
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
-		} catch (IOException e) {
-			e.printStackTrace();
+		} catch (Exception e) {
+
+			// Recover properly. Apparently, my image will be null if we get an exception
+			myImage = myImageCopy;
+			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
+
+			picasso.view.Frame.getButtonPanel().displayError("File not valid image");
 		}
 	}
 
