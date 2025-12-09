@@ -78,7 +78,7 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 	 * 
 	 * @param seed the seed value
 	 */
-	public RandomExpressionGenerator(long seed) {
+	public RandomExpressionGenerator(int seed) {
 		this.random = new Random(seed);
 	}
 
