@@ -33,3 +33,27 @@ To run Picasso, run `picasso.Main`
 ## Code Base History
 
 This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
+
+##Extensions
+
+###Learning Mode 
+Click  the learning button to see step how the expression you have typed into the expression input box is turned from infix to postfix notation. It shows: 
+
+-What token is being processed 
+
+-Current operator stack 
+
+-Current postfix output 
+
+-At end final Postfix expression 
+
+##Features 
+
+###Error Display 
+Invalid expressions show error messages in red colour at the bottom left of the window. Common Errors: 
+
+-Missing operands
+
+-Mismatched Parentheses 
+
+-Using unknown functions or variables 

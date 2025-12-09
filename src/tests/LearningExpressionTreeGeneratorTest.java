@@ -33,18 +33,32 @@ public class LearningExpressionTreeGeneratorTest {
         generator.infixToPostfix("sin(x)");
         List<String> steps = generator.getSteps();
 
-        assertFalse(steps.isEmpty(), "should produce on step");
+        assertFalse(steps.isEmpty(), "should produce steps for functions");
+    }
+
+
+
+    @Test
+    public void testNewGeneratorStartsEmpty() {
+        List<String> steps = generator.getSteps();
+        assertTrue(steps.isEmpty(), "new generator should be emptu");
     }
 
     @Test
-    public void testStepsAreUpdatedOnSecondCall() {
-        generator.infixToPostfix("x + y");
+    public void testStepsAccumulateAcrossMultipleCalls() {
+        generator.infixToPostfix("x");
         int firstSize = generator.getSteps().size();
 
-        generator.infixToPostfix("x * y");
+        generator.infixToPostfix("y");
         int secondSize = generator.getSteps().size();
 
-        assertFalse(generator.getSteps().isEmpty());
-        assertTrue(secondSize >= firstSize, "should still have steps");
+        assertTrue(secondSize > firstSize, "steps should increase over calls");
+    }
+
+    @Test
+    public void testComplexExpressionProducesMultipleSteps() {
+        generator.infixToPostfix("x + y * z");
+        List<String> steps = generator.getSteps();
+        assertTrue(steps.size() >= 5, "expression should make many steps");
     }
 }
