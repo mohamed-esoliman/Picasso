@@ -6,7 +6,16 @@ import picasso.parser.language.expressions.Exponentiation;
 /**
  * Handles parsing the Exponentiation token.
  */
-public class ExponentiateAnalyzer extends BinaryFunctionAnalyzer {
+public class ExponentiateAnalyzer extends BinaryOperationAnalyzer {
+
+	
+	/**
+	 * Specifies how to generate a new node for Exponentiate 
+	 * 
+	 * @param left the number 
+	 * @param right the power to raise the number 
+	 * @return a node containing this function applied to the input 
+	 */
 
 	@Override
 	protected ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right) {

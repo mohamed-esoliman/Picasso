@@ -39,13 +39,15 @@ public class Evaluator implements Command<Pixmap> {
 		// evaluate it for each pixel
 		Dimension size = target.getSize();
 		for (int imageY = 0; imageY < size.height; imageY++) {
-			double evalY = imageToDomainScale(imageY, size.height);
+			double evalY = imageToDomainScale(imageY, size.height); 
 			for (int imageX = 0; imageX < size.width; imageX++) {
 				double evalX = imageToDomainScale(imageX, size.width);
 				Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
 				target.setColor(imageX, imageY, pixelColor);
 			}
 		}
+		buttonPanel.addToHistory(buttonPanel.getExpressionText());
+		
 	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
 		

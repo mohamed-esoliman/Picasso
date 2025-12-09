@@ -52,6 +52,13 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		return expression;
 	}
 
+	/**
+	 * Returns the expression tree associated with a variable given it exists
+	 * Otherwise raises a Picasso user exception
+	 * 
+	 * @param tokens stack of tokens
+	 * @return expression tree of variable if it exists 
+	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		IdentifierToken t = (IdentifierToken) tokens.pop();

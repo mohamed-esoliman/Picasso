@@ -7,15 +7,15 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.Token;
 
 /**
- * Abstract class that parses a function that takes two expressions as parameters.
+ * Abstract class that parses an operation that takes two expressions as parameters.
  * 
  * @author Kriya Shah
  */
-public abstract class BinaryFunctionAnalyzer implements SemanticAnalyzerInterface {
+public abstract class BinaryOperationAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
-		tokens.pop(); //Remove the token for the binary function.
+		tokens.pop(); //Remove the token for the binary operator.
 		
 		//Parse the right parameter next, since it should be higher on the stack than the left parameter.
 		ExpressionTreeNode paramRight = SemanticAnalyzer.getInstance().generateExpressionTree(tokens);
@@ -28,11 +28,11 @@ public abstract class BinaryFunctionAnalyzer implements SemanticAnalyzerInterfac
 	}
 	
 	/**
-	 * Abstract method that allows child classes to provide the expression tree nodes for the binary function.
+	 * Abstract method that allows child classes to provide the expression tree nodes for the binary operator.
 	 * 
 	 * @param left left expression tree node.
 	 * @param right right expression tree node.
-	 * @return The expression tree node for the binary function.
+	 * @return The expression tree node for the binary operator.
 	 */
 	protected abstract ExpressionTreeNode newBinaryNode(ExpressionTreeNode left, ExpressionTreeNode right);
 

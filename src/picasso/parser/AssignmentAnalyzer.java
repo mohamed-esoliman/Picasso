@@ -17,6 +17,14 @@ import picasso.parser.tokens.*;
 
 public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
+	
+	/**
+	 * Specifies expression tree generation for assignment operator
+	 * It is used to assign values like var=x+y
+	 * 
+	 * @param tokens
+	 * @return node representing the evaluated expression
+	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		tokens.pop(); // Remove the equality sign
@@ -59,7 +67,9 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
 		// Update button panel to notify user of successful variable assignment 
 		ButtonPanel buttonPanel = picasso.view.Frame.getButtonPanel();
-		buttonPanel.displayStatus("Successfully assigned variable: " + var.getName());
+		if (buttonPanel != null) { // added this to avoid parsing errors for when we run driver test for parser 
+			buttonPanel.displayStatus("Successfully assigned variable: " + var.getName());
+		}
 
 		return new Assignment(left, right);
 	}
