@@ -47,9 +47,6 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 
 	private Random random;
 
-	/** The total number of nesting in the randomly generated function. */
-	private int totalNest;
-
 	/**
 	 * The ButtonPanel object into which the program will read the input from the
 	 * file.
@@ -185,10 +182,6 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 	}
 
 	// Getters
-
-	public int getTotalNest() {
-		return totalNest;
-	}
 
 	public static List<String> getNoArgFunctions() {
 		return noArgFunctions;
@@ -334,9 +327,7 @@ public class RandomExpressionGenerator implements Command<Pixmap> {
 
 	@Override
 	public void execute(Pixmap target) {
-		totalNest = random.nextInt(10) + 1;
-
-		String expression = generateExpression(totalNest);
+		String expression = generate();
 		buttonPanel.setExpressionText(expression);
 
 		evaluator.execute(target);
