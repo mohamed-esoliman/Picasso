@@ -197,15 +197,21 @@ public class ButtonPanel extends JPanel {
 		// We need to scale the clickPoint x and y values to be from [-1, 1]
 		double scaledPointX = ((2.0 * clickPoint.x) / pixmap.getSize().width) - 1;
 		double scaledPointY = ((2.0 * clickPoint.y) / pixmap.getSize().height) - 1;
+		
+		
+		// Scale RGB values
+		double r = pointColor.getRed() / 127.5 - 1;
+		double g = pointColor.getGreen() / 127.5 - 1;
+		double b = pointColor.getBlue() / 127.5 - 1;
 
 		// Using string builder just to make it easy to read but it can just be one long
 		// string aswell
 		StringBuilder msg = new StringBuilder();
-		msg.append("DEBUG INFO: X=" + String.format("%.2f", scaledPointX));
+		msg.append("Location: X=" + String.format("%.2f", scaledPointX));
 		msg.append(", Y=" + String.format("%.2f", scaledPointY));
-		msg.append(". Evaluated colors: Red=" + pointColor.getRed());
-		msg.append(", Green=" + pointColor.getGreen());
-		msg.append(", Blue=" + pointColor.getBlue());
+		msg.append(". Color: Red=" + String.format("%.2f", r));
+		msg.append(", Green=" + String.format("%.2f", g));
+		msg.append(", Blue=" + String.format("%.2f", b));
 
 		// Only do the debug if it is actually within the canvas
 		if (!(scaledPointX < -1 || scaledPointX > 1 || scaledPointY < -1 || scaledPointY > 1)) {
