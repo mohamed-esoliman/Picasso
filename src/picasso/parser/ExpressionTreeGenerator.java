@@ -20,18 +20,33 @@ import picasso.parser.tokens.operations.*;
  */
 public class ExpressionTreeGenerator {
 
-	//used by LearningEvaluator
+	// TODO: Do these belong here?
+	private static final int CONSTANT = 0;
+	private static final int ADD_OR_SUBTRACT = 2;
+	private static final int MULTIPLY_OR_DIVIDE = 3;
+	private static final int MODULO = 3;
+	private static final int EXPONENTIATE = 4;
+	
+	//used by LearningExpressionTreeGenerator
 	protected void onStep(String message) {
 
 	} 
 	
 	private String removetoken(Stack<Token> tokens) {
-	    return tokens.toString()
+	    return removetoken(tokens.toString());
+	}
+	
+	private String removetoken(String tokenStr) {
+	    return tokenStr
 	        .replace("Variable Token: ", "")
 	        .replace("Number Token: ", "")
 	        .replace("Character: ", "")
 	        .replace("Color Token: ", "")
-	        .replace("Image Token: ", "");
+	        .replace("Image Token: ", "")
+	        .replace("[", "")
+	        .replace("]", "")
+	        .replace("\n", ", ")
+	        .replace("\r", "");
 	}
 
 	/**
@@ -98,6 +113,7 @@ public class ExpressionTreeGenerator {
 
 		while (iter.hasNext()) {
 			Token token = iter.next();
+			String tokenStr = removetoken(token.toString());
 			if (token instanceof NumberToken) {
 				postfixResult.push(token);
 			} else if (token instanceof ColorToken) {
@@ -171,7 +187,7 @@ public class ExpressionTreeGenerator {
 			} else {
 				throw new PicassoUserException("ERROR: No match: " + token);	
 			}
-			onStep("Stack: " + removetoken(operators) + "\nOutput: " + removetoken(postfixResult));
+			onStep(tokenStr + "|" + removetoken(operators) + "|" + removetoken(postfixResult));
 			// System.out.println("Postfix: " + postfixResult);
 		}
 

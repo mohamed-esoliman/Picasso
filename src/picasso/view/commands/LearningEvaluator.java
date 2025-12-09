@@ -1,21 +1,17 @@
 package picasso.view.commands;
 
-import java.util.List;
-
-import javax.swing.JOptionPane;
 
 import picasso.model.Pixmap;
 import picasso.parser.LearningExpressionTreeGenerator;
 import picasso.parser.PicassoUserException;
 import picasso.util.Command;
 import picasso.view.ButtonPanel;
+import picasso.view.LearningDisplay;
 
 /**
- * Learning mode version of expression evaluation 
- * Instead of showing a pircute it shows every step take going from infix to postfix in a pop up window the user can click trough 
+ * Command to display learning mode showing infix to postfix conversion
  * @author Christian Hindsberg
  */
-
 public class LearningEvaluator implements Command<Pixmap> {
 
     private final ButtonPanel buttonPanel;
@@ -29,21 +25,10 @@ public class LearningEvaluator implements Command<Pixmap> {
         try {
             String infix = buttonPanel.getExpressionText();
 
-      
             LearningExpressionTreeGenerator gen = new LearningExpressionTreeGenerator();
-            gen.infixToPostfix(infix);             
+            gen.infixToPostfix(infix);
 
-            List<String> steps = gen.getSteps();   
-
-            for (String step :steps) {
-                JOptionPane.showMessageDialog(
-                		buttonPanel,
-                		step,
-                		"Learning Mode",
-                        JOptionPane.INFORMATION_MESSAGE
-                   
-                );
-            }
+            LearningDisplay.show(infix, gen.getSteps(), buttonPanel);
 
         } catch (PicassoUserException e) {
             buttonPanel.displayError(e.getMessage());
