@@ -30,7 +30,6 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Evaluate an expression for each point in the image.
 	 */
-	
 	public void execute(Pixmap target) {
 		
 	try {
@@ -50,8 +49,8 @@ public class Evaluator implements Command<Pixmap> {
 		
 	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
-		
-		
+	} catch(NullPointerException e) {
+		// We can reach here if the expression has comments for example
 	}
 	}
 
