@@ -18,6 +18,6 @@ public class ModuloToken extends CharToken implements OperationInterface {
 	 * Returns the order of operation
 	 */
 	public int orderOfOperation() {
-		return OperationInterface.MODULO;
+		return OperationInterface.MULTIPLY_OR_DIVIDE_OR_MOD;
 	}
 }

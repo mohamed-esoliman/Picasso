@@ -19,6 +19,6 @@ public class TimesToken extends CharToken implements OperationInterface {
 	 * Returns the order of operation
 	 */
 	public int orderOfOperation() {
-		return OperationInterface.MULTIPLY_OR_DIVIDE;
+		return OperationInterface.MULTIPLY_OR_DIVIDE_OR_MOD;
 	}
 }
