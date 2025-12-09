@@ -43,19 +43,20 @@ public class RgbToYCrCbTests {
 
     @Test
     public void testEvaluation() {
-        // direct check with X()
         RgbToYCrCb myTree = new RgbToYCrCb(new X());
 
-        // manually compute expected values 
-        double r = (0.5 + 1) / 2.0;
+        // convert X=0.5 from [-1,1] into [-0.5,0.5]
+        double r = 0.5 / 2.0;
         double g = r;
         double b = r;
 
-        double y2 = 0.299*r + 0.587*g + 0.114*b;
-        double u  = -0.14713*r - 0.28886*g + 0.436*b;
-        double v  = 0.615*r - 0.51499*g - 0.10001*b;
+        double y2 = (0.299 * r) + (0.587 * g) + (0.114 * b);
+        double u  = (-0.14713 * r) + (-0.28886 * g) + (0.436 * b);
+        double v  = (0.615 * r) + (-0.51499 * g) + (-0.10001 * b);
 
-        RGBColor expected = new RGBColor((y2*2)-1, (u*2)-1, (v*2)-1);
+        
+        RGBColor expected = new RGBColor(y2 * 2, u * 2, v * 2);
+
         assertEquals(expected, myTree.evaluate(0.5, 0));
     }
 
