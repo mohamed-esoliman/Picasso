@@ -50,8 +50,16 @@ public class Log extends UnaryFunction {
 			blue = Math.log(result.getBlue());
 		}
 
-		return new RGBColor(red, green, blue);
-	}
+	    double r = result.getRed();
+	    double g = result.getGreen();
+	    double b = result.getBlue();
 
+	    return new RGBColor(
+	        (r == 0 ? Double.NaN : Math.log(Math.abs(r))),
+	        (g == 0 ? Double.NaN : Math.log(Math.abs(g))),
+	        (b == 0 ? Double.NaN : Math.log(Math.abs(b)))
+	    );
+	}
 }
+
 

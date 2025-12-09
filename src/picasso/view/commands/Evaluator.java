@@ -30,7 +30,6 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Evaluate an expression for each point in the image.
 	 */
-	
 	public void execute(Pixmap target) {
 		
 	try {
@@ -50,8 +49,8 @@ public class Evaluator implements Command<Pixmap> {
 		
 	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
-		
-		
+	} catch(NullPointerException e) {
+		// We can reach here if the expression has comments for example
 	}
 	}
 
@@ -74,6 +73,11 @@ public class Evaluator implements Command<Pixmap> {
 		
 		String test = buttonPanel.getExpressionText();
 		//String test = "x + y";
+		
+		// If we have empty text, throw a user exception
+		if (test.strip().length() == 0) {
+			throw new PicassoUserException("Expression can not be empty");
+		}
 
 		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
 		return expTreeGen.makeExpression(test);

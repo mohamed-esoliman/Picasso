@@ -4,9 +4,11 @@ package picasso.view.commands;
 import java.awt.Color;
 import picasso.view.commands.Evaluator;
 import java.awt.Dimension;
+import java.awt.Frame;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 
 import javax.swing.JFileChooser;
 
@@ -57,14 +59,15 @@ public class FileReader extends FileCommand<Pixmap> {
 		}
 		
 		try {
-			String expression = Files.readString(Paths.get(file));
-			buttonPanel.setExpressionText(expression);
-			
-			evaluator.execute(target);
+			List<String> expressions = Files.readAllLines(Paths.get(file));
+			for (String expression : expressions) {
+				buttonPanel.setExpressionText(expression);
+				evaluator.execute(target);
+			}
 		}
 			
 		 catch (IOException e) {
-			e.printStackTrace();
+			 picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
 		}
 	}
 }
