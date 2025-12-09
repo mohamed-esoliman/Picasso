@@ -8,6 +8,7 @@ import java.awt.Frame;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.List;
 
 import javax.swing.JFileChooser;
 
@@ -54,15 +55,18 @@ public class FileReader extends FileCommand<Pixmap> {
 		
 		//Error handling for if the user presses cancel.
 		if (file == null) {
-			return;
+			return;  
 		}
 		
 		try {
-			String expression = Files.readString(Paths.get(file));
-			buttonPanel.setExpressionText(expression);
+			List<String> expressions = Files.readAllLines(Paths.get(file));
+			for (String expression : expressions) {
+				buttonPanel.setExpressionText(expression);
+				evaluator.execute(target);
+			}
+		}
 			
-			evaluator.execute(target);
-		} catch (IOException e) {
+		 catch (IOException e) {
 			 picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
 		}
 	}

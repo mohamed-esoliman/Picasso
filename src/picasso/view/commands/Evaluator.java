@@ -30,7 +30,6 @@ public class Evaluator implements Command<Pixmap> {
 	/**
 	 * Evaluate an expression for each point in the image.
 	 */
-	
 	public void execute(Pixmap target) {
 		
 	try {
@@ -39,7 +38,7 @@ public class Evaluator implements Command<Pixmap> {
 		// evaluate it for each pixel
 		Dimension size = target.getSize();
 		for (int imageY = 0; imageY < size.height; imageY++) {
-			double evalY = imageToDomainScale(imageY, size.height);
+			double evalY = imageToDomainScale(imageY, size.height); 
 			for (int imageX = 0; imageX < size.width; imageX++) {
 				double evalX = imageToDomainScale(imageX, size.width);
 				Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
@@ -50,8 +49,8 @@ public class Evaluator implements Command<Pixmap> {
 		
 	} catch(PicassoUserException e) {
 	    buttonPanel.displayError(e.getMessage());
-		
-		
+	} catch(NullPointerException e) {
+		// We can reach here if the expression has comments for example
 	}
 	}
 
