@@ -36,28 +36,20 @@ public class Division extends BinaryFunction {
         RGBColor left = paramLeft.evaluate(x, y);
         RGBColor right = paramRight.evaluate(x, y);
 
-        double red;
-        double green;
-        double blue;
+        double red = 0;
+        double green = 0;
+        double blue = 0;
 
-        //logic for division taking denominator of 0 into account
-        if (right.getRed() == 0) {
-            red = 0;
-        } else {
+        // logic for division taking denominator of 0 into account
+        if (right.getRed() != 0) {
             red = left.getRed() / right.getRed();
         }
 
-       
-        if (right.getGreen() == 0) {
-            green = 0;   
-        } else {
+        if (right.getGreen() != 0) {
             green = left.getGreen() / right.getGreen();
         }
 
-        
-        if (right.getBlue() == 0) {
-            blue = 0;    
-        } else {
+        if (right.getBlue() != 0) {
             blue = left.getBlue() / right.getBlue();
         }
 
