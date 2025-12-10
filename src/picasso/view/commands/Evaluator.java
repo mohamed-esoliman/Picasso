@@ -20,11 +20,11 @@ import picasso.parser.PicassoUserException;
 public class Evaluator implements Command<Pixmap> {
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
-	
+
 	private ButtonPanel buttonPanel;
-	
+
 	public Evaluator(ButtonPanel buttonPanel) {
-	    this.buttonPanel = buttonPanel;
+		this.buttonPanel = buttonPanel;
 	}
 
 	/**
@@ -32,26 +32,33 @@ public class Evaluator implements Command<Pixmap> {
 	 */
 	public void execute(Pixmap target) {
 		
-	try {
-		// create the expression to evaluate just once
-		ExpressionTreeNode expr = createExpression();
-		// evaluate it for each pixel
-		Dimension size = target.getSize();
-		for (int imageY = 0; imageY < size.height; imageY++) {
-			double evalY = imageToDomainScale(imageY, size.height); 
-			for (int imageX = 0; imageX < size.width; imageX++) {
-				double evalX = imageToDomainScale(imageX, size.width);
-				Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
-				target.setColor(imageX, imageY, pixelColor);
-			}
-		}
-		buttonPanel.addToHistory(buttonPanel.getExpressionText());
+		// Refresh the error panel from previous errors
+		buttonPanel.getStatusLabel().setText(" ");
 		
-	} catch(PicassoUserException e) {
-	    buttonPanel.displayError(e.getMessage());
-	} catch(NullPointerException e) {
-		// We can reach here if the expression has comments for example
-	}
+		try {
+			// create the expression to evaluate just once
+			ExpressionTreeNode expr = createExpression();
+
+			// If the evaluated expression is empty (in case its just comment), we skip it
+			if (expr == null) {
+				return;
+			}
+
+			// evaluate it for each pixel
+			Dimension size = target.getSize();
+			for (int imageY = 0; imageY < size.height; imageY++) {
+				double evalY = imageToDomainScale(imageY, size.height);
+				for (int imageX = 0; imageX < size.width; imageX++) {
+					double evalX = imageToDomainScale(imageX, size.width);
+					Color pixelColor = expr.evaluate(evalX, evalY).toJavaColor();
+					target.setColor(imageX, imageY, pixelColor);
+				}
+			}
+			buttonPanel.addToHistory(buttonPanel.getExpressionText());
+
+		} catch (PicassoUserException e) {
+			buttonPanel.displayError(e.getMessage());
+		}
 	}
 
 	/**
@@ -70,10 +77,10 @@ public class Evaluator implements Command<Pixmap> {
 		// Note, when you're testing, you can use the ExpressionTreeGenerator to
 		// generate expression trees from strings, or you can create expression
 		// objects directly (as in the commented statement below).
-		
+
 		String test = buttonPanel.getExpressionText();
-		//String test = "x + y";
-		
+		// String test = "x + y";
+
 		// If we have empty text, throw a user exception
 		if (test.strip().length() == 0) {
 			throw new PicassoUserException("Expression can not be empty");
