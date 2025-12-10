@@ -47,7 +47,7 @@ Click  the learning button to see step how the expression you have typed into th
 
 - At end final Postfix expression 
 
-## Click to see colors and coordinates
+### Click to see colors and coordinates
 
 User can click the canvas and get the following information in the status bar, where values are in the range [-1, 1]:
 
