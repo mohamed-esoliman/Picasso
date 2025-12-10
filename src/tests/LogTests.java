@@ -50,7 +50,10 @@ class LogTests {
         // some straightforward tests
         assertEquals(new RGBColor(Math.log(.4), Math.log(.4), Math.log(.4)), myTree.evaluate(.4, -1));
         assertEquals(new RGBColor(Math.log(.999), Math.log(.999), Math.log(.999)), myTree.evaluate(.999, -1));
+        
+        // test that the log uses the absolute value
         assertEquals(new RGBColor(Math.log(.7), Math.log(.7), Math.log(.7)), myTree.evaluate(-.7, -1));
+        assertEquals(new RGBColor(Math.log(.7), Math.log(.7), Math.log(.7)), myTree.evaluate(.7, -1));
         
 
         // test the ints; remember that y's value doesn't matter

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.PicassoUserException;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Addition;
@@ -152,5 +153,51 @@ class AssignmentTests {
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new PlusToken(), tokens.get(3));
 		assertEquals(new IdentifierToken("y"), tokens.get(4));
+	}
+	
+	@Test
+	public void errorVariableDoesNotExist() {
+		assertThrows(PicassoUserException.class, () -> {
+			parser.makeExpression("non_existent_variable");
+		});
+	}
+	@Test
+	public void errorIncorrectAssignment() {
+		// Can not assign x
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("x=1");
+			e.evaluate(0, 0);
+		});
+
+		// Can not assign y
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("y=1");
+			e.evaluate(0, 0);
+		});
+		
+		// Can not assign non-existent variable 
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("a=non_existent");
+			e.evaluate(0, 0);
+		});
+		
+		// Can not assign more than one token 
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("a+b=1");
+			e.evaluate(0, 0);
+		});
+		
+		// Left can not be empty
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("=x");
+			e.evaluate(0, 0);
+		});
+		
+		// Right can not be empty
+		assertThrows(PicassoUserException.class, () -> {
+			ExpressionTreeNode e = parser.makeExpression("x=");
+			e.evaluate(0, 0);
+		});
+
 	}
 }
