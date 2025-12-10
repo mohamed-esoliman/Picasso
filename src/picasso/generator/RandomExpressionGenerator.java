@@ -29,8 +29,9 @@ public class RandomExpressionGenerator {
     private static List<String> operations = operationsList();
     private static String[] imagesList = imageList();
 
-    // Instance variable
+    // Instance variables
     private Random random;
+    private boolean allowRandom = true;
 
     // Constructors
 
@@ -51,6 +52,17 @@ public class RandomExpressionGenerator {
         this.random = new Random(seed);
     }
 
+    /**
+     * Creates a RandomExpressionGenerator with a specific seed and random control
+     * 
+     * @param seed        the seed value
+     * @param allowRandom if false, random() won't appear in generated expressions
+     */
+    public RandomExpressionGenerator(long seed, boolean allowRandom) {
+        this.random = new Random(seed);
+        this.allowRandom = allowRandom;
+    }
+
     // Seed methods
 
     /**
@@ -60,6 +72,24 @@ public class RandomExpressionGenerator {
      */
     public void setSeed(long seed) {
         this.random = new Random(seed);
+    }
+
+    /**
+     * Sets whether random() function is allowed in generated expressions
+     * 
+     * @param allowRandom true to allow random(), false to exclude it
+     */
+    public void setAllowRandom(boolean allowRandom) {
+        this.allowRandom = allowRandom;
+    }
+
+    /**
+     * Returns whether random() is allowed in generated expressions
+     * 
+     * @return true if random() is allowed
+     */
+    public boolean isAllowRandom() {
+        return allowRandom;
     }
 
     // File loading methods
@@ -213,7 +243,9 @@ public class RandomExpressionGenerator {
      * @return a randomly generated Picasso expression string
      */
     private String terminate() {
-        int option = random.nextInt(5);
+        // If random() is not allowed, use 4 options instead of 5
+        int numOptions = allowRandom ? 5 : 4;
+        int option = random.nextInt(numOptions);
 
         if (option == 0) {
             return "x";
@@ -225,7 +257,7 @@ public class RandomExpressionGenerator {
             double x = random.nextDouble() * 2 - 1;
             return String.format("%.4f", x);
         }
-        if (option == 3) {
+        if (option == 3 && allowRandom) {
             return noArg();
         }
         return generateRandomColor();

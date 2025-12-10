@@ -15,9 +15,11 @@ public class StringExpressionGenerator {
 
     /**
      * Creates a new StringExpressionGenerator
+     * Disables random() in generated expressions
      */
     public StringExpressionGenerator() {
         this.generator = new RandomExpressionGenerator();
+        this.generator.setAllowRandom(false);
     }
 
     /**
@@ -25,7 +27,7 @@ public class StringExpressionGenerator {
      * The same string will always produce the same expression
      * 
      * @param input the text to generate art from
-     * @return a Picasso expression string
+     * @return a Picasso expression string (without random())
      */
     public String generate(String input) {
         if (input == null || input.trim().isEmpty()) {
