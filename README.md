@@ -54,6 +54,20 @@ User can click the canvas and get the following information in the status bar, w
 - X and Y coordinates
 - RGB values 
 
+### Random Expression Generation
+
+Click "Random Expression" to generate a random Picasso expression. Here is how it works:
+
+- The generator creates expressions with random depth (1-15 levels of nesting). We chose 15 because it is a good balance between getting complex expressions and not taking too long to generate them.
+- For each level, it randomly chooses between a unary function, a binary operator, an image function. or a terminate expression. The terminate expression is either a random color, a constant, or the x/y variables.
+
+### Expression From Text
+
+Click "Expression From Text" and type in any text to generate an expression. Here is how it works:
+
+- The text is used as a seed to generate an expression.
+- The same text will always produce the same image, while different text produces different images.
+
 ## Features 
 
 ### Error Display 
