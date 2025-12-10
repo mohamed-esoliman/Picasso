@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.PicassoUserException;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 import picasso.parser.tokens.IdentifierToken;
@@ -108,5 +109,29 @@ public class ExpressionTreeGeneratorTests {
         e = parser.makeExpression("ceil( x + y )");
         assertEquals(new Ceil(new Addition(new X(), new Y())), e);
     }
+    
+    @Test
+	public void errorInvalidExpressions() {
+    	// No right parenthesis
+		assertThrows(PicassoUserException.class, () -> {
+			parser.makeExpression("(x+y");
+		});
 
+		// No left parenthesis
+		assertThrows(PicassoUserException.class, () -> {
+			parser.makeExpression("x+y)");
+		});
+		
+		// Mismatched parenthesis 
+		assertThrows(PicassoUserException.class, () -> {
+			parser.makeExpression("(x+y))");
+		});
+
+		// Non-existent token, no match error
+		assertThrows(PicassoUserException.class, () -> {
+			parser.makeExpression("?");
+		});
+	}
+    
+    
 }

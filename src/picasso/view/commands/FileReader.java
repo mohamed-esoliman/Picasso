@@ -61,6 +61,12 @@ public class FileReader extends FileCommand<Pixmap> {
 		try {
 			List<String> expressions = Files.readAllLines(Paths.get(file));
 			for (String expression : expressions) {
+				
+				// If the expression is empty line, just skip it
+				if (expression.strip().length() == 0) {
+					continue;
+				}				
+
 				buttonPanel.setExpressionText(expression);
 				evaluator.execute(target);
 			}

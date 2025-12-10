@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 
 import picasso.parser.PicassoUserException;
 import picasso.parser.Tokenizer;
+import picasso.parser.language.expressions.X;
+import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.*;
 import picasso.parser.tokens.chars.*;
 import picasso.parser.tokens.functions.*;
@@ -92,33 +94,56 @@ public class TokenizerTest {
 		assertEquals(new LeftParenToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("x"), tokens.get(2));
 		assertEquals(new RightParenToken(), tokens.get(3));
-		
+
 		expression = "clamp(y)";
 		tokens = tokenizer.parseTokens(expression);
 		assertEquals(new ClampToken(), tokens.get(0));
 		assertEquals(new LeftParenToken(), tokens.get(1));
 		assertEquals(new IdentifierToken("y"), tokens.get(2));
 		assertEquals(new RightParenToken(), tokens.get(3));
-		
+
 		expression = "sin(x)";
- 		tokens = tokenizer.parseTokens(expression);
- 		assertEquals(new SinToken(), tokens.get(0));
- 		assertEquals(new LeftParenToken(), tokens.get(1));
- 		assertEquals(new IdentifierToken("x"), tokens.get(2));
- 		assertEquals(new RightParenToken(), tokens.get(3));
+		tokens = tokenizer.parseTokens(expression);
+		assertEquals(new SinToken(), tokens.get(0));
+		assertEquals(new LeftParenToken(), tokens.get(1));
+		assertEquals(new IdentifierToken("x"), tokens.get(2));
+		assertEquals(new RightParenToken(), tokens.get(3));
 	}
 
 	@Test
 	public void testTokenizeCombinedFunctionExpression() {
 		String expression = "perlinColor(floor(x), y)";
 		tokens = tokenizer.parseTokens(expression);
-		// TODO: Check the tokens...
+		assertEquals(new PerlinColorToken(), tokens.get(0));
+		assertEquals(new LeftParenToken(), tokens.get(1));
+		assertEquals(new FloorToken(), tokens.get(2));
+		assertEquals(new LeftParenToken(), tokens.get(3));
+		assertEquals(new IdentifierToken("x"), tokens.get(4));
+		assertEquals(new RightParenToken(), tokens.get(5));
+		assertEquals(new CommaToken(), tokens.get(6));
+		assertEquals(new IdentifierToken("y"), tokens.get(7));
+		assertEquals(new RightParenToken(), tokens.get(8));
 
 		expression = "sin(perlinColor(x, y))";
 		tokens = tokenizer.parseTokens(expression);
-		// TODO: Check the tokens...
+		assertEquals(new SinToken(), tokens.get(0));
+		assertEquals(new LeftParenToken(), tokens.get(1));
+		assertEquals(new PerlinColorToken(), tokens.get(2));
+		assertEquals(new LeftParenToken(), tokens.get(3));
+		assertEquals(new IdentifierToken("x"), tokens.get(4));
+		assertEquals(new CommaToken(), tokens.get(5));
+		assertEquals(new IdentifierToken("y"), tokens.get(6));
+		assertEquals(new RightParenToken(), tokens.get(7));
+		assertEquals(new RightParenToken(), tokens.get(8));
+
 	}
 
-	// TODO: Test arithmetic (rather than function-based) expressions ...
+	@Test
+	public void errorTokenMismatch() {
+		assertThrows(PicassoUserException.class, () -> {
+			tokenizer.setCurrToken(new ImageToken("image"));
+			tokenizer.match(new NumberToken(0));
+		});
+	}
 
 }

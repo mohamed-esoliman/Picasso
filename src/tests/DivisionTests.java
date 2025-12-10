@@ -51,6 +51,10 @@ public class DivisionTests {
 		assertEquals(new RGBColor(2, 2, 2), divisionTree.evaluate(2, 1));
 		assertEquals(new RGBColor(-1, -1, -1), divisionTree.evaluate(-2, 2));
 		assertEquals(new RGBColor(0.5, 0.5, 0.5), divisionTree.evaluate(1, 2));
+		
+		
+		// Test divide by 0
+		assertEquals(new RGBColor(0, 0, 0), divisionTree.evaluate(1, 0));
 	}
 
 	@Test
