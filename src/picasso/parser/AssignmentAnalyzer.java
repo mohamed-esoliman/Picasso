@@ -37,10 +37,7 @@ public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 		
 		// Can not be empty
 		if (tokens.size() == 0) {
-			
-			// Realized that we can enter this case if either the left or right hand side is empty
-			// For now I could not figure out how to determine whether the left or the right is empty
-			throw new PicassoUserException("Both left hand side and right hand side of assignment cannot be empty");
+			throw new PicassoUserException("Right or left hand side of assignment can not be empty.");
 		}
 		
 		// Can not have more than one token
