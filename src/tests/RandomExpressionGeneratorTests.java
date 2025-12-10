@@ -83,6 +83,16 @@ class RandomExpressionGeneratorTests {
         assertNotEquals(expr1, expr2);
     }
 
+    @Test
+    void testAllowRandomFalseExcludesRandom() {
+        RandomExpressionGenerator generator = new RandomExpressionGenerator(12345, false);
+
+        for (int i = 0; i < 20; i++) {
+            String expression = generator.generate();
+            assertFalse(expression.contains("random()"));
+        }
+    }
+
     // StringExpressionGenerator Tests
 
     @Test
@@ -131,6 +141,18 @@ class RandomExpressionGeneratorTests {
 
         assertNotNull(tree);
         assertDoesNotThrow(() -> tree.evaluate(0, 0));
+    }
+
+    @Test
+    void testStringGeneratorNeverContainsRandom() {
+        StringExpressionGenerator strGen = new StringExpressionGenerator();
+
+        String[] inputs = { "Mohamed", "Kidus", "Kriya", "Christian", "Brenda", "Phenoms", "Picasso" };
+
+        for (String input : inputs) {
+            String expression = strGen.generate(input);
+            assertFalse(expression.contains("random()"));
+        }
     }
 
 }
