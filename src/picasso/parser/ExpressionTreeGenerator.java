@@ -20,15 +20,31 @@ import picasso.parser.tokens.operations.*;
  */
 public class ExpressionTreeGenerator {
 
-	//used by LearningExpressionTreeGenerator
+	
+	/**
+	 * Used by LearningExpressionTreeGenerator to parse a step
+	 * @param message string of the message about the step
+	 */
 	protected void onStep(String message) {
 
 	} 
 	
+	/**
+	 * Removes the verbose string names we get from the string method of 
+	 * @param tokens the current stack of tokens
+	 * @return string of the stack of tokens without the verbose string naming
+	 */
 	private String removetoken(Stack<Token> tokens) {
 	    return removetoken(tokens.toString());
 	}
 	
+	/**
+	 * Helper method that takes in a string and removes all the token string names and 
+	 * just keeps the symbols 
+	 * 
+	 * @param tokenStr the string that we want to filter out
+	 * @return string of the filtered token string
+	 */
 	private String removetoken(String tokenStr) {
 	    return tokenStr
 	        .replace("Variable Token: ", "")
