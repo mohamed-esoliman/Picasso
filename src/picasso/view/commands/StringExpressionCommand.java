@@ -24,7 +24,7 @@ public class StringExpressionCommand implements Command<Pixmap> {
      * Creates a new StringExpressionCommand
      * 
      * @param buttonPanel the ButtonPanel to display the expression
-     * @param evaluator   the Evaluator to evaluate the expression
+     * @param evaluator  the Evaluator to evaluate the expression
      */
     public StringExpressionCommand(ButtonPanel buttonPanel, Evaluator evaluator) {
         this.buttonPanel = buttonPanel;

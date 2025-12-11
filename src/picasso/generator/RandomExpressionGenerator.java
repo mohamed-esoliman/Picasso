@@ -23,14 +23,28 @@ public class RandomExpressionGenerator {
     private static File images = new File("images");
 
     // Static lists loaded from files
+    
+    /** A list of the all the implemented no argument functions. */
     private static List<String> noArgFunctions = noArgFunctionsList();
+    
+    /** A list of the all the implemented unary functions. */
     private static List<String> unaryFunctions = unaryFunctionsList();
+    
+    /** A list of the all the implemented image functions. */
     private static List<String> imageFunctions = imageFunctionsList();
+    
+    /** A list of the all the implemented binary operators. */
     private static List<String> operations = operationsList();
+    
+    /** A list of images in the image directory. */
     private static String[] imagesList = imageList();
 
     // Instance variables
+    
+    /** A random expression generator */
     private Random random;
+    
+    /** Determines is the random() function can be a part of the randomly generated expression. */
     private boolean allowRandom = true;
 
     // Constructors
@@ -93,23 +107,49 @@ public class RandomExpressionGenerator {
     }
 
     // File loading methods
-
+    
+    /**
+     * Returns a String list of no argument functions.
+     * 
+     * @return a list of the no argument function.
+     */
     private static List<String> noArgFunctionsList() {
         return loadListFromFile(noArg);
     }
 
+    /**
+     * Returns a String list of unary functions.
+     * 
+     * @return a list of the unary function.
+     */
     private static List<String> unaryFunctionsList() {
         return loadListFromFile(unary);
     }
-
+    
+    /**
+     * Returns a String list of image functions.
+     * 
+     * @return a list of the image function.
+     */
     private static List<String> imageFunctionsList() {
         return loadListFromFile(image);
     }
-
+    
+    /**
+     * Returns a String list of binary operators.
+     * 
+     * @return a list of the binary operators.
+     */
     private static List<String> operationsList() {
         return loadListFromFile(binary);
     }
-
+    
+    /**
+     * Returns all lines from a file as a list of strings.
+     * 
+     * @param file the file to read from.
+     * @return all lines from a file as a list of strings.
+     */
     private static List<String> loadListFromFile(File file) {
         List<String> list = new ArrayList<>();
         try (Scanner scanner = new Scanner(file)) {
@@ -121,25 +161,50 @@ public class RandomExpressionGenerator {
         }
         return list;
     }
-
+    
+    /**
+     * Returns a list of images the images directory.
+     * 
+     * @return a list of images from the images directory.
+     */
     private static String[] imageList() {
         return images.list();
     }
 
     // Getters
-
+    
+    /**
+     * Returns noArgFunctions.
+     * 
+     * @return noArgFunctions.
+     */
     public static List<String> getNoArgFunctions() {
         return noArgFunctions;
     }
-
+    
+    /**
+     * Returns unaryFunctions.
+     * 
+     * @return unaryFunctions.
+     */
     public static List<String> getUnaryFunctions() {
         return unaryFunctions;
     }
-
+    
+    /**
+     * Returns imageFunctions.
+     * 
+     * @return imageFunctions.
+     */
     public static List<String> getImageFunctions() {
         return imageFunctions;
     }
-
+    
+    /**
+     * Returns operations.
+     * 
+     * @return operations.
+     */
     public static List<String> getOperations() {
         return operations;
     }
