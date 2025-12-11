@@ -68,6 +68,18 @@ Click "Expression From Text" and type in any text to generate an expression. Her
 - The text is used as a seed to generate an expression.
 - The same text will always produce the same image, while different text produces different images.
 
+### History Expression
+
+Click the Up or Down arrow keys to navigate through expressions you previously typed into the input box. Here is how it works:
+
+- Every time you press Enter, the expression is saved (unless it's empty or invalid).
+
+- Pressing the Up arrow shows older expressions in the order they were entered.
+
+- Pressing the Down arrow moves forward to more recent expressions.
+
+- When you reach the most recent entry and press Down again, the input box clears.
+
 ## Features 
 
 ### Error Display 
