@@ -100,7 +100,11 @@ public class ButtonPanel extends JPanel {
 		});
 	}
 
-	// Saves an evaluation after evaluate succeeds
+	/**
+	 * Saves an evaluation after evaluate succeeds
+	 * 
+	 * @param expr the expression to add
+	 */
 	public void addToHistory(String expr) {
 		if (expr != null && !expr.trim().isEmpty()) {
 			if (history.isEmpty() || !history.get(history.size() - 1).equals(expr)) {
@@ -110,16 +114,23 @@ public class ButtonPanel extends JPanel {
 		}
 	}
 
-	// getter for testing the errordisplay
+	/**
+	 * Getter for testing the status label Jlabel object 
+	 */
 	public JLabel getStatusLabel() {
 		return statusLabel;
 	}
 
+	/**
+	 * Getter for testing the status label text
+	 */
 	public String getErrorText() {
 		return statusLabel.getText();
 	}
-	// getter for other functions to get input
 
+	/**
+	 * Getter for the text input of the expression field
+	 */
 	public String getExpressionText() {
 		return expressionField.getText();
 	}
@@ -172,8 +183,8 @@ public class ButtonPanel extends JPanel {
 	}
 
 	/*
-	 * Status info for non-errors
-	 * Used to let user know if they successfully assign a variable
+	 * Status info for non-errors Used to let user know if they successfully assign
+	 * a variable
 	 * 
 	 * @param msg the string that we display to the user
 	 */
@@ -183,8 +194,8 @@ public class ButtonPanel extends JPanel {
 	}
 
 	/*
-	 * Sets a new DEBUG information. When user clicks on the canvas,
-	 * they see the x and y values with their corresponding RGB colors
+	 * Sets a new DEBUG information. When user clicks on the canvas, they see the x
+	 * and y values with their corresponding RGB colors
 	 * 
 	 * @param clickPoint the point that the user clicked on the canvas
 	 * 
@@ -197,8 +208,7 @@ public class ButtonPanel extends JPanel {
 		// We need to scale the clickPoint x and y values to be from [-1, 1]
 		double scaledPointX = ((2.0 * clickPoint.x) / pixmap.getSize().width) - 1;
 		double scaledPointY = ((2.0 * clickPoint.y) / pixmap.getSize().height) - 1;
-		
-		
+
 		// Scale RGB values
 		double r = pointColor.getRed() / 127.5 - 1;
 		double g = pointColor.getGreen() / 127.5 - 1;

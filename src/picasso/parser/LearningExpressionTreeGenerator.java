@@ -13,6 +13,10 @@ public class LearningExpressionTreeGenerator  extends ExpressionTreeGenerator {
 
     private final List<String> steps = new ArrayList<>();
 
+    /**
+     * Parses a step in the program so that we display it appropriately in the learning window
+     * @param message the message from a step to parse
+     */
     @Override
     protected void onStep(String message) {
         // Parse 
@@ -24,8 +28,11 @@ public class LearningExpressionTreeGenerator  extends ExpressionTreeGenerator {
             steps.add(message);
         }
     }
-    // returns all steps taken from conversions
-    //@return list of formatted step strings
+    
+    /**
+     * Returns all steps taken from conversions
+     * @return list of formatted step strings
+     */
     public List<String> getSteps() {
         return steps;
     }
