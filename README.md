@@ -1,92 +1,221 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/n4JhxjZ1)
 # Picasso
 
-An application that allows the user to create expressions that
-evaluate to colors and then eventually to images.
+<p align="center">
+  <img src="images/PinkSmoke.png" alt="Pink Smoke" width="200"/>
+  <img src="images/Psych.png" alt="Psychedelic" width="200"/>
+  <img src="images/Oil.png" alt="Oil" width="200"/>
+</p>
 
-The given code base is a good start, but it is sparsely documented
-(document each method/part after you understand what it's doing), and,
-as your application grows, you may need to refactor.
+**Picasso** is a creative expression-based image generator. Write mathematical expressions and watch them transform into beautiful, unique artwork. Each pixel's color is computed from your expression, creating infinite possibilities for generative art.
 
-See the specification for Picasso on the course web site.
+## Features
 
-**Team Phenom members:**
-- Brenda
-- Christian
-- Kidus
-- Kriya
-- Mohamed
- 
+### Core Expression System
 
-## Running Picasso
+- **Mathematical Operations**: Addition, subtraction, multiplication, division, modulo, and exponentiation
+- **Trigonometric Functions**: `sin`, `cos`, `tan`, `atan`
+- **Mathematical Functions**: `floor`, `ceil`, `abs`, `log`, `exp`, `clamp`, `wrap`
+- **Color Space Conversion**: `rgbToYCrCb`, `yCrCbToRGB`
+- **Perlin Noise**: `perlinBW` (grayscale) and `perlinColor` (colored noise)
+- **Variables**: Built-in `x` and `y` coordinates, plus custom variable assignment
 
-To run Picasso, run `picasso.Main`
+### Image Functions
 
-## Project Organization
+- **imageWrap**: Load images and wrap coordinates for seamless tiling effects
+- **imageClip**: Load images and clamp coordinates to prevent overflow
 
-`src` - the source code for the project
+### Interactive Features
 
-`conf` - the configuration files for the project
+- **Random Expression Generator**: Generate random expressions with varying complexity
+- **Text to Expression**: Convert any text into a unique, deterministic image
+- **Learning Mode**: Step-by-step visualization of infix to postfix conversion
+- **Expression History**: Navigate through previously entered expressions with arrow keys
+- **Click to Inspect**: Click anywhere on the canvas to see coordinates and RGB values
+- **File Operations**: Save generated images, open existing images, and read expressions from files
 
-`images` - contains some sample images generated from Picasso. Some of the expressions for these images can be found in the `expressions` directory.
+## Getting Started
 
-## Code Base History
+### Prerequisites
 
-This code base originated as a project in a course at Duke University.  The professors realized that the code could be designed better and refactored.  This code base has some code leftover from the original version.
+- Java Development Kit (JDK) 11 or higher
 
-## Extensions
+### Quick Start (Recommended)
 
-### Learning Mode 
-Click  the learning button to see step how the expression you have typed into the expression input box is turned from infix to postfix notation. It shows: 
+The easiest way to get started is using the provided scripts:
 
-- What token is being processed 
+```bash
+# 1. Setup (downloads dependencies and compiles)
+./scripts/setup.sh
 
-- Current operator stack 
+# 2. Run the application
+./scripts/run.sh
 
-- Current postfix output 
+# 3. Run tests (optional)
+./scripts/test.sh
+```
 
-- At end final Postfix expression 
+**Windows users:** Use the `.bat` versions instead:
 
-### Click to see colors and coordinates
+```cmd
+scripts\setup.bat
+scripts\run.bat
+scripts\test.bat
+```
 
-User can click the canvas and get the following information in the status bar, where values are in the range [-1, 1]:
+### Using an IDE
 
-- X and Y coordinates
-- RGB values 
+1. Import the project into your favorite Java IDE (Eclipse, IntelliJ IDEA, VS Code)
+2. Run the main class: `picasso.Main`
 
-### Random Expression Generation
+### Manual Build
 
-Click "Random Expression" to generate a random Picasso expression. Here is how it works:
+If you prefer to build manually:
 
-- The generator creates expressions with random depth (1-15 levels of nesting). We chose 15 because it is a good balance between getting complex expressions and not taking too long to generate them.
-- For each level, it randomly chooses between a unary function, a binary operator, an image function. or a terminate expression. The terminate expression is either a random color, a constant, or the x/y variables.
+```bash
+# Create output directory
+mkdir -p bin
 
-### Expression From Text
+# Compile
+javac -d bin src/picasso/**/*.java
 
-Click "Expression From Text" and type in any text to generate an expression. Here is how it works:
+# Run
+java -cp bin picasso.Main
+```
 
-- The text is used as a seed to generate an expression.
-- The same text will always produce the same image, while different text produces different images.
+## Expression Syntax
 
-### History Expression
+### Basic Expressions
 
-Click the Up or Down arrow keys to navigate through expressions you previously typed into the input box. Here is how it works:
+```
+x                    # Horizontal gradient (black to white)
+y                    # Vertical gradient
+x + y                # Diagonal gradient
+x * y                # Multiplication creates patterns
+```
 
-- Every time you press Enter, the expression is saved (unless it's empty or invalid).
+### Using Functions
 
-- Pressing the Up arrow shows older expressions in the order they were entered.
+```
+sin(x)               # Sine wave pattern
+floor(x + y)         # Stepped/blocky pattern
+cos(x) * sin(y)      # Grid-like interference pattern
+perlinBW(x, y)       # Perlin noise (grayscale)
+perlinColor(x, y)    # Perlin noise (color)
+```
 
-- Pressing the Down arrow moves forward to more recent expressions.
+### Color Literals
 
-- When you reach the most recent entry and press Down again, the input box clears.
+Colors are defined as RGB values in the range [-1, 1]:
 
-## Features 
+```
+[1, 0, 0]            # Red
+[0, 1, 0]            # Green
+[0, 0, 1]            # Blue
+[0, 0, 0]            # Black
+[1, 1, 1]            # White
+```
 
-### Error Display 
-Invalid expressions show error messages in red colour at the bottom left of the window. Common Errors: 
+### Using Images
 
--Missing operands
+```
+imageWrap("vortex.jpg", x, y)              # Basic image display
+imageWrap("vortex.jpg", x + sin(y), y)     # Wave distortion
+imageClip("beholder.jpg", x * 2, y * 2)    # Zoomed and clipped
+```
 
--Mismatched Parentheses 
+### Variables
 
--Using unknown functions or variables 
+```
+a = sin(x)           # Assign expression to variable
+a + y                # Use the variable in expressions
+```
+
+### Complex Examples
+
+```
+# Psychedelic spiral
+sin(x * 10 + y * 10) * cos(x - y)
+
+# Organic texture
+perlinColor(x * 3, y * 3) + [0.5, 0, 0.5]
+
+# Warped image
+imageWrap("vortex.jpg", x + perlinBW(x, y) * 0.3, y + perlinBW(y, x) * 0.3)
+
+# Color space manipulation
+yCrCbToRGB(rgbToYCrCb(perlinColor(x, y)))
+```
+
+## Project Structure
+
+```
+Picasso/
+├── src/
+│   ├── picasso/
+│   │   ├── Main.java                 # Application entry point
+│   │   ├── generator/                # Expression generators
+│   │   ├── model/                    # Data models (Pixmap, Noise)
+│   │   ├── parser/                   # Expression parser & evaluator
+│   │   │   ├── language/             # AST nodes & expressions
+│   │   │   └── tokens/               # Tokenizer components
+│   │   ├── util/                     # Utility classes
+│   │   └── view/                     # GUI components
+│   └── tests/                        # JUnit 5 tests (500+ tests)
+├── scripts/
+│   ├── setup.sh / setup.bat          # Download deps & compile
+│   ├── run.sh / run.bat              # Run the application
+│   └── test.sh / test.bat            # Run all tests
+├── conf/
+│   ├── functions.conf                # Built-in function definitions
+│   └── operations.prop               # Operator definitions
+├── expressions/                      # Sample expression files
+├── images/                           # Sample images & outputs
+└── txt/                              # Function/operator lists
+```
+
+## Sample Gallery
+
+The `images/` directory contains example outputs. Here are some expressions that generated them:
+
+| Image         | Expression                          |
+| ------------- | ----------------------------------- |
+| Oil.png       | Complex Perlin noise combination    |
+| Psych.png     | Trigonometric interference patterns |
+| PinkSmoke.png | Color space manipulation with noise |
+| Mirror.png    | Symmetric image wrapping            |
+
+## Technical Details
+
+### Expression Evaluation
+
+- Expressions are parsed using the **shunting-yard algorithm** to convert infix to postfix notation
+- Each expression node implements the `evaluate(x, y)` method, returning an RGB color
+- Colors use a normalized range of [-1, 1] for each component
+- The image is rendered by evaluating the expression for each pixel coordinate
+
+### Supported Operations
+
+| Operation      | Symbol | Precedence |
+| -------------- | ------ | ---------- |
+| Assignment     | `=`    | 0          |
+| Addition       | `+`    | 1          |
+| Subtraction    | `-`    | 1          |
+| Multiplication | `*`    | 2          |
+| Division       | `/`    | 2          |
+| Modulo         | `%`    | 2          |
+| Exponentiation | `^`    | 3          |
+| Negation       | `!`    | 4          |
+
+## Author
+
+**Mohamed Soliman**
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+<p align="center">
+  <i>Create art with mathematics</i>
+</p>

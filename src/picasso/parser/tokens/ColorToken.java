@@ -1,14 +1,10 @@
-/**
- * 
- */
 package picasso.parser.tokens;
 
 /**
  * Represents a color (using double values).
  * A ColorToken is immutable: once created it doesn't change.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class ColorToken extends Token {
 

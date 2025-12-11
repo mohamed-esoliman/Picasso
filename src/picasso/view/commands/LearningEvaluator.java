@@ -9,8 +9,9 @@ import picasso.view.ButtonPanel;
 import picasso.view.LearningDisplay;
 
 /**
- * Command to display learning mode showing infix to postfix conversion
- * @author Christian Hindsberg
+ * Command to display learning mode showing infix to postfix conversion.
+ * 
+ * @author Mohamed Soliman
  */
 public class LearningEvaluator implements Command<Pixmap> {
 

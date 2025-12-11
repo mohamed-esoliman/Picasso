@@ -1,17 +1,12 @@
 package picasso.parser;
 
-import java.util.Stack;
-
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Floor;
-import picasso.parser.tokens.Token;
 
 /**
  * Handles parsing the floor function.
  * 
- * @author Sara Sprenkle
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class FloorAnalyzer extends UnaryFunctionAnalyzer {
 

@@ -4,10 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the divide sign token
+ * Represents the division sign token.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class DivideToken extends CharToken implements OperationInterface {
 	public DivideToken() {

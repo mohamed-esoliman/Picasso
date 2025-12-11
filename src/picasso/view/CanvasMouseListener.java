@@ -7,42 +7,39 @@ import java.awt.event.MouseListener;
 import picasso.model.Pixmap;
 
 /**
- * Listener object for mouse events in the canvas
+ * Listener object for mouse events in the canvas.
+ * Displays debug information (coordinates and colors) when the canvas is clicked.
  *
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
 public class CanvasMouseListener implements MouseListener {
 
-	/*
-	 * If a mouse is pressed. We use this event to show the debug values on the status bar
+	/**
+	 * Handles mouse press events by displaying debug values on the status bar.
+	 * 
+	 * @param e the mouse event
 	 */
+	@Override
 	public void mousePressed(MouseEvent e) {
 		Point clickPoint = e.getPoint();
 		Pixmap pixmap = Frame.getCanvas().getPixmap();
-
-		// We just display the debug information in the status bar
 		Frame.getButtonPanel().displayDebug(clickPoint, pixmap);
 	}
 
-
-	/*
-	 * If mouse is clicked. For now its not useful but we must write it.
-	 */
+	@Override
 	public void mouseReleased(MouseEvent e) {
 	}
 
-	/*
-	 * If mouse is clicked. For now its not useful but we must write it.
-	 */
-	public void mouseClicked(MouseEvent e) {}
+	@Override
+	public void mouseClicked(MouseEvent e) {
+	}
 
-	/*
-	 * If mouse exists canvas. For now its not useful but we must write it.
-	 */
-	public void mouseExited(MouseEvent e) {}
+	@Override
+	public void mouseExited(MouseEvent e) {
+	}
 
-	/*
-	 * If mouse enters canvas. For now its not useful but we must write it.
-	 */
-	public void mouseEntered(MouseEvent e) {}
+	@Override
+	public void mouseEntered(MouseEvent e) {
+	}
 }
+

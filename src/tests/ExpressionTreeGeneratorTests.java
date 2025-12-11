@@ -7,7 +7,6 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.Stack;
 
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
 
 import picasso.parser.ExpressionTreeGenerator;
 import picasso.parser.PicassoUserException;
@@ -22,7 +21,7 @@ import picasso.parser.tokens.operations.TimesToken;
  * Tests of creating an expression tree from a string expression. Will have
  * compiler errors until some code is created.
  * 
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  * 
  */
 public class ExpressionTreeGeneratorTests {

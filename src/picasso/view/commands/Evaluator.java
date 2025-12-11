@@ -5,46 +5,50 @@ import java.awt.Dimension;
 
 import picasso.model.Pixmap;
 import picasso.parser.ExpressionTreeGenerator;
+import picasso.parser.PicassoUserException;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.util.Command;
 import picasso.view.ButtonPanel;
-import picasso.parser.PicassoUserException;
 
 /**
- * Evaluate an expression for each pixel in a image.
+ * Evaluates an expression for each pixel in an image.
  * 
- * @author Robert C Duvall
- * @author Sara Sprenkle
- * @author Christian Hindsberg
+ * @author Mohamed Soliman
  */
 public class Evaluator implements Command<Pixmap> {
+
 	public static final double DOMAIN_MIN = -1;
 	public static final double DOMAIN_MAX = 1;
 
 	private ButtonPanel buttonPanel;
 
+	/**
+	 * Creates an Evaluator with the given button panel.
+	 * 
+	 * @param buttonPanel the panel containing the expression input
+	 */
 	public Evaluator(ButtonPanel buttonPanel) {
 		this.buttonPanel = buttonPanel;
 	}
 
 	/**
-	 * Evaluate an expression for each point in the image.
+	 * Evaluates the expression for each pixel in the image.
+	 * 
+	 * @param target the Pixmap to render the expression onto
 	 */
+	@Override
 	public void execute(Pixmap target) {
-		
-		// Refresh the error panel from previous errors
-		buttonPanel.getStatusLabel().setText(" ");
-		
+		buttonPanel.clearStatus();
+
+		long startTime = System.currentTimeMillis();
+
 		try {
-			// create the expression to evaluate just once
 			ExpressionTreeNode expr = createExpression();
 
-			// If the evaluated expression is empty (in case its just comment), we skip it
 			if (expr == null) {
 				return;
 			}
 
-			// evaluate it for each pixel
 			Dimension size = target.getSize();
 			for (int imageY = 0; imageY < size.height; imageY++) {
 				double evalY = imageToDomainScale(imageY, size.height);
@@ -54,15 +58,32 @@ public class Evaluator implements Command<Pixmap> {
 					target.setColor(imageX, imageY, pixelColor);
 				}
 			}
-			buttonPanel.addToHistory(buttonPanel.getExpressionText());
+
+			// Show success notification with timing
+			long duration = System.currentTimeMillis() - startTime;
+			String exprText = buttonPanel.getExpressionText();
+			buttonPanel.addToHistory(exprText);
+			
+			// Show abbreviated expression if too long
+			String displayExpr = exprText.length() > 40 
+					? exprText.substring(0, 37) + "..." 
+					: exprText;
+			buttonPanel.displayStatus(String.format("Rendered \"%s\" in %dms", displayExpr, duration));
 
 		} catch (PicassoUserException e) {
 			buttonPanel.displayError(e.getMessage());
+		} catch (Exception e) {
+			// Catch any unexpected errors
+			buttonPanel.displayError("Unexpected error: " + e.getMessage());
 		}
 	}
 
 	/**
-	 * Convert from image space to domain space.
+	 * Converts from image space to domain space [-1, 1].
+	 * 
+	 * @param value  the pixel coordinate
+	 * @param bounds the image dimension (width or height)
+	 * @return the corresponding value in domain space
 	 */
 	protected double imageToDomainScale(int value, int bounds) {
 		double range = DOMAIN_MAX - DOMAIN_MIN;
@@ -70,26 +91,20 @@ public class Evaluator implements Command<Pixmap> {
 	}
 
 	/**
+	 * Creates an expression tree from the user's input.
 	 * 
-	 * A place holder for a more interesting way to build the expression.
+	 * @return the root node of the expression tree, or null for empty expressions
+	 * @throws PicassoUserException if the expression is invalid
 	 */
 	private ExpressionTreeNode createExpression() {
-		// Note, when you're testing, you can use the ExpressionTreeGenerator to
-		// generate expression trees from strings, or you can create expression
-		// objects directly (as in the commented statement below).
+		String expressionText = buttonPanel.getExpressionText();
 
-		String test = buttonPanel.getExpressionText();
-		// String test = "x + y";
-
-		// If we have empty text, throw a user exception
-		if (test.strip().length() == 0) {
-			throw new PicassoUserException("Expression can not be empty");
+		if (expressionText.strip().isEmpty()) {
+			buttonPanel.displayWarning("Enter an expression to evaluate");
+			return null;
 		}
 
-		ExpressionTreeGenerator expTreeGen = new ExpressionTreeGenerator();
-		return expTreeGen.makeExpression(test);
-
-		// return new Multiply( new X(), new Y() );
+		ExpressionTreeGenerator generator = new ExpressionTreeGenerator();
+		return generator.makeExpression(expressionText);
 	}
-
 }

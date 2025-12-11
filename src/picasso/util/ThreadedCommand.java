@@ -4,11 +4,10 @@ import javax.swing.JComponent;
 
 
 /**
- * Execute a long running command in a separate thread and display the results
+ * Executes a long-running command in a separate thread and displays the results
  * in a component while the command is running.
  * 
- * @author Robert C Duvall
- * @author Sara Sprenkle - fixed bug with initial isDone parameter
+ * @author Mohamed Soliman
  */
 public class ThreadedCommand<T> implements Command<T> {
 	private static final int DELAY = 400; // in milliseconds

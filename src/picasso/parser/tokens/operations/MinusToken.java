@@ -4,10 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the minus sign token
+ * Represents the minus sign token.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class MinusToken extends CharToken implements OperationInterface {
 	public MinusToken() {

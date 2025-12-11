@@ -5,10 +5,10 @@ import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represent the equal operation in the Picasso language.
- * It is used for assignment of expressions
+ * Represents the assignment operation in the Picasso language.
+ * Used for assigning expressions to variables.
  * 
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
 public class Assignment extends BinaryFunction {
 

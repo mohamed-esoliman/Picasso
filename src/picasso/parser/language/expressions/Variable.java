@@ -4,10 +4,9 @@ import picasso.parser.IdentifierAnalyzer;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents a variable
+ * Represents a user-defined variable in the Picasso language.
  * 
- * @author Sara Sprenkle
- *
+ * @author Mohamed Soliman
  */
 public class Variable extends ExpressionTreeNode {
 

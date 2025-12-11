@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.CosToken;
 /**
  * Tests for Cos function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class CosTests {

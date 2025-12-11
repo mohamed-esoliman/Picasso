@@ -4,9 +4,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represent the addition function in the Picasso language.
+ * Represents the addition operation in the Picasso language.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Addition extends BinaryFunction {
 

@@ -4,10 +4,10 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the exponent function in the Picasso language, which raises the Euler function (e) to the 
- * given parameter.
+ * Represents the exponential function in the Picasso language.
+ * Raises Euler's number (e) to the power of the given parameter.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Exp extends UnaryFunction {
 

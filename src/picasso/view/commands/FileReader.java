@@ -1,80 +1,96 @@
-
 package picasso.view.commands;
 
-import java.awt.Color;
-import picasso.view.commands.Evaluator;
-import java.awt.Dimension;
-import java.awt.Frame;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Paths;
 import java.util.List;
 
 import javax.swing.JFileChooser;
 
 import picasso.model.Pixmap;
-import picasso.parser.ExpressionTreeGenerator;
-import picasso.parser.language.ExpressionTreeNode;
+import picasso.parser.PicassoUserException;
 import picasso.util.FileCommand;
 import picasso.view.ButtonPanel;
 
-
 /**
- * This class supports reading expressions directly from a file and evaluating them.
+ * Reads expressions directly from a file and evaluates them.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class FileReader extends FileCommand<Pixmap> {
-	
-	/** The ButtonPanel object into which the program will read the input from the file. */
+
 	private ButtonPanel buttonPanel;
-	
-	/** The Evaluator object that the program will use to evaluate the expression read from the file. */ 
 	private Evaluator evaluator;
-	
+
 	/**
-	 * Constructs a new FileReader object that can read text from a file into a ButtonPanel object
+	 * Constructs a new FileReader that reads expressions from files.
 	 * 
-	 * @param bp the ButtonPanel object into which the text will be read.
+	 * @param buttonPanel the ButtonPanel to display expressions
+	 * @param evaluator   the Evaluator to evaluate expressions
 	 */
-	public FileReader(ButtonPanel bp, Evaluator e) {
+	public FileReader(ButtonPanel buttonPanel, Evaluator evaluator) {
 		super(JFileChooser.OPEN_DIALOG);
-		buttonPanel = bp;
-		evaluator = e;
+		this.buttonPanel = buttonPanel;
+		this.evaluator = evaluator;
 	}
-	
+
 	/**
-	 * Prompts the user for a file to read from and then inputs the expression from that file into the
-	 * ButtonPanel object and evaluates it.
+	 * Prompts the user for a file and evaluates each expression in it.
 	 * 
-	 * @param target the Pixmap to modify based on the expression read from the file.
+	 * @param target the Pixmap to render the expressions onto
 	 */
 	@Override
 	public void execute(Pixmap target) {
 		String file = getFileName();
-		
-		//Error handling for if the user presses cancel.
+
 		if (file == null) {
-			return;  
+			return;
 		}
-		
+
 		try {
 			List<String> expressions = Files.readAllLines(Paths.get(file));
-			for (String expression : expressions) {
-				
-				// If the expression is empty line, just skip it
-				if (expression.strip().length() == 0) {
-					continue;
-				}				
-
-				buttonPanel.setExpressionText(expression);
-				evaluator.execute(target);
-			}
-		}
 			
-		 catch (IOException e) {
-			 picasso.view.Frame.getButtonPanel().displayError("File not valid expression");
+			if (expressions.isEmpty()) {
+				buttonPanel.displayWarning("File is empty: " + getBaseName(file));
+				return;
+			}
+
+			int lineNum = 0;
+			int successCount = 0;
+			
+			for (String expression : expressions) {
+				lineNum++;
+				if (expression.strip().isEmpty() || expression.strip().startsWith("//")) {
+					continue; // Skip empty lines and comments
+				}
+				
+				try {
+					buttonPanel.setExpressionText(expression);
+					evaluator.execute(target);
+					successCount++;
+				} catch (PicassoUserException e) {
+					buttonPanel.displayError("Line " + lineNum + ": " + e.getMessage());
+					return; // Stop on first error
+				}
+			}
+			
+			if (successCount > 0) {
+				buttonPanel.displayStatus("Evaluated " + successCount + " expression(s) from " + getBaseName(file));
+			}
+			
+		} catch (NoSuchFileException e) {
+			buttonPanel.displayError("File not found: " + getBaseName(file));
+		} catch (IOException e) {
+			buttonPanel.displayError("Could not read file: " + e.getMessage());
 		}
 	}
-}
 	
+	/**
+	 * Extracts the base filename from a path.
+	 */
+	private String getBaseName(String path) {
+		int lastSlash = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+		return lastSlash >= 0 ? path.substring(lastSlash + 1) : path;
+	}
+}

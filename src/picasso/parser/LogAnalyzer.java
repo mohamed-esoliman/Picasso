@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Log;
 
 
 /**
- * Handles parsing the Log Function.
+ * Handles parsing the natural logarithm function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class LogAnalyzer extends UnaryFunctionAnalyzer {
 	

@@ -12,7 +12,7 @@ import picasso.parser.ExpressionTreeGenerator;
 /**
  * Tests of incorrect parsing of strings by the ExpressionTreeGenerator
  * 
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  * 
  */
 public class ErrorParsedEvaluatedTests {

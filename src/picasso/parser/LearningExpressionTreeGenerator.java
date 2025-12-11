@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Version of ExpressionTreeGenerator that saves all steps the algo takes when converting infix to postfix.
- * Each time parent class calls onStep the message is store in a list in order to show later trough Learning Evaluator
- * @author Christian Hindsberg
+ * Extended ExpressionTreeGenerator that records all conversion steps.
+ * Saves step-by-step information for the learning mode display.
+ * 
+ * @author Mohamed Soliman
  */
-
-public class LearningExpressionTreeGenerator  extends ExpressionTreeGenerator {
+public class LearningExpressionTreeGenerator extends ExpressionTreeGenerator {
 
     private final List<String> steps = new ArrayList<>();
 

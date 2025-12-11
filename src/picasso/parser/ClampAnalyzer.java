@@ -1,16 +1,12 @@
 package picasso.parser;
 
-import java.util.Stack;
-
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Clamp;
-import picasso.parser.tokens.Token;
 
 /**
  * Handles parsing the clamp function.
  * 
- * @author Kidus Tegene 
- * 
+ * @author Mohamed Soliman
  */
 public class ClampAnalyzer extends UnaryFunctionAnalyzer {
 

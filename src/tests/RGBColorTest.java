@@ -12,7 +12,7 @@ import picasso.parser.language.expressions.RGBColor;
 
 /**
  * 
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 class RGBColorTest {
 

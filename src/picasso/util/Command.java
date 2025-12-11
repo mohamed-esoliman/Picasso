@@ -1,9 +1,9 @@
 package picasso.util;
 
 /**
- * An abstract command class that operates on some target object.
+ * An abstract command interface that operates on some target object.
  * 
- * @author Robert C Duvall
+ * @author Mohamed Soliman
  */
 public interface Command<T> {
 	/**

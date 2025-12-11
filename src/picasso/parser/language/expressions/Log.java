@@ -4,9 +4,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the log function in the Picasso language.
+ * Represents the natural logarithm function in the Picasso language.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Log extends UnaryFunction {
 

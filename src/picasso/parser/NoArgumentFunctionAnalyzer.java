@@ -7,9 +7,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.Token;
 
 /**
- * Abstract class that parses a function that takes no expressions as parameters.
+ * Abstract class that parses a function that takes no arguments.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public abstract class NoArgumentFunctionAnalyzer implements SemanticAnalyzerInterface {
 

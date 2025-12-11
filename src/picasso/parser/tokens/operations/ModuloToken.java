@@ -4,10 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the mod sign token
+ * Represents the modulo sign token.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class ModuloToken extends CharToken implements OperationInterface {
 	public ModuloToken() {

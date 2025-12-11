@@ -9,7 +9,7 @@ import picasso.parser.tokens.Token;
 /**
  * Abstract class that parses an operation that takes two expressions as parameters.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public abstract class BinaryOperationAnalyzer implements SemanticAnalyzerInterface {
 

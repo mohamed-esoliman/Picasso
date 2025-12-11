@@ -3,10 +3,10 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents a constant in the Picasso language.
+ * Represents a constant value in the Picasso language.
+ * Constants must be in the range [-1, 1].
  * 
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class Constant extends ExpressionTreeNode {
 

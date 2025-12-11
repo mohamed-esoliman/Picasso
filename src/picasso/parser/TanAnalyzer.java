@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Tan;
 
 
 /**
- * Handles parsing the Tan Function.
+ * Handles parsing the tangent function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class TanAnalyzer extends UnaryFunctionAnalyzer {
 	

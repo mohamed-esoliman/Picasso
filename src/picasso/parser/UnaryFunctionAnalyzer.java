@@ -8,9 +8,7 @@ import picasso.parser.tokens.Token;
 /**
  * Abstract class that parses a function that takes one expression as a parameter.
  * 
- * @author Sara Sprenkle
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public abstract class UnaryFunctionAnalyzer implements SemanticAnalyzerInterface {
 	

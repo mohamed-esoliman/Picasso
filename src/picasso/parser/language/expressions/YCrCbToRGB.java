@@ -4,10 +4,10 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the yCrCbToRGB function in the Picasso language, which converts to RGB from
- * luminance/chrominance space.
+ * Represents the YCrCb to RGB color space conversion function.
+ * Converts from luminance/chrominance space to RGB.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class YCrCbToRGB extends UnaryFunction {
 

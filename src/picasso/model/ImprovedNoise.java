@@ -1,10 +1,10 @@
 package picasso.model;
 
 /**
- * JAVA REFERENCE IMPLEMENTATION OF IMPROVED NOISE - COPYRIGHT 2002 KEN PERLIN.
+ * Improved Perlin Noise implementation.
+ * Based on Ken Perlin's reference implementation.
  * 
- * This code implements algorithm described in corresponding SIGGRAPH 2002
- * paper.
+ * @author Mohamed Soliman
  */
 public final class ImprovedNoise {
 	static public double noise(double x, double y, double z) {

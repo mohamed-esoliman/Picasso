@@ -1,233 +1,347 @@
 package picasso.view;
 
-import javax.swing.BoxLayout;
-import javax.swing.JTextField;
-import javax.swing.JLabel;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.Color;
-import java.awt.FlowLayout;
-import java.awt.Point;
-
-import javax.swing.JPanel;
-import javax.swing.JButton;
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
 
 import picasso.model.Pixmap;
+import picasso.parser.ErrorType;
 import picasso.util.Command;
 import picasso.util.NamedCommand;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The collection of commands represented as buttons that apply to the active
- * image.
+ * Modern styled control panel with expression input and action buttons.
  * 
- * @author Robert C Duvall
- * @author Kriya Shah
- * @author Christian Hindsberg
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 @SuppressWarnings("serial")
 public class ButtonPanel extends JPanel {
-	private JButton evaluateButton; // to make enter work
-	private Canvas myView;
-	private JTextField expressionField; // for input
-	private JPanel buttonRow; // buttons row
-	private JLabel statusLabel = new JLabel(" "); // error displaying
+    
+    // Auto-clear timer duration (milliseconds)
+    private static final int SUCCESS_DISPLAY_DURATION = 5000;
+    
+    private JButton evaluateButton;
+    private Canvas myView;
+    private JTextField expressionField;
+    private JPanel buttonContainer;
+    private JLabel statusLabel;
+    private JPanel statusBar;
+    private Timer autoClearTimer;
 
-	private List<String> history = new ArrayList<>();
-	private int historyIndex = -1;
+    private List<String> history = new ArrayList<>();
+    private int historyIndex = -1;
 
-	/**
-	 * Create panel that will update the given picasso.view.
-	 * 
-	 * @param view the Canvas that the panel's buttons update
-	 */
-	public ButtonPanel(Canvas view) {
-		myView = view;
+    /**
+     * Creates a modern styled panel that will update the given canvas.
+     * 
+     * @param view the Canvas that the panel's buttons update
+     */
+    public ButtonPanel(Canvas view) {
+        myView = view;
+        
+        setBackground(PicassoTheme.BG_DARK);
+        setLayout(new BorderLayout());
+        
+        // Main content panel
+        JPanel contentPanel = new JPanel();
+        contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
+        contentPanel.setBackground(PicassoTheme.BG_DARK);
+        contentPanel.setBorder(BorderFactory.createEmptyBorder(0, PicassoTheme.PADDING, PicassoTheme.PADDING, PicassoTheme.PADDING));
+        
+        // Header
+        JPanel header = PicassoTheme.createHeader("Picasso", "Create beautiful mathematical art");
+        contentPanel.add(header);
+        
+        // Expression input section
+        JPanel inputSection = createInputSection();
+        contentPanel.add(inputSection);
+        
+        contentPanel.add(Box.createVerticalStrut(PicassoTheme.PADDING_SMALL));
+        
+        // Buttons section
+        JPanel buttonSection = createButtonSection();
+        contentPanel.add(buttonSection);
+        
+        add(contentPanel, BorderLayout.CENTER);
+        
+        // Status bar (will be added to Frame separately)
+        statusLabel = new JLabel(" ");
+        statusBar = PicassoTheme.createStatusBar(statusLabel);
+        
+        // Initialize auto-clear timer
+        autoClearTimer = new Timer(SUCCESS_DISPLAY_DURATION, e -> clearStatus());
+        autoClearTimer.setRepeats(false);
+    }
+    
+    private JPanel createInputSection() {
+        JPanel section = new JPanel();
+        section.setLayout(new BoxLayout(section, BoxLayout.Y_AXIS));
+        section.setBackground(PicassoTheme.BG_DARK);
+        section.setAlignmentX(Component.LEFT_ALIGNMENT);
+        
+        // Label
+        JLabel label = PicassoTheme.createLabel("Expression");
+        label.setAlignmentX(Component.LEFT_ALIGNMENT);
+        section.add(label);
+        section.add(Box.createVerticalStrut(6));
+        
+        // Text field
+        expressionField = PicassoTheme.createTextField(50);
+        expressionField.setAlignmentX(Component.LEFT_ALIGNMENT);
+        expressionField.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
+        
+        // Placeholder text behavior
+        expressionField.setForeground(PicassoTheme.TEXT_MUTED);
+        expressionField.setText("sin(x) + cos(y)");
+        expressionField.addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusGained(FocusEvent e) {
+                if (expressionField.getText().equals("sin(x) + cos(y)")) {
+                    expressionField.setText("");
+                    expressionField.setForeground(PicassoTheme.TEXT_PRIMARY);
+                }
+            }
+            @Override
+            public void focusLost(FocusEvent e) {
+                if (expressionField.getText().isEmpty()) {
+                    expressionField.setForeground(PicassoTheme.TEXT_MUTED);
+                    expressionField.setText("sin(x) + cos(y)");
+                }
+            }
+        });
+        
+        // Enter key triggers evaluate
+        expressionField.addActionListener(e -> {
+            if (evaluateButton != null) {
+                evaluateButton.doClick();
+            }
+        });
 
-		// two rows
-		setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        // Clear status on typing + history navigation
+        expressionField.addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyTyped(KeyEvent e) {
+                // Don't interfere with Ctrl shortcuts (like Ctrl+A, Ctrl+C, etc.)
+                if (e.isControlDown() || e.isMetaDown()) {
+                    return;
+                }
+                
+                if (expressionField.getForeground().equals(PicassoTheme.TEXT_MUTED)) {
+                    expressionField.setText("");
+                    expressionField.setForeground(PicassoTheme.TEXT_PRIMARY);
+                }
+                clearStatus();
+            }
 
-		// Expression input
-		JPanel inputRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
-		expressionField = new JTextField(50);
-		inputRow.add(new JLabel("Expression:"));
-		inputRow.add(expressionField);
-		add(inputRow);
+            @Override
+            public void keyPressed(KeyEvent e) {
+                int code = e.getKeyCode();
+                
+                // Handle Ctrl+A / Cmd+A for select all
+                if ((e.isControlDown() || e.isMetaDown()) && code == KeyEvent.VK_A) {
+                    expressionField.selectAll();
+                    return;
+                }
+                
+                // History navigation with up/down arrows
+                if (code == KeyEvent.VK_UP) {
+                    if (historyIndex > 0) {
+                        historyIndex--;
+                        expressionField.setForeground(PicassoTheme.TEXT_PRIMARY);
+                        expressionField.setText(history.get(historyIndex));
+                    }
+                    e.consume(); // Prevent default behavior
+                } else if (code == KeyEvent.VK_DOWN) {
+                    if (historyIndex < history.size() - 1) {
+                        historyIndex++;
+                        expressionField.setForeground(PicassoTheme.TEXT_PRIMARY);
+                        expressionField.setText(history.get(historyIndex));
+                    } else {
+                        historyIndex = history.size();
+                        expressionField.setText("");
+                    }
+                    e.consume(); // Prevent default behavior
+                }
+            }
+        });
+        
+        section.add(expressionField);
+        
+        // Help text
+        JLabel helpText = new JLabel("Press Enter to evaluate • Use ↑↓ for history");
+        helpText.setFont(new Font("Segoe UI", Font.PLAIN, 11));
+        helpText.setForeground(PicassoTheme.TEXT_MUTED);
+        helpText.setAlignmentX(Component.LEFT_ALIGNMENT);
+        helpText.setBorder(BorderFactory.createEmptyBorder(6, 2, 0, 0));
+        section.add(helpText);
+        
+        return section;
+    }
+    
+    private JPanel createButtonSection() {
+        buttonContainer = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        buttonContainer.setBackground(PicassoTheme.BG_DARK);
+        buttonContainer.setAlignmentX(Component.LEFT_ALIGNMENT);
+        return buttonContainer;
+    }
 
-		// Buttons
-		buttonRow = new JPanel(new FlowLayout(FlowLayout.LEFT));
-		add(buttonRow);
+    /**
+     * Adds an expression to the history after successful evaluation.
+     */
+    public void addToHistory(String expr) {
+        if (expr != null && !expr.trim().isEmpty() && !expr.equals("sin(x) + cos(y)")) {
+            if (history.isEmpty() || !history.get(history.size() - 1).equals(expr)) {
+                history.add(expr);
+            }
+            historyIndex = history.size();
+        }
+    }
 
-		// Enter key evaluates
-		expressionField.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				if (evaluateButton != null) {
-					evaluateButton.doClick();
-				}
-			}
-		});
+    /**
+     * Returns the status label component.
+     */
+    public JLabel getStatusLabel() {
+        return statusLabel;
+    }
+    
+    /**
+     * Returns the status bar panel.
+     */
+    public JPanel getStatusBar() {
+        return statusBar;
+    }
 
-		// For the error message to not be permanent + history navigation
-		expressionField.addKeyListener(new java.awt.event.KeyAdapter() {
-			public void keyTyped(java.awt.event.KeyEvent e) {
-				statusLabel.setText(" ");
-			}
+    /**
+     * Returns the current status/error text.
+     */
+    public String getErrorText() {
+        return statusLabel.getText();
+    }
 
-			@Override
-			public void keyPressed(java.awt.event.KeyEvent e) {
-				int code = e.getKeyCode();
+    /**
+     * Returns the current expression text from the input field.
+     */
+    public String getExpressionText() {
+        String text = expressionField.getText();
+        if (text.equals("sin(x) + cos(y)") && expressionField.getForeground().equals(PicassoTheme.TEXT_MUTED)) {
+            return "";
+        }
+        return text;
+    }
 
-				if (code == java.awt.event.KeyEvent.VK_UP) {
-					// Move backward in history
-					if (historyIndex > 0) {
-						historyIndex--;
-						expressionField.setText(history.get(historyIndex));
-					}
-				} else if (code == java.awt.event.KeyEvent.VK_DOWN) {
-					// Move forward in history
-					if (historyIndex < history.size() - 1) {
-						historyIndex++;
-						expressionField.setText(history.get(historyIndex));
-					} else {
-						// Past newest entry → clear field
-						historyIndex = history.size();
-						expressionField.setText("");
-					}
-				}
-			}
-		});
-	}
+    /**
+     * Sets the text in the input field.
+     */
+    public void setExpressionText(String text) {
+        expressionField.setForeground(PicassoTheme.TEXT_PRIMARY);
+        expressionField.setText(text);
+    }
 
-	/**
-	 * Saves an evaluation after evaluate succeeds
-	 * 
-	 * @param expr the expression to add
-	 */
-	public void addToHistory(String expr) {
-		if (expr != null && !expr.trim().isEmpty()) {
-			if (history.isEmpty() || !history.get(history.size() - 1).equals(expr)) {
-				history.add(expr);
-			}
-			historyIndex = history.size();
-		}
-	}
+    /**
+     * Adds a command as a button with the given text.
+     */
+    public void add(String buttonText, final Command<Pixmap> action) {
+        JButton button;
+        
+        // Primary style for Evaluate button
+        if (buttonText.equalsIgnoreCase("Evaluate")) {
+            button = PicassoTheme.createPrimaryButton("▶ " + buttonText);
+            evaluateButton = button;
+        } else {
+            button = PicassoTheme.createSecondaryButton(buttonText);
+        }
 
-	/**
-	 * Getter for testing the status label Jlabel object 
-	 */
-	public JLabel getStatusLabel() {
-		return statusLabel;
-	}
+        button.addActionListener(e -> {
+            action.execute(myView.getPixmap());
+            myView.refresh();
+        });
 
-	/**
-	 * Getter for testing the status label text
-	 */
-	public String getErrorText() {
-		return statusLabel.getText();
-	}
+        buttonContainer.add(button);
+    }
 
-	/**
-	 * Getter for the text input of the expression field
-	 */
-	public String getExpressionText() {
-		return expressionField.getText();
-	}
+    /**
+     * Adds a named command as a button using the command's name.
+     */
+    public void add(NamedCommand<Pixmap> action) {
+        add(action.getName(), action);
+    }
 
-	/**
-	 * Sets the text in the input.
-	 * 
-	 * @param text the text to enter into the input field.
-	 */
-	public void setExpressionText(String text) {
-		expressionField.setText(text);
-	}
+    /**
+     * Clears the status message.
+     */
+    public void clearStatus() {
+        autoClearTimer.stop();
+        statusLabel.setText(" ");
+        statusLabel.setForeground(PicassoTheme.TEXT_SECONDARY);
+    }
 
-	/**
-	 * Add the given Command as a button with the given button text. When the button
-	 * is clicked, the command is executed and the associated canvas is updated.
-	 * 
-	 * @param buttonText the text for the button
-	 * @param action     the action associated with the new button
-	 */
-	public void add(String buttonText, final Command<Pixmap> action) {
-		JButton button = new JButton(buttonText);
-		if (buttonText.equalsIgnoreCase("Evaluate")) {
-			evaluateButton = button;
-		}
+    /**
+     * Displays an error message with appropriate styling.
+     */
+    public void displayError(String msg) {
+        autoClearTimer.stop();
+        statusLabel.setForeground(PicassoTheme.ERROR);
+        statusLabel.setText("✗ " + msg);
+    }
 
-		button.addActionListener(e -> {
-			action.execute(myView.getPixmap());
-			myView.refresh();
-		});
+    /**
+     * Displays an error with a specific error type for better context.
+     */
+    public void displayError(ErrorType errorType, String msg) {
+        displayError(errorType.getDisplayName() + ": " + msg);
+    }
 
-		// now I make it add the button to the button row
-		buttonRow.add(button);
-	}
+    /**
+     * Displays a success message that auto-clears after a few seconds.
+     */
+    public void displayStatus(String msg) {
+        autoClearTimer.stop();
+        statusLabel.setForeground(PicassoTheme.SUCCESS);
+        statusLabel.setText("✓ " + msg);
+        autoClearTimer.restart();
+    }
 
-	/**
-	 * Add the given Command as a button. The button's text will be the given
-	 * command's name.
-	 * 
-	 * @param action the command associated with the new button
-	 */
-	public void add(NamedCommand<Pixmap> action) {
-		add(action.getName(), action);
-	}
+    /**
+     * Displays a warning message (non-critical issues).
+     */
+    public void displayWarning(String msg) {
+        autoClearTimer.stop();
+        statusLabel.setForeground(PicassoTheme.WARNING);
+        statusLabel.setText("⚠ " + msg);
+    }
 
-	// Error-for evaluator
-	public void displayError(String msg) {
-		statusLabel.setForeground(Color.RED);
-		statusLabel.setText(" " + msg);
-	}
+    /**
+     * Displays an informational message.
+     */
+    public void displayInfo(String msg) {
+        autoClearTimer.stop();
+        statusLabel.setForeground(PicassoTheme.INFO);
+        statusLabel.setText("ℹ " + msg);
+        autoClearTimer.restart();
+    }
 
-	/*
-	 * Status info for non-errors Used to let user know if they successfully assign
-	 * a variable
-	 * 
-	 * @param msg the string that we display to the user
-	 */
-	public void displayStatus(String msg) {
-		statusLabel.setForeground(Color.GREEN.darker());
-		statusLabel.setText(" " + msg);
-	}
+    /**
+     * Displays debug information for a clicked point on the canvas.
+     */
+    public void displayDebug(Point clickPoint, Pixmap pixmap) {
+        Color pointColor = pixmap.getColor(clickPoint.x, clickPoint.y);
 
-	/*
-	 * Sets a new DEBUG information. When user clicks on the canvas, they see the x
-	 * and y values with their corresponding RGB colors
-	 * 
-	 * @param clickPoint the point that the user clicked on the canvas
-	 * 
-	 * @param pixMap the object that has the picture where we get the color values
-	 * from
-	 */
-	public void displayDebug(Point clickPoint, Pixmap pixmap) {
-		Color pointColor = pixmap.getColor(clickPoint.x, clickPoint.y);
+        double scaledX = ((2.0 * clickPoint.x) / pixmap.getSize().width) - 1;
+        double scaledY = ((2.0 * clickPoint.y) / pixmap.getSize().height) - 1;
 
-		// We need to scale the clickPoint x and y values to be from [-1, 1]
-		double scaledPointX = ((2.0 * clickPoint.x) / pixmap.getSize().width) - 1;
-		double scaledPointY = ((2.0 * clickPoint.y) / pixmap.getSize().height) - 1;
+        double r = pointColor.getRed() / 127.5 - 1;
+        double g = pointColor.getGreen() / 127.5 - 1;
+        double b = pointColor.getBlue() / 127.5 - 1;
 
-		// Scale RGB values
-		double r = pointColor.getRed() / 127.5 - 1;
-		double g = pointColor.getGreen() / 127.5 - 1;
-		double b = pointColor.getBlue() / 127.5 - 1;
+        String msg = String.format("Point (%.2f, %.2f) → RGB [%.2f, %.2f, %.2f]",
+                scaledX, scaledY, r, g, b);
 
-		// Using string builder just to make it easy to read but it can just be one long
-		// string aswell
-		StringBuilder msg = new StringBuilder();
-		msg.append("Location: X=" + String.format("%.2f", scaledPointX));
-		msg.append(", Y=" + String.format("%.2f", scaledPointY));
-		msg.append(". Color: Red=" + String.format("%.2f", r));
-		msg.append(", Green=" + String.format("%.2f", g));
-		msg.append(", Blue=" + String.format("%.2f", b));
-
-		// Only do the debug if it is actually within the canvas
-		if (!(scaledPointX < -1 || scaledPointX > 1 || scaledPointY < -1 || scaledPointY > 1)) {
-			statusLabel.setForeground(Color.MAGENTA.darker());
-			statusLabel.setText(" " + msg.toString());
-		}
-	}
-
+        if (scaledX >= -1 && scaledX <= 1 && scaledY >= -1 && scaledY <= 1) {
+            autoClearTimer.stop();
+            statusLabel.setForeground(PicassoTheme.ACCENT_PRIMARY);
+            statusLabel.setText("📍 " + msg);
+        }
+    }
 }

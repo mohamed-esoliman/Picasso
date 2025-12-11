@@ -4,12 +4,10 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents the wrap function in the Picasso language.
- * 
- * it makes sure each color component is in the [-1, 1] interval by wrapping
- * around whenever the value exceeds the bounds
+ * Ensures each color component is in the [-1, 1] interval by wrapping
+ * around whenever the value exceeds the bounds.
  * 
  * @author Mohamed Soliman
- * 
  */
 public class Wrap extends UnaryFunction {
 

@@ -4,8 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the plus sign token
+ * Represents the plus sign token.
  * 
+ * @author Mohamed Soliman
  */
 public class PlusToken extends CharToken implements OperationInterface {
 	public PlusToken() {

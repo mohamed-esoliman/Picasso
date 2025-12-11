@@ -7,11 +7,9 @@ import java.util.List;
 import java.util.Scanner;
 
 /**
- * Handles reading the available built-in functions from a file.
+ * Handles reading the available built-in functions from a configuration file.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class BuiltinFunctionsReader {
 
@@ -31,26 +29,19 @@ public class BuiltinFunctionsReader {
 	}
 
 	/**
-	 * Read the functions from the functions config file
+	 * Reads the function names from the configuration file.
 	 */
 	private static void readFunctionsFromFile() {
-		functionsList = new ArrayList<String>();
-		Scanner reader;
-		try {
-			reader = new Scanner(new File(FUNCTIONS_CONF_FILE));
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
-			// TODO: should pass the error up so that the user knows what the
-			// problem is.
-			return;
-		}
-		while (reader.hasNextLine()) {
-			String function = reader.nextLine();
-			function = function.trim();
-			// ignore blank lines
-			if (!function.isBlank()) {
-				functionsList.add(function);
+		functionsList = new ArrayList<>();
+		try (Scanner reader = new Scanner(new File(FUNCTIONS_CONF_FILE))) {
+			while (reader.hasNextLine()) {
+				String function = reader.nextLine().trim();
+				if (!function.isBlank()) {
+					functionsList.add(function);
+				}
 			}
+		} catch (FileNotFoundException e) {
+			System.err.println("Functions config file not found: " + FUNCTIONS_CONF_FILE);
 		}
 	}
 

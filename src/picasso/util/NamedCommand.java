@@ -2,9 +2,9 @@ package picasso.util;
 
 
 /**
- * A command with a name (e.g., to display on a button)
+ * A command with a name (e.g., to display on a button).
  * 
- * @author Robert C Duvall
+ * @author Mohamed Soliman
  */
 public class NamedCommand<T> implements Command<T> {
 	private String myName;

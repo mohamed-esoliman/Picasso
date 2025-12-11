@@ -6,9 +6,8 @@ import picasso.util.Command;
 import picasso.view.ButtonPanel;
 
 /**
- * Command that generates a random Picasso expression and evaluates it
+ * Command that generates a random Picasso expression and evaluates it.
  * 
- * @author Kriya Shah
  * @author Mohamed Soliman
  */
 public class RandomExpressionCommand implements Command<Pixmap> {

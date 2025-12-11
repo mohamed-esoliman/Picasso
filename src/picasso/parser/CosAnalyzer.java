@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Cos;
 
 
 /**
- * Handles parsing the Cos Function.
+ * Handles parsing the cosine function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class CosAnalyzer extends UnaryFunctionAnalyzer {
 	

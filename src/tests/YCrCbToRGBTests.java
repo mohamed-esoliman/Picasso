@@ -23,7 +23,7 @@ import picasso.parser.tokens.functions.YCrCbToRGBToken;
 
 /**
  * Tests for the yCrCbToRGB function
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  * 
  */
 public class YCrCbToRGBTests {

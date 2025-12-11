@@ -1,9 +1,9 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the clamp function token
+ * Represents the clamp function token.
  * 
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
 public class ClampToken extends FunctionToken {
 

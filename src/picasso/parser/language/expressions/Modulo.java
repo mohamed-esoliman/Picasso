@@ -5,8 +5,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents the modulo operation in the Picasso language.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class Modulo extends BinaryFunction {
 

@@ -118,8 +118,8 @@ class RandomExpressionGeneratorTests {
     void testStringGeneratorDifferentInputDifferentOutput() {
         StringExpressionGenerator strGen = new StringExpressionGenerator();
 
-        String expr1 = strGen.generate("Kidus");
-        String expr2 = strGen.generate("Kriya");
+        String expr1 = strGen.generate("Hello");
+        String expr2 = strGen.generate("World");
 
         assertNotEquals(expr1, expr2);
     }
@@ -135,7 +135,7 @@ class RandomExpressionGeneratorTests {
     @Test
     void testStringGeneratorProducesValidExpression() {
         StringExpressionGenerator strGen = new StringExpressionGenerator();
-        String expression = strGen.generate("Kidus");
+        String expression = strGen.generate("TestInput");
 
         ExpressionTreeNode tree = parser.makeExpression(expression);
 
@@ -147,7 +147,7 @@ class RandomExpressionGeneratorTests {
     void testStringGeneratorNeverContainsRandom() {
         StringExpressionGenerator strGen = new StringExpressionGenerator();
 
-        String[] inputs = { "Mohamed", "Kidus", "Kriya", "Christian", "Brenda", "Phenoms", "Picasso" };
+        String[] inputs = { "Mohamed", "Picasso", "Art", "Creative", "Expression", "Image", "Color" };
 
         for (String input : inputs) {
             String expression = strGen.generate(input);

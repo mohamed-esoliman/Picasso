@@ -8,6 +8,8 @@ import picasso.parser.language.ExpressionTreeNode;
  * Special color class for Picasso. Represents colors by their red, green, and
  * blue components. Each color component is on a scale of [-1,1]. When the color
  * is evaluated in the expression tree, it is the color.
+ * 
+ * @author Mohamed Soliman
  */
 public class RGBColor extends ExpressionTreeNode {
 	public static final double COLOR_MIN = -1;

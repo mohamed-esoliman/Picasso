@@ -3,11 +3,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents x in a Picasso expression
+ * Represents the x variable in a Picasso expression.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class X extends ExpressionTreeNode {
 

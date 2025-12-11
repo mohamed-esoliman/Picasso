@@ -4,10 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the times sign token
+ * Represents the multiplication sign token.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class TimesToken extends CharToken implements OperationInterface {
 	public TimesToken() {

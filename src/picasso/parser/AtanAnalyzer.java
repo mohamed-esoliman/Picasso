@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Atan;
 
 
 /**
- * Handles parsing the Atan Function.
+ * Handles parsing the arctangent function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class AtanAnalyzer extends UnaryFunctionAnalyzer {
 	

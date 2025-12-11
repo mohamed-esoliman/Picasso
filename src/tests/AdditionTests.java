@@ -20,16 +20,12 @@ import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
-import picasso.parser.tokens.chars.CommaToken;
-import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.RightParenToken;
-import picasso.parser.tokens.operations.ExponentiateToken;
 import picasso.parser.tokens.operations.PlusToken;
 
 /**
  * Class that uses JUnit5 to test the binary function, Addition.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class AdditionTests {
 	

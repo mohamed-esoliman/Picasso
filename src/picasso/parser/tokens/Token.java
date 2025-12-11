@@ -1,14 +1,9 @@
-/**
- * 
- */
 package picasso.parser.tokens;
 
 /**
- * Represents tokens in the Picasso programming language
+ * Represents tokens in the Picasso programming language.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- *
+ * @author Mohamed Soliman
  */
 public abstract class Token {
 

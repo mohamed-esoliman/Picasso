@@ -12,9 +12,9 @@ import picasso.parser.tokens.TokenFactory;
 
 /**
  * A tokenizer for the Picasso language.
+ * Parses input strings into a sequence of tokens.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class Tokenizer {
 
@@ -77,7 +77,6 @@ public class Tokenizer {
 			result = nextToken();
 		}
 
-		// System.out.println("Tokens: " + tokens);
 		return tokens;
 	}
 

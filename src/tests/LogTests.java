@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.LogToken;
 /**
  * Tests for Log function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class LogTests {

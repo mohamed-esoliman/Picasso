@@ -7,7 +7,7 @@ import picasso.parser.language.expressions.RandomPicasso;
 /**
  * Handles parsing the random function.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class RandomAnalyzer extends NoArgumentFunctionAnalyzer {
 

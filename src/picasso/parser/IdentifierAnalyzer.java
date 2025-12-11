@@ -9,13 +9,11 @@ import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
-import picasso.parser.language.expressions.*;
 
 /**
- * Handle an identifier token 
+ * Handles identifier tokens, including variables x, y, and user-defined variables.
  * 
- * @author Sara Sprenkle
- *
+ * @author Mohamed Soliman
  */
 public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 
@@ -26,38 +24,33 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		idToExpression.put("x", new X());
 		idToExpression.put("y", new Y());
 	}
-	
-	
+
 	/**
-	 * Method to update our map idToExpression with new variable names
-	 * It is called for the execute() method of the Equal
+	 * Assigns an expression to a variable name.
 	 * 
-	 * @param variableName the variable that we are saving/assigning 
-	 * @param expression   the expression that we save to the variable
+	 * @param variableName the variable to assign
+	 * @param expression   the expression to assign to the variable
 	 */
 	public static void setIdToExpression(String variableName, ExpressionTreeNode expression) {
 		idToExpression.put(variableName, expression);
 	}
-	
 
 	/**
+	 * Gets the expression associated with a variable.
 	 * 
-	 * Method to get the expression associated with a variable.
-	 * 
-	 * @param variableName the name of the variable we want to get the expression for  
-	 * @return ExpressionTreeNode representing the expression for the variable
+	 * @param variableName the name of the variable
+	 * @return the expression tree node for the variable
 	 */
 	public static ExpressionTreeNode getIdToexpression(String variableName) {
-		ExpressionTreeNode expression =  idToExpression.get(variableName);
-		return expression;
+		return idToExpression.get(variableName);
 	}
 
 	/**
-	 * Returns the expression tree associated with a variable given it exists
-	 * Otherwise raises a Picasso user exception
+	 * Returns the expression tree associated with a variable.
 	 * 
 	 * @param tokens stack of tokens
-	 * @return expression tree of variable if it exists 
+	 * @return expression tree of variable if it exists
+	 * @throws PicassoUserException if the variable does not exist
 	 */
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
@@ -67,10 +60,8 @@ public class IdentifierAnalyzer implements SemanticAnalyzerInterface {
 		if (mapped != null) {
 			return mapped;
 		}
-
-		// TODO : What should we do if we don't recognize the identifier?
-		// Is that an error? Or, could there a valid reason?
-		throw new PicassoUserException("Variable does not exist: " + id);
+		throw new PicassoUserException(ErrorType.SEMANTIC, 
+				"Undefined variable: '" + id + "'",
+				"Define it first using: " + id + " = <expression>");
 	}
-
 }

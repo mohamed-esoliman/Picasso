@@ -5,8 +5,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents the exponentiation operation in the Picasso language.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class Exponentiation extends BinaryFunction {
 

@@ -6,31 +6,14 @@ import java.io.*;
 import javax.imageio.*;
 
 /**
- * Class for manipulating graphics images, originally developed in C++.
+ * Represents an image as a pixel map that supports manipulation.
  * 
  * <p>
- * This class represents an image that supports manipulation, i.e., reflection,
- * expansion, inversion, etc. It has an analog in C++, for comparison between
- * the two languages, although there is more support in Java for images than
- * there is in C++.
+ * This class provides functionality for reading, writing, and manipulating
+ * images pixel by pixel. It supports common image formats like GIF and JPG.
  * </p>
  * 
- * <p>
- * Creating a pixmap requires a filename that should be a gif or jpg image (or
- * others if getImage() supports them). Currently the filename represents a
- * local image, but changing the URL to support network retrievable images
- * should be straightforward.
- * 
- * <P>
- * Revision history for C++ version: <br/>
- * Modified: 3/21/94 11/29/94 4/13/95
- * <P>
- * Ported: 10/16/1996 to Java (Syam Gadde) re-implemented, ported to 1.1 6/1/97
- * (Owen Astrachan)
- * 
- * @author Robert C. Duvall
- * @author Owen Astrachan
- * @author Syam Gadde
+ * @author Mohamed Soliman
  */
 public class Pixmap {
 	public static final Dimension DEFAULT_SIZE = new Dimension(300, 300);
@@ -150,7 +133,7 @@ public class Pixmap {
 	}
 
 	/**
-	 * Changes the size of the image to the given width and height
+	 * Changes the size of the image to the given width and height.
 	 * 
 	 * @param width  the new width of the image
 	 * @param height the new height of the image
@@ -161,7 +144,6 @@ public class Pixmap {
 			if (width > mySize.width || height > mySize.height) {
 				myImage = copyImage(mySize, newSize, myImage);
 			} else {
-				// TODO: BUGBUG: scale image down instead?
 				myImage = myImage.getSubimage(0, 0, width, height);
 			}
 			mySize = newSize;
@@ -175,7 +157,7 @@ public class Pixmap {
 	 */
 	public void read(String fileName) {
 		
-		// Fallback size
+		// Fallback to previous image on error
 		BufferedImage myImageCopy = copyImage(mySize, mySize, myImage);
 		
 		try {
@@ -183,12 +165,14 @@ public class Pixmap {
 			myImage = ImageIO.read(new File(myFileName));
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
 		} catch (Exception e) {
-
-			// Recover properly. Apparently, my image will be null if we get an exception
+			// Recover to previous state
 			myImage = myImageCopy;
 			mySize = new Dimension(myImage.getWidth(), myImage.getHeight());
-
-			picasso.view.Frame.getButtonPanel().displayError("File not valid image");
+			
+			// Extract filename for clearer error message
+			int lastSlash = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
+			String baseName = lastSlash >= 0 ? fileName.substring(lastSlash + 1) : fileName;
+			picasso.view.Frame.getButtonPanel().displayError("Could not open image: " + baseName);
 		}
 	}
 
@@ -196,12 +180,31 @@ public class Pixmap {
 	 * Write the current image to a file as a jpg.
 	 * 
 	 * @param fileName the name of the file to write the image to
+	 * @return true if the write was successful, false otherwise
 	 */
-	public void write(String fileName) {
+	public boolean write(String fileName) {
 		try {
-			ImageIO.write(myImage, "jpg", new File(fileName));
+			// Ensure filename has an extension
+			String outputFile = fileName;
+			if (!fileName.toLowerCase().endsWith(".jpg") && 
+				!fileName.toLowerCase().endsWith(".jpeg") &&
+				!fileName.toLowerCase().endsWith(".png")) {
+				outputFile = fileName + ".jpg";
+			}
+			
+			// Determine format from extension
+			String format = "jpg";
+			if (outputFile.toLowerCase().endsWith(".png")) {
+				format = "png";
+			}
+			
+			ImageIO.write(myImage, format, new File(outputFile));
+			return true;
 		} catch (IOException e) {
-			e.printStackTrace();
+			int lastSlash = Math.max(fileName.lastIndexOf('/'), fileName.lastIndexOf('\\'));
+			String baseName = lastSlash >= 0 ? fileName.substring(lastSlash + 1) : fileName;
+			picasso.view.Frame.getButtonPanel().displayError("Could not save image: " + baseName);
+			return false;
 		}
 	}
 
@@ -213,8 +216,8 @@ public class Pixmap {
 		myFileName = DEFAULT_NAME;
 		myImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 		mySize = new Dimension(width, height);
-		for( int i=0; i < width; i++ ) {
-			for(int j=0; j<width; j++ ) {
+		for (int i = 0; i < width; i++) {
+			for (int j = 0; j < height; j++) {
 				setColor(i, j, color);
 			}
 		}

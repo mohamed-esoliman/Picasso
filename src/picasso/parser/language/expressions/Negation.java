@@ -3,11 +3,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the Negation operator in the Picasso language.
+ * Represents the negation operator in the Picasso language.
  * 
- * @author Robert C. Duvall
- * @author Kidus Tegene 
- * 
+ * @author Mohamed Soliman
  */
 public class Negation extends UnaryFunction {
 

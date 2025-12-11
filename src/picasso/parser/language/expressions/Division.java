@@ -4,11 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents the division operation in the Picasso language.
+ * Handles division by zero by returning 0.
  * 
- * @author Brenda Iradukunda
- * @author Christian Hindsberg 
- * for divide by 0 
- * 
+ * @author Mohamed Soliman
  */
 public class Division extends BinaryFunction {
 

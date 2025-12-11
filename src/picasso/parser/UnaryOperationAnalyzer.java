@@ -7,9 +7,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.Token;
 
 /**
- * Abstract class that parses an operation that one expressions as parameters.
+ * Abstract class that parses an operation that takes one expression as a parameter.
  * 
- * @author Kidus Tegene 
+ * @author Mohamed Soliman
  */
 public abstract class UnaryOperationAnalyzer implements SemanticAnalyzerInterface {
 

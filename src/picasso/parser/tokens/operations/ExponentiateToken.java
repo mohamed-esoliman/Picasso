@@ -4,10 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the exponentiate sign token
+ * Represents the exponentiation sign token.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class ExponentiateToken extends CharToken implements OperationInterface {
 	public ExponentiateToken() {

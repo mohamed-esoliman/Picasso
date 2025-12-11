@@ -31,7 +31,7 @@ import picasso.parser.tokens.functions.AbsToken;
  * it may be easier to think about the tests this way. (Duplicates some tests
  * from other JUnit Test Classes.)
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class AbsoluteTests {
 

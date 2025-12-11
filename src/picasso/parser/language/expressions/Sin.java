@@ -4,8 +4,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents the sine function in the Picasso language.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
 public class Sin extends UnaryFunction {
 

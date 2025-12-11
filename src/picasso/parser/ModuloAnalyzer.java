@@ -4,7 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Modulo;
 
 /**
- * Handles parsing the Module token.
+ * Handles parsing the modulo operator.
+ * 
+ * @author Mohamed Soliman
  */
 public class ModuloAnalyzer extends BinaryOperationAnalyzer {
 

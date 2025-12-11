@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.AtanToken;
 /**
  * Tests for Atan function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class AtanTests {

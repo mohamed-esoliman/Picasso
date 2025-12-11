@@ -21,7 +21,7 @@ import picasso.parser.tokens.functions.*;
  * Test the parsing from the Stack (not as easy as using a String as input, but
  * helps to isolate where the problem is)
  * 
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  *
  */
 class SemanticAnalyzerTest {

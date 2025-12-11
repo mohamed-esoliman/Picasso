@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.TanToken;
 /**
  * Tests for Tan function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class TanTests {

@@ -7,7 +7,7 @@ import javax.swing.JFileChooser;
  * JFileChooser dialog box. Child classes determine what to do with the file
  * once it is chosen.
  * 
- * @author Robert C Duvall
+ * @author Mohamed Soliman
  */
 public abstract class FileCommand<T> implements Command<T> {
 	// only one dialog box needed for an application

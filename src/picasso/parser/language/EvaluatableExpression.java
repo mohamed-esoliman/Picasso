@@ -3,10 +3,9 @@ package picasso.parser.language;
 import picasso.parser.language.expressions.RGBColor;
 
 /**
- * Classes that implement this interface can be evaluated for the image.
+ * Interface for expressions that can be evaluated to produce an RGB color.
  * 
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public interface EvaluatableExpression {
 	public RGBColor evaluate(double x, double y);

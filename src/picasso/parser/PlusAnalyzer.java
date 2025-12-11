@@ -4,11 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 
 /**
- * Handles parsing the plus or "addition function".
+ * Handles parsing the addition operator.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class PlusAnalyzer extends BinaryOperationAnalyzer {
 

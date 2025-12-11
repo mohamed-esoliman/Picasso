@@ -12,10 +12,10 @@ import picasso.parser.tokens.Token;
 import picasso.parser.tokens.TokenFactory;
 
 /**
- * SemanticAnalyzer calls appropriate SemanticAnalyzer for the given token
+ * SemanticAnalyzer calls appropriate SemanticAnalyzer for the given token.
+ * Maps token classes to their corresponding analyzers and builds expression trees.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 
@@ -40,39 +40,33 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	}
 
 	/**
-	 * 
+	 * Private constructor for singleton pattern.
+	 * Initializes all token-to-analyzer mappings.
 	 */
 	private SemanticAnalyzer() {
-		tokenToSemAnalyzer = new HashMap<Class<?>, SemanticAnalyzerInterface>();
+		tokenToSemAnalyzer = new HashMap<>();
 		createFunctionParserMappings();
 		createOperationMappings();
 
-		// TODO: Probably should put this information into a file
-		// that can be read in. Separates business rules/syntax from the code.
-		// OR, is there a better alternative?
+		// Register constant analyzer
+		addSemanticAnalyzerMapping(
+				TOKENS_PACKAGE_NAME + "NumberToken",
+				PARSER_PACKAGE + "ConstantAnalyzer");
 
-		// add for constants
-		String tokenName = TOKENS_PACKAGE_NAME + "NumberToken";
-		String parserName = PARSER_PACKAGE + "ConstantAnalyzer";
-		addSemanticAnalyzerMapping(tokenName, parserName);
+		// Register identifier analyzer
+		addSemanticAnalyzerMapping(
+				TOKENS_PACKAGE_NAME + "IdentifierToken",
+				PARSER_PACKAGE + "IdentifierAnalyzer");
 
-		// IdentifierToken --> IdentifierAnalyzer
-		tokenName = TOKENS_PACKAGE_NAME + "IdentifierToken";
-		parserName = PARSER_PACKAGE + "IdentifierAnalyzer";
-		addSemanticAnalyzerMapping(tokenName, parserName);
+		// Register color analyzer
+		addSemanticAnalyzerMapping(
+				TOKENS_PACKAGE_NAME + "ColorToken",
+				PARSER_PACKAGE + "ColorAnalyzer");
 
-		// Color mapping
-		tokenName = TOKENS_PACKAGE_NAME + "ColorToken";
-		parserName = PARSER_PACKAGE + "ColorAnalyzer";
-		addSemanticAnalyzerMapping(tokenName, parserName);
-
-		// Image mapping (for quoted strings representing image filenames)
-		tokenName = TOKENS_PACKAGE_NAME + "ImageToken";
-		parserName = PARSER_PACKAGE + "ImageAnalyzer";
-		addSemanticAnalyzerMapping(tokenName, parserName);
-
-		// TODO: Are there any others that should be added?
-		// Is there a better way to create this mapping?
+		// Register image analyzer
+		addSemanticAnalyzerMapping(
+				TOKENS_PACKAGE_NAME + "ImageToken",
+				PARSER_PACKAGE + "ImageAnalyzer");
 	}
 
 	/**
@@ -87,20 +81,23 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 		try {
 			tokenClass = Class.forName(tokenName);
 		} catch (ClassNotFoundException e) {
-			throw new PicassoUserException(tokenName + " not found " + e);
+			throw new PicassoUserException(ErrorType.GENERAL, 
+					"Token class not found: " + tokenName,
+					"This may be a configuration error");
 		}
 
 		SemanticAnalyzerInterface p = null;
 		try {
 			p = (SemanticAnalyzerInterface) Class.forName(semanticAnalyzerName).getDeclaredConstructor().newInstance();
 		} catch (ClassNotFoundException e) {
-			throw new PicassoUserException(semanticAnalyzerName + " not found " + e);
-		} catch (InstantiationException e) {
-			throw new PicassoUserException(semanticAnalyzerName + " not instantiated " + e);
-		} catch (IllegalAccessException e) {
-			throw new PicassoUserException(semanticAnalyzerName + " not creatable " + e);
-		} catch (IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e) {
-			throw new PicassoUserException(semanticAnalyzerName + " not creatable " + e);
+			throw new PicassoUserException(ErrorType.GENERAL, 
+					"Analyzer not found: " + semanticAnalyzerName,
+					"This may be a configuration error");
+		} catch (InstantiationException | IllegalAccessException | IllegalArgumentException 
+				| InvocationTargetException | NoSuchMethodException | SecurityException e) {
+			throw new PicassoUserException(ErrorType.GENERAL, 
+					"Could not create analyzer: " + semanticAnalyzerName,
+					"This may be a configuration error");
 		}
 
 		// if we got to here, we're good to go
@@ -122,19 +119,20 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	}
 
 	/**
-	 * Map each operation token to its semantic analyzer
+	 * Maps each operation token to its semantic analyzer.
 	 */
 	private void createOperationMappings() {
-
-		// TODO: The following exceptions should probably be propagated up to
-		// the user.
 		Properties opProps = new Properties();
 		try {
 			opProps.load(new FileReader(OPS_FILE));
-		} catch (FileNotFoundException e1) {
-			e1.printStackTrace();
-		} catch (IOException e1) {
-			e1.printStackTrace();
+		} catch (FileNotFoundException e) {
+			throw new PicassoUserException(ErrorType.FILE, 
+					"Operations config file not found: " + OPS_FILE,
+					"Make sure the conf/ directory exists");
+		} catch (IOException e) {
+			throw new PicassoUserException(ErrorType.FILE, 
+					"Error reading operations config",
+					"Check file permissions for " + OPS_FILE);
 		}
 
 		for (Object op : opProps.keySet()) {
@@ -154,14 +152,18 @@ public class SemanticAnalyzer implements SemanticAnalyzerInterface {
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 
 		if (tokens.isEmpty()) {
-			throw new PicassoUserException("Expected another argument.");
+			throw new PicassoUserException(ErrorType.ARGUMENT, 
+					"Missing argument",
+					"A function or operator is missing its required argument(s)");
 		}
 
 		// Find the appropriate semantic analyzer for the top token.
 		Token t = tokens.peek();
 		SemanticAnalyzerInterface analyzer = tokenToSemAnalyzer.get(t.getClass());
 		if (analyzer == null) {
-			throw new PicassoUserException("No semantic analyzer for " + t.getClass());
+			throw new PicassoUserException(ErrorType.SEMANTIC, 
+					"Unknown token type: " + t.getClass().getSimpleName(),
+					"This token is not supported");
 		}
 		return analyzer.generateExpressionTree(tokens);
 	}

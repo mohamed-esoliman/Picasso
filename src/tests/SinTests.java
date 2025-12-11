@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.SinToken;
 /**
  * Tests for Sine function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class SinTests {

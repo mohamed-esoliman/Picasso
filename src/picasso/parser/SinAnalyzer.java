@@ -1,20 +1,13 @@
 package picasso.parser;
 
-import java.util.Stack;
-
 import picasso.parser.language.ExpressionTreeNode;
-import picasso.parser.language.expressions.Clamp;
 import picasso.parser.language.expressions.Sin;
-import picasso.parser.tokens.Token;
 
 /**
- * Handles parsing the Sine function.
+ * Handles parsing the sine function.
  * 
- * @author Brenda Iradukunda
- * 
+ * @author Mohamed Soliman
  */
-
-
 public class SinAnalyzer extends UnaryFunctionAnalyzer {
 
 	/**

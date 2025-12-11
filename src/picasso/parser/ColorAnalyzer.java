@@ -1,6 +1,3 @@
-/**
- * 
- */
 package picasso.parser;
 
 import java.util.Stack;
@@ -11,21 +8,19 @@ import picasso.parser.tokens.ColorToken;
 import picasso.parser.tokens.Token;
 
 /**
- * SemanticAnalyzer for an RGB Color
+ * Semantic analyzer for RGB color tokens.
  * 
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class ColorAnalyzer implements SemanticAnalyzerInterface {
 
 	@Override
 	public ExpressionTreeNode generateExpressionTree(Stack<Token> tokens) {
 		Token t = tokens.pop();
-		if( ! ( t instanceof ColorToken )) {
-			// XXX: Look into this more.  Is this even possible?
+		if (!(t instanceof ColorToken)) {
 			throw new PicassoUserException("Expected a color");
 		}
 		ColorToken ct = (ColorToken) t;
-		return new RGBColor( ct.getRed(), ct.getGreen(), ct.getBlue());
+		return new RGBColor(ct.getRed(), ct.getGreen(), ct.getBlue());
 	}
 }

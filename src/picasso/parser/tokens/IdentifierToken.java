@@ -1,11 +1,9 @@
 package picasso.parser.tokens;
 
 /**
- * Represents an identifier (a variable name)
+ * Represents an identifier (a variable name).
  * 
- * @author Owen Astrachan
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class IdentifierToken extends Token {
 

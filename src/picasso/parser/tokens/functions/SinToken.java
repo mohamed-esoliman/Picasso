@@ -1,9 +1,9 @@
 package picasso.parser.tokens.functions;
 
 /**
- * Represents the sine function token
+ * Represents the sine function token.
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 public class SinToken extends FunctionToken {
 

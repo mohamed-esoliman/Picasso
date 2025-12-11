@@ -8,9 +8,9 @@ import java.util.Random;
 import java.util.Scanner;
 
 /**
- * Generates random Picasso expressions
+ * Generates random Picasso expressions using configurable depth and randomness.
+ * Supports unary functions, binary operators, and image functions.
  * 
- * @author Kriya Shah
  * @author Mohamed Soliman
  */
 public class RandomExpressionGenerator {

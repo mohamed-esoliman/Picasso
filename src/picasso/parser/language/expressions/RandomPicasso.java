@@ -4,11 +4,10 @@ package picasso.parser.language.expressions;
 import java.util.Random;
 
 /**
- * Represents the random function in the Picasso language, which takes no
- * parameters and returns a
- * random, solid color.
+ * Represents the random function in the Picasso language.
+ * Returns a random, solid color that remains consistent across all pixels.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class RandomPicasso extends NoArgumentFunction {
 

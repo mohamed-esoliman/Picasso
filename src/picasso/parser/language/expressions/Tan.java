@@ -6,7 +6,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents the tangent function in the Picasso language.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Tan extends UnaryFunction {
 

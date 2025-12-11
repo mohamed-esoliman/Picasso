@@ -3,9 +3,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represent the subtraction function in the Picasso language.
+ * Represents the subtraction operation in the Picasso language.
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 public class Subtraction extends BinaryFunction {
 

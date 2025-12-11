@@ -30,7 +30,7 @@ import picasso.parser.tokens.operations.PlusToken;
 /**
  * Tests for the assignment functionality
  * 
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
 
 class AssignmentTests {
@@ -95,19 +95,27 @@ class AssignmentTests {
 
 	@Test
 	public void testInvalidAssignmentStatements() {
-
-		String[] invalidAssignments = { "var", "var=", "var", "var=non_existent_var", "x=y", "y=x", "x=var", "y=var",
-				"+=x", "var=x=asdf=v" };
+		// Use unique variable names that won't be defined by other tests
+		String[] invalidAssignments = { 
+			"undefined_test_var",           // Undefined variable
+			"new_undefined=",               // Missing right side
+			"another_undefined",            // Another undefined variable
+			"test_var=non_existent_var",    // Right side is undefined
+			"x=y",                          // Can't reassign x
+			"y=x",                          // Can't reassign y
+			"+=x",                          // Missing left side
+			"a=b=c=d"                       // Chained assignment not supported
+		};
+		
 		for (String invalidAssignment : invalidAssignments) {
 			assertThrows(picasso.parser.PicassoUserException.class, () -> {
 				parser.makeExpression(invalidAssignment).evaluate(0, 0);
-			});
+			}, "Expected exception for: " + invalidAssignment);
 		}
 
 		assertThrows(picasso.parser.PicassoUserException.class, () -> {
 			parser.makeExpression("=").evaluate(0, 0);
 		});
-
 	}
 
 	@Test

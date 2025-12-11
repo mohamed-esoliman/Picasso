@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Exp;
 
 
 /**
- * Handles parsing the Exp Function.
+ * Handles parsing the exponential function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class ExpAnalyzer extends UnaryFunctionAnalyzer {
 	

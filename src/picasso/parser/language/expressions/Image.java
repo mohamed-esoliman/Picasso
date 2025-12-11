@@ -1,5 +1,6 @@
 package picasso.parser.language.expressions;
 
+import picasso.parser.ErrorType;
 import picasso.parser.language.ExpressionTreeNode;
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -9,12 +10,9 @@ import javax.imageio.*;
 import picasso.parser.PicassoUserException;
 
 /**
- * Represents an image in the Picasso language
+ * Represents an image in the Picasso language.
  * This class loads an image from a file and provides a method to evaluate
  * colors at specific coordinates.
- * 
- * When we parse a quoted string, we try to load it as an image and return an
- * Image object. If the image cannot be loaded, we throw an error.
  * 
  * @author Mohamed Soliman
  */
@@ -34,18 +32,29 @@ public class Image extends ExpressionTreeNode {
         try {
             // Try to load from images/ directory
             File file = new File("images/" + filename);
+            
+            if (!file.exists()) {
+                throw new PicassoUserException(ErrorType.IMAGE, 
+                        "Image file not found: " + filename,
+                        "Place image files in the images/ directory");
+            }
+            
             this.image = ImageIO.read(file);
 
             if (this.image == null) {
-                throw new PicassoUserException("Could not read image: " + filename);
+                throw new PicassoUserException(ErrorType.IMAGE, 
+                        "Could not decode image: " + filename,
+                        "Supported formats: PNG, JPG, GIF, BMP");
             }
         } catch (IOException e) {
-            throw new PicassoUserException("Error loading image: " + filename + " - " + e.getMessage());
+            throw new PicassoUserException(ErrorType.IMAGE, 
+                    "Error loading image: " + filename,
+                    "Check that the file exists and is readable");
         }
     }
 
     /**
-     * Gets the filename of this image
+     * Gets the filename of this image.
      * 
      * @return the filename
      */
@@ -54,7 +63,7 @@ public class Image extends ExpressionTreeNode {
     }
 
     /**
-     * Gets the BufferedImage object
+     * Gets the BufferedImage object.
      * 
      * @return the BufferedImage
      */
@@ -63,8 +72,7 @@ public class Image extends ExpressionTreeNode {
     }
 
     /**
-     * Scales a value from the range [-1, 1] to an integer pixel coordinate to the
-     * image's width or height
+     * Scales a value from the range [-1, 1] to an integer pixel coordinate.
      * 
      * @param value The value in the range [-1, 1]
      * @param size  The width or height of the image
@@ -76,8 +84,7 @@ public class Image extends ExpressionTreeNode {
     }
 
     /**
-     * Evaluates the image at a specific (x, y) coordinate and returns the RGB
-     * color
+     * Evaluates the image at a specific (x, y) coordinate and returns the RGB color.
      * 
      * @param x The x-coordinate in the range [-1, 1]
      * @param y The y-coordinate in the range [-1, 1]
@@ -93,7 +100,7 @@ public class Image extends ExpressionTreeNode {
     }
 
     /**
-     * Returns a string representation of this Image
+     * Returns a string representation of this Image.
      * 
      * @return A string in the format "Image(filename)"
      */
@@ -103,7 +110,7 @@ public class Image extends ExpressionTreeNode {
     }
 
     /**
-     * Checks if this Image equals another object
+     * Checks if this Image equals another object.
      * 
      * @param obj the object to compare with
      * @return true if the images are equal, false otherwise

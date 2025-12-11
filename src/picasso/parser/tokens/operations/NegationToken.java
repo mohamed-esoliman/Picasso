@@ -4,8 +4,9 @@ import picasso.parser.language.CharConstants;
 import picasso.parser.tokens.chars.CharToken;
 
 /**
- * Represents the negation token
+ * Represents the negation token.
  * 
+ * @author Mohamed Soliman
  */
 public class NegationToken extends CharToken implements OperationInterface {
 	public NegationToken() {

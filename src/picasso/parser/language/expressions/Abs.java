@@ -4,9 +4,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the absolute function in the Picasso language.
+ * Represents the absolute value function in the Picasso language.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Abs extends UnaryFunction {
 

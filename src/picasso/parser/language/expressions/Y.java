@@ -3,11 +3,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents y in a Picasso expression
+ * Represents the y variable in a Picasso expression.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class Y extends ExpressionTreeNode {
 

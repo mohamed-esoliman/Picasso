@@ -1,16 +1,10 @@
-/**
- * 
- */
 package picasso.parser.tokens;
 
 /**
- * Represents a number (using double values). Using equals, a NumberToken object
- * compares as true only to another NumberToken object with the same value
- * <P>
- * a NumberToken is immutable, once created it doesn't change
+ * Represents a number (using double values).
+ * A NumberToken is immutable: once created it doesn't change.
  * 
- * @author Owen Astrachan
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class NumberToken extends Token {
 

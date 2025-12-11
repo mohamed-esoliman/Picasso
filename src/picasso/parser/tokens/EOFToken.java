@@ -1,12 +1,10 @@
 package picasso.parser.tokens;
 
 /**
- * This represents an end-of-file token. Uses the singleton pattern because
- * there's no reason to have more than one such token. For equals, this compares
- * false to any object other than an EOFToken
+ * Represents an end-of-file token.
+ * Uses the singleton pattern since only one instance is needed.
  * 
- * @author Owen Astrachan
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class EOFToken extends Token {
 

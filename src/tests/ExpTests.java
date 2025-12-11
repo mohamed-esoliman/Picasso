@@ -25,7 +25,7 @@ import picasso.parser.tokens.functions.ExpToken;
 /**
  * Tests for Exp function
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 class ExpTests {

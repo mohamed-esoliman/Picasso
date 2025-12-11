@@ -5,9 +5,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents a function that takes one argument.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public abstract class UnaryFunction extends ExpressionTreeNode {
 

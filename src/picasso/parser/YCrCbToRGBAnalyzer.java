@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.YCrCbToRGB;
 
 
 /**
- * Handles parsing the YCrCbToRGB Function.
+ * Handles parsing the YCrCb to RGB color space conversion function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class YCrCbToRGBAnalyzer extends UnaryFunctionAnalyzer {
 	

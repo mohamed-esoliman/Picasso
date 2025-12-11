@@ -24,7 +24,7 @@ import picasso.parser.tokens.operations.NegationToken;
 /**
  * Tests for the negation unary operator 
  * 
- * @author Kidus Tegene 
+ * @author Mohamed Soliman 
  * 
  */
 class NegationTests {

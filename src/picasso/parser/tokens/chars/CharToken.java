@@ -1,20 +1,12 @@
-/**
- * 
- */
 package picasso.parser.tokens.chars;
 
 import picasso.parser.tokens.Token;
 
 /**
- * A token represented by a single character, e.g., <tt>'*', ';', '['</tt> and
- * so on; the method equals compares a CharToken as equal to another CharToken
- * encapsulating the same character.
- * <P>
- * Client code should use CharTokenFactory to get a CharToken object, the
- * constructor is package access only
+ * A token represented by a single character (e.g., '*', ';', '[').
+ * Client code should use CharTokenFactory to get a CharToken object.
  * 
- * @author Owen Astrachan
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public class CharToken extends Token {
 

@@ -4,10 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 
 /**
  * Represents the clamp function in the Picasso language.
+ * Restricts values to the range [-1, 1].
  * 
- * @author Kidus Tegene
  * @author Mohamed Soliman
- * 
  */
 public class Clamp extends UnaryFunction {
 

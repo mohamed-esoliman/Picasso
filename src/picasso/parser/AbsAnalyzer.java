@@ -6,10 +6,9 @@ import picasso.parser.language.expressions.Abs;
 
 
 /**
- * Handles parsing the Absolute Function.
+ * Handles parsing the absolute value function.
  * 
- * @author Kriya Shah
- * 
+ * @author Mohamed Soliman
  */
 public class AbsAnalyzer extends UnaryFunctionAnalyzer {
 

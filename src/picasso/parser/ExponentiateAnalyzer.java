@@ -4,7 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Exponentiation;
 
 /**
- * Handles parsing the Exponentiation token.
+ * Handles parsing the exponentiation operator.
+ * 
+ * @author Mohamed Soliman
  */
 public class ExponentiateAnalyzer extends BinaryOperationAnalyzer {
 

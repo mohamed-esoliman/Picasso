@@ -6,10 +6,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.tokens.Token;
 
 /**
- * The interface that all Semantic Analyzers must implement
+ * Interface that all semantic analyzers must implement.
  * 
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public interface SemanticAnalyzerInterface {
 

@@ -7,14 +7,16 @@ import java.util.List;
 import java.util.Map;
 import java.util.HashMap;
 
+import picasso.parser.ErrorType;
 import picasso.parser.PicassoUserException;
 import picasso.parser.language.BuiltinFunctionsReader;
 import picasso.parser.tokens.chars.CommaToken;
-import picasso.parser.tokens.chars.LeftBracketToken;
 import picasso.parser.tokens.chars.RightBracketToken;
 
 /**
- * Looks at a generic token and creates the appropriate token type
+ * Looks at a generic token and creates the appropriate token type.
+ * 
+ * @author Mohamed Soliman
  */
 public class TokenFactory {
 	private static Map<String, Token> tokenNameToToken = new HashMap<String, Token>();
@@ -55,7 +57,9 @@ public class TokenFactory {
 			}
 
 		} catch (IOException io) {
-			throw new PicassoUserException("io problem " + io);
+			throw new PicassoUserException(ErrorType.FILE, 
+					"Error reading input",
+					"Check that the expression is properly formatted");
 		}
 	}
 
@@ -68,54 +72,65 @@ public class TokenFactory {
 	private static ColorToken parseColorToken(StreamTokenizer tokenizer) {
 		Token r = parse(tokenizer);
 		if (!(r instanceof NumberToken)) {
-			throw new PicassoUserException("Error parsing color, expected number");
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected a number for red value",
+					"Color format: [red, green, blue] where each is a number in [-1, 1]");
 		}
 
 		Token comma = parse(tokenizer);
 		if (!(comma instanceof CommaToken)) {
-			throw new PicassoUserException("Error parsing color, expected ,");
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected comma after red value",
+					"Color format: [red, green, blue]");
 		}
 
 		Token g = parse(tokenizer);
 		if (!(g instanceof NumberToken)) {
-			throw new PicassoUserException("Error parsing color, expected number");
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected a number for green value",
+					"Color format: [red, green, blue] where each is a number in [-1, 1]");
 		}
 		comma = parse(tokenizer);
 		if (!(comma instanceof CommaToken)) {
-			throw new PicassoUserException("Error parsing color, expected ,");
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected comma after green value",
+					"Color format: [red, green, blue]");
 		}
 
 		Token b = parse(tokenizer);
 		if (!(b instanceof NumberToken)) {
-			throw new PicassoUserException("Error parsing color, expected number");
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected a number for blue value",
+					"Color format: [red, green, blue] where each is a number in [-1, 1]");
 		}
 
 		Token rightBracket = parse(tokenizer);
 		if (!(rightBracket instanceof RightBracketToken)) {
-			throw new PicassoUserException("Error parsing color, expected ] got " + rightBracket);
+			throw new PicassoUserException(ErrorType.COLOR, 
+					"Expected closing bracket ']'",
+					"Color format: [red, green, blue]");
 		}
 
 		NumberToken red = (NumberToken) r;
 		NumberToken green = (NumberToken) g;
 		NumberToken blue = (NumberToken) b;
 
-		boolean error = false;
-		String errorMsg = "";
+		StringBuilder errorMsg = new StringBuilder();
 
 		if (!ColorToken.isValidValue(red.value())) {
-			error = true;
-			errorMsg += "Red must be within range [-1,1]. ";
+			errorMsg.append("Red value ").append(red.value()).append(" is out of range. ");
 		}
 		if (!ColorToken.isValidValue(green.value())) {
-			error = true;
-			errorMsg += "Green must be within range [-1,1]. ";
+			errorMsg.append("Green value ").append(green.value()).append(" is out of range. ");
 		}
 		if (!ColorToken.isValidValue(blue.value())) {
-			error = true;
-			errorMsg += "Blue must be within range [-1,1].";
+			errorMsg.append("Blue value ").append(blue.value()).append(" is out of range.");
 		}
-		if (error) {
-			throw new PicassoUserException(errorMsg);
+		
+		if (errorMsg.length() > 0) {
+			throw new PicassoUserException(ErrorType.COLOR, 
+					errorMsg.toString().trim(),
+					"Color values must be in range [-1, 1]");
 		}
 
 		return new ColorToken(red.value(), green.value(), blue.value());
@@ -126,36 +141,26 @@ public class TokenFactory {
 	 */
 	private static void initBuiltinFunctionTokenMappings() {
 		String functionTokenPackage = "picasso.parser.tokens.functions.";
-
-		// Maybe not necessary. Maybe the function is just an identifier
-
 		List<String> functionsList = BuiltinFunctionsReader.getFunctionsList();
 
 		for (String function : functionsList) {
-			// System.out.println("Function: " + function);
 			String functionForToken = capitalize(function);
 			String tokenName = functionTokenPackage + functionForToken + "Token";
 			Class<?> tokenClass = null;
 			Token t = null;
-			// System.out.println(tokenName);
 			try {
 				tokenClass = Class.forName(tokenName);
 				t = (Token) tokenClass.getDeclaredConstructor().newInstance();
 				tokenNameToToken.put(function, t);
 			} catch (ClassNotFoundException e) {
-				throw new PicassoUserException(tokenName + " not found " + e);
-			} catch (InstantiationException e) {
-				throw new PicassoUserException(tokenName + " not instantiated " + e);
-			} catch (IllegalAccessException e) {
-				throw new PicassoUserException(tokenName + " not createable " + e);
-			} catch (IllegalArgumentException e) {
-				throw new PicassoUserException(tokenName + " not createable " + e);
-			} catch (InvocationTargetException e) {
-				throw new PicassoUserException(tokenName + " not createable " + e);
-			} catch (NoSuchMethodException e) {
-				throw new PicassoUserException(tokenName + " not createable " + e);
-			} catch (SecurityException e) {
-				throw new PicassoUserException(tokenName + " not createable " + e);
+				throw new PicassoUserException(ErrorType.GENERAL, 
+						"Function token not found: " + function,
+						"This may be a configuration error");
+			} catch (InstantiationException | IllegalAccessException | IllegalArgumentException 
+					| InvocationTargetException | NoSuchMethodException | SecurityException e) {
+				throw new PicassoUserException(ErrorType.GENERAL, 
+						"Could not create token for function: " + function,
+						"This may be a configuration error");
 			}
 		}
 

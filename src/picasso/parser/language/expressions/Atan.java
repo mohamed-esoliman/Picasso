@@ -4,9 +4,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the arctan function in the Picasso language.
+ * Represents the arctangent function in the Picasso language.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public class Atan extends UnaryFunction {
 

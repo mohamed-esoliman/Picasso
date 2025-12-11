@@ -4,12 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.*;
 
 /**
- * Handles parsing the plus or "addition function".
+ * Handles parsing the negation operator.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
- * @author Kidus Tegene
- * 
+ * @author Mohamed Soliman
  */
 public class NegationAnalyzer extends UnaryOperationAnalyzer {
 

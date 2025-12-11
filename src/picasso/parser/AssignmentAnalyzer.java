@@ -10,11 +10,11 @@ import picasso.view.ButtonPanel;
 import picasso.parser.tokens.*;
 
 /**
- * Analyzer for the equal operation. We will assign a variable name to ExpressionTreeNode
+ * Analyzer for the assignment operation.
+ * Assigns an expression to a variable name (e.g., var = x + y).
  * 
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
-
 public class AssignmentAnalyzer implements SemanticAnalyzerInterface {
 
 	

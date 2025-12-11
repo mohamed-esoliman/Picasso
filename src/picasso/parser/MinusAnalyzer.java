@@ -4,7 +4,9 @@ import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Subtraction;
 
 /**
- * Handles parsing the subtraction token.
+ * Handles parsing the subtraction operator.
+ * 
+ * @author Mohamed Soliman
  */
 public class MinusAnalyzer extends BinaryOperationAnalyzer {
 

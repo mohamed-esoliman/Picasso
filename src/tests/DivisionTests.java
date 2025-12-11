@@ -17,16 +17,12 @@ import picasso.parser.language.expressions.X;
 import picasso.parser.language.expressions.Y;
 import picasso.parser.tokens.IdentifierToken;
 import picasso.parser.tokens.Token;
-import picasso.parser.tokens.chars.CommaToken;
-import picasso.parser.tokens.chars.LeftParenToken;
-import picasso.parser.tokens.chars.RightParenToken;
 import picasso.parser.tokens.operations.DivideToken;
-import picasso.parser.tokens.operations.ExponentiateToken;
 
 /**
  * Class that uses JUnit5 to test the binary function, Division.
  * 
- * @author Brenda Iradukunda
+ * @author Mohamed Soliman
  */
 
 public class DivisionTests {

@@ -3,11 +3,9 @@ package picasso.parser.language.expressions;
 import picasso.parser.language.ExpressionTreeNode;
 
 /**
- * Represents the Ceil function in the Picasso language.
+ * Represents the ceiling function in the Picasso language.
  * 
- * @author Robert C. Duvall
- * @author Christian Hindsberg
- * 
+ * @author Mohamed Soliman
  */
 public class Ceil extends UnaryFunction {
 

@@ -12,7 +12,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import picasso.parser.ExpressionTreeGenerator;
-import picasso.parser.SemanticAnalyzer;
 import picasso.parser.Tokenizer;
 import picasso.parser.language.ExpressionTreeNode;
 import picasso.parser.language.expressions.Addition;
@@ -32,7 +31,7 @@ import picasso.parser.tokens.functions.ClampToken;
  * it may be easier to think about the tests this way. (Duplicates some tests
  * from other JUnit Test Classes.)
  * 
- * @author Kidus Tegene 
+ * @author Mohamed Soliman 
  */
 class ClampTests {
 

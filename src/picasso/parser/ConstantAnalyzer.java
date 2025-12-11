@@ -8,10 +8,9 @@ import picasso.parser.tokens.NumberToken;
 import picasso.parser.tokens.Token;
 
 /**
- * Analyzer for a constant, must be between [-1, 1]
+ * Analyzer for a constant value. Constants must be in the range [-1, 1].
  * 
- * @author Sara Sprenkle
- * 
+ * @author Mohamed Soliman
  */
 public class ConstantAnalyzer implements SemanticAnalyzerInterface {
 

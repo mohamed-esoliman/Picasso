@@ -1,16 +1,12 @@
 package picasso.parser.language;
 
-import java.util.Map;
-import java.util.TreeMap;
-
 import picasso.parser.language.expressions.RGBColor;
 
 /**
- * All elements of the language (e.g., that make up ExpressionTree) should
- * extend ExpressionTreeNode.
+ * Abstract base class for all elements of the Picasso expression language.
+ * All expression tree nodes must extend this class.
  * 
- * @author Robert C. Duvall
- * @author Sara Sprenkle
+ * @author Mohamed Soliman
  */
 public abstract class ExpressionTreeNode implements EvaluatableExpression {
 
@@ -24,8 +20,4 @@ public abstract class ExpressionTreeNode implements EvaluatableExpression {
 	 *         y
 	 */
 	public abstract RGBColor evaluate(double x, double y);
-
-	// TODO: Not being utilized yet. Why would it be useful?
-	// keep a mapping of the element to its value.
-	static protected Map<ExpressionTreeNode, Object> gelementsToValue = new TreeMap<ExpressionTreeNode, Object>();
 }

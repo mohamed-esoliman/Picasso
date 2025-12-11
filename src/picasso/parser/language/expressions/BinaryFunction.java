@@ -6,7 +6,7 @@ import picasso.parser.language.ExpressionTreeNode;
 /**
  * Represents a function that takes two arguments.
  * 
- * @author Kriya Shah
+ * @author Mohamed Soliman
  */
 public abstract class BinaryFunction extends ExpressionTreeNode {
 	

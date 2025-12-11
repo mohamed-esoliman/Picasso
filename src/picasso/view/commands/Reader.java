@@ -4,15 +4,13 @@ import java.awt.Dimension;
 
 import javax.swing.JFileChooser;
 
-import picasso.Main;
 import picasso.model.Pixmap;
 import picasso.util.FileCommand;
-import picasso.view.Frame;
 
 /**
- * Open the chosen image file and display in the Pixmap target.
+ * Opens the chosen image file and displays it in the Pixmap target.
  * 
- * @author Robert C Duvall
+ * @author Mohamed Soliman
  */
 public class Reader extends FileCommand<Pixmap> {
 

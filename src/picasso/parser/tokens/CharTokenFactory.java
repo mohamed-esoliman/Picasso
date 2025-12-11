@@ -5,21 +5,19 @@ import picasso.parser.tokens.chars.*;
 import picasso.parser.tokens.operations.*;
 
 /**
- * Factory for generating CharToken objects ensuring that only one of any
- * specific CharToken object is created (enforcing CharToken singleton-ness per
- * char value)
+ * Factory for generating CharToken objects.
+ * Ensures that only one instance of each CharToken is created (singleton pattern).
  * 
- * @author Owen Astrachan
- * @author Sara Sprenkle
- * @author Kidus Tegene
+ * @author Mohamed Soliman
  */
 public class CharTokenFactory {
 
 	private static CharToken[] tokenList = new CharToken[256];
 
 	/**
+	 * Gets the token represented by this character.
 	 * 
-	 * @param ch
+	 * @param ch the character value
 	 * @return the token represented by this character
 	 */
 	public static CharToken getToken(int ch) {
@@ -42,12 +40,6 @@ public class CharTokenFactory {
 		tokenList[CharConstants.MOD] = new ModuloToken();
 		tokenList[CharConstants.CARET] = new ExponentiateToken();
 		tokenList[CharConstants.BANG] = new NegationToken();
-		
-		
-
-		// TODO: What other tokens should be in here?
-		// TODO: Need to create the associated Token classes too.
 		tokenList[CharConstants.EQUAL] = new AssignmentToken();
-
 	}
 }
